@@ -1,6 +1,6 @@
 <div align="center">
 
-# FPO++ Dexterous Manipulation: Single-GPU Reproduction, Optimization Theory, Sim2Real & Test-Time Scaling
+# DexFlow-RL | FPO++ Dexterous Manipulation: Single-GPU Reproduction, Optimization Theory, Sim2Real & Test-Time Scaling
 
 **English** | **[简体中文](README_zh.md)**
 
@@ -103,7 +103,7 @@
 This repository contains **100% original research extensions, diagnostics, curated telemetry, vector figures, and documentation**. We do **not** vendor or modify upstream [`amazon-far/fpo-control`](https://github.com/amazon-far/fpo-control); all scripts dynamically import `fpo-control/manipulation_experiments/` via `FPO_MANIP_DIR` (or `<repo_root>/fpo-control/manipulation_experiments`).
 
 ```text
-fpo-manipulation-extensions/
+DexFlow-RL/
 ├── README.md                          # Primary English showcase & quickstart
 ├── README_zh.md                       # Complete Simplified Chinese edition (中文完整版)
 ├── LICENSE                            # MIT License + upstream attribution notice
@@ -136,8 +136,8 @@ fpo-manipulation-extensions/
 ### 1. Regenerate All 11 Publication SVGs Instantly (CPU-Only, Python 3 Stdlib, `< 2s`)
 All 6 plotting scripts use **zero external dependencies** and read directly from the curated telemetry in [`results/`](results/):
 ```bash
-git clone https://github.com/Julien5451/fpo-manipulation-extensions.git
-cd fpo-manipulation-extensions
+git clone https://github.com/Julien5451/DexFlow-RL.git
+cd DexFlow-RL
 
 python3 extensions/plot_track1_aspo.py --results_root results --out_dir results/track1_figures
 python3 extensions/plot_robustness.py --csv results/track2_robustness_boxcleanup/robustness_results.csv --out_dir results/track2_robustness_boxcleanup/figures

@@ -1,6 +1,6 @@
 <div align="center">
 
-# FPO++ 灵巧操作与流匹配强化学习：单卡复现、理论诊断、Sim2Real 与测试时计算扩展
+# DexFlow-RL | FPO++ 灵巧操作与流匹配强化学习：单卡复现、理论诊断、Sim2Real 与测试时计算扩展
 
 **[English](README.md)** | **简体中文**
 
@@ -112,7 +112,7 @@
 本仓库**仅包含原创研究扩展代码、精简实验遥测汇总、11 张矢量图与双语技术文档**，完全不混入上游仓库源码。所有脚本通过环境变量 `FPO_MANIP_DIR`（默认指向 `<repo_root>/fpo-control/manipulation_experiments`）动态挂载未修改的上游 [`amazon-far/fpo-control`](https://github.com/amazon-far/fpo-control)（commit `8f460e4`）：
 
 ```text
-fpo-manipulation-extensions/
+DexFlow-RL/
 ├── README.md                          # 英文主版 README（国际同行与学术展示）
 ├── README_zh.md                       # 简体中文完整版 README（国内求职面试速览）
 ├── LICENSE                            # MIT 开源许可与上游致谢声明
@@ -145,8 +145,8 @@ fpo-manipulation-extensions/
 ### 1. 零依赖一键重绘全部 11 张论文级 SVG（仅需 CPU + Python 3 标准库，`< 2 秒`）
 无需安装任何深度学习或绘图库，直接基于 [`results/`](results/) 中的实测 JSON/CSV/JSONL 遥测数据重绘并校验全部图表：
 ```bash
-git clone https://github.com/Julien5451/fpo-manipulation-extensions.git
-cd fpo-manipulation-extensions
+git clone https://github.com/Julien5451/DexFlow-RL.git
+cd DexFlow-RL
 
 python3 extensions/plot_track1_aspo.py --results_root results --out_dir results/track1_figures
 python3 extensions/plot_robustness.py --csv results/track2_robustness_boxcleanup/robustness_results.csv --out_dir results/track2_robustness_boxcleanup/figures
