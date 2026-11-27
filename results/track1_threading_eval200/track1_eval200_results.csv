@@ -1,0 +1,15 @@
+suite,label,n_action_steps,load_ema,sampling_mode,episodes,successes,success_rate,success_rate_se,avg_episode_length,fps,elapsed_sec,checkpoint_path
+main_7.2M,Base_BC_H8_native,8,True,zero,200,49,0.245,0.030411757594719844,354.6,174.19295065424728,418.7597702778876,downloaded_checkpoints/6vqrn614_step_10000
+main_7.2M,Base_BC_H8_native,8,True,random,200,24,0.12,0.022978250586152115,378.36,206.0474733458805,378.55353784933686,downloaded_checkpoints/6vqrn614_step_10000
+main_7.2M,Base_BC_H16_init,16,True,zero,200,32,0.16,0.02592296279363144,371.38,159.27701851202957,480.01275208592415,downloaded_checkpoints/6vqrn614_step_10000
+main_7.2M,Base_BC_H16_init,16,True,random,200,10,0.05,0.015411035007422441,389.79,200.60846655343357,403.54727490246296,downloaded_checkpoints/6vqrn614_step_10000
+main_7.2M,FPO++_7.20M,16,False,zero,200,185,0.925,0.01862458053218917,302.63,143.68058405853236,433.56588789075613,storage/runs/track1_threading_fpo++_s0/checkpoints/step_7200000
+main_7.2M,FPO++_7.20M,16,False,random,200,105,0.525,0.035311117229563836,343.795,160.21146759163287,445.9418609291315,storage/runs/track1_threading_fpo++_s0/checkpoints/step_7200000
+main_7.2M,Vanilla_FPO_7.20M,16,False,zero,200,136,0.68,0.03298484500494128,327.1,140.95262103693943,481.2255316786468,storage/runs/track1_threading_vanilla_fpo_s0/checkpoints/step_7200000
+main_7.2M,Vanilla_FPO_7.20M,16,False,random,200,68,0.34,0.03349626844888845,364.05,143.72852553683654,529.4356128387153,storage/runs/track1_threading_vanilla_fpo_s0/checkpoints/step_7200000
+ablation_2.4M,FPO++_2.40M,16,False,zero,200,101,0.505,0.03535357124817803,317.19,126.97709879465016,513.8721912801266,storage/runs/track1_threading_fpo++_s0/checkpoints/step_2400000
+ablation_2.4M,FPO++_2.40M,16,False,random,200,50,0.25,0.030618621784789725,363.43,140.05639905838996,539.9967477992177,storage/runs/track1_threading_fpo++_s0/checkpoints/step_2400000
+ablation_2.4M,ASPO_2.40M,16,False,zero,200,90,0.45,0.03517811819867572,327.56,131.7264412352514,513.7920630462468,storage/runs/track1_threading_aspo_s0/checkpoints/step_2400000
+ablation_2.4M,ASPO_2.40M,16,False,random,200,32,0.16,0.02592296279363144,376.335,153.4152488821088,508.4240358658135,storage/runs/track1_threading_aspo_s0/checkpoints/step_2400000
+ablation_2.4M,Vanilla_FPO_2.40M,16,False,zero,200,146,0.73,0.03139267430468452,275.97,119.35451079816889,484.4810607768595,storage/runs/track1_threading_vanilla_fpo_s0/checkpoints/step_2400000
+ablation_2.4M,Vanilla_FPO_2.40M,16,False,random,200,66,0.33,0.0332490601370926,344.785,131.2019130266445,544.7710201106966,storage/runs/track1_threading_vanilla_fpo_s0/checkpoints/step_2400000

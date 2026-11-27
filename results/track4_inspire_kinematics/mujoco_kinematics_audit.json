@@ -1,0 +1,303 @@
+{
+  "env_name": "TwoArmBoxCleanup",
+  "action_dim": 24,
+  "state_dim": 38,
+  "low_dim_keys": [
+    "robot0_eef_pos",
+    "robot0_eef_quat",
+    "robot0_gripper_qpos",
+    "robot1_eef_pos",
+    "robot1_eef_quat",
+    "robot1_gripper_qpos"
+  ],
+  "low_dim_shapes": {
+    "robot0_eef_pos": [
+      3
+    ],
+    "robot0_eef_quat": [
+      4
+    ],
+    "robot0_gripper_qpos": [
+      12
+    ],
+    "robot1_eef_pos": [
+      3
+    ],
+    "robot1_eef_quat": [
+      4
+    ],
+    "robot1_gripper_qpos": [
+      12
+    ]
+  },
+  "robots": [
+    {
+      "robot_idx": 0,
+      "name": "PandaDexRH",
+      "action_split_indexes": {
+        "right": [
+          0,
+          6
+        ],
+        "right_gripper": [
+          6,
+          12
+        ]
+      },
+      "grippers": {
+        "right": {
+          "class": "InspireRightHand",
+          "dof": 6,
+          "joints": [
+            "gripper0_right_joint_r_thumb_proximal_1",
+            "gripper0_right_joint_r_thumb_proximal_2",
+            "gripper0_right_joint_r_thumb_middle",
+            "gripper0_right_joint_r_thumb_distal",
+            "gripper0_right_joint_r_index_proximal",
+            "gripper0_right_joint_r_index_distal",
+            "gripper0_right_joint_r_middle_proximal",
+            "gripper0_right_joint_r_middle_distal",
+            "gripper0_right_joint_r_ring_proximal",
+            "gripper0_right_joint_r_ring_distal",
+            "gripper0_right_joint_r_pinky_proximal",
+            "gripper0_right_joint_r_pinky_distal"
+          ],
+          "format_action_mapping_1based": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            5,
+            5,
+            5,
+            6
+          ],
+          "actuators": [
+            {
+              "actuator_idx": 0,
+              "actuator_name": "gripper0_right_pinky_distal_drive",
+              "joint_name": "gripper0_right_joint_r_pinky_distal",
+              "kp": 2.0,
+              "mapped_from_6dof_drive": 0
+            },
+            {
+              "actuator_idx": 1,
+              "actuator_name": "gripper0_right_pinky_proximal_drive",
+              "joint_name": "gripper0_right_joint_r_pinky_proximal",
+              "kp": 2.0,
+              "mapped_from_6dof_drive": 0
+            },
+            {
+              "actuator_idx": 2,
+              "actuator_name": "gripper0_right_ring_distal_drive",
+              "joint_name": "gripper0_right_joint_r_ring_distal",
+              "kp": 2.0,
+              "mapped_from_6dof_drive": 1
+            },
+            {
+              "actuator_idx": 3,
+              "actuator_name": "gripper0_right_ring_proximal_drive",
+              "joint_name": "gripper0_right_joint_r_ring_proximal",
+              "kp": 2.0,
+              "mapped_from_6dof_drive": 1
+            },
+            {
+              "actuator_idx": 4,
+              "actuator_name": "gripper0_right_middle_distal_drive",
+              "joint_name": "gripper0_right_joint_r_middle_distal",
+              "kp": 2.0,
+              "mapped_from_6dof_drive": 2
+            },
+            {
+              "actuator_idx": 5,
+              "actuator_name": "gripper0_right_middle_proximal_drive",
+              "joint_name": "gripper0_right_joint_r_middle_proximal",
+              "kp": 2.0,
+              "mapped_from_6dof_drive": 2
+            },
+            {
+              "actuator_idx": 6,
+              "actuator_name": "gripper0_right_index_distal_drive",
+              "joint_name": "gripper0_right_joint_r_index_distal",
+              "kp": 2.0,
+              "mapped_from_6dof_drive": 3
+            },
+            {
+              "actuator_idx": 7,
+              "actuator_name": "gripper0_right_index_proximal_drive",
+              "joint_name": "gripper0_right_joint_r_index_proximal",
+              "kp": 2.0,
+              "mapped_from_6dof_drive": 3
+            },
+            {
+              "actuator_idx": 8,
+              "actuator_name": "gripper0_right_thumb_distal_drive",
+              "joint_name": "gripper0_right_joint_r_thumb_distal",
+              "kp": 2.0,
+              "mapped_from_6dof_drive": 4
+            },
+            {
+              "actuator_idx": 9,
+              "actuator_name": "gripper0_right_thumb_middle_drive",
+              "joint_name": "gripper0_right_joint_r_thumb_middle",
+              "kp": 2.0,
+              "mapped_from_6dof_drive": 4
+            },
+            {
+              "actuator_idx": 10,
+              "actuator_name": "gripper0_right_thumb_proximal_2_drive",
+              "joint_name": "gripper0_right_joint_r_thumb_proximal_2",
+              "kp": 2.0,
+              "mapped_from_6dof_drive": 4
+            },
+            {
+              "actuator_idx": 11,
+              "actuator_name": "gripper0_right_thumb_proximal_1_drive",
+              "joint_name": "gripper0_right_joint_r_thumb_proximal_1",
+              "kp": 4.0,
+              "mapped_from_6dof_drive": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "robot_idx": 1,
+      "name": "PandaDexLH",
+      "action_split_indexes": {
+        "right": [
+          0,
+          6
+        ],
+        "right_gripper": [
+          6,
+          12
+        ]
+      },
+      "grippers": {
+        "right": {
+          "class": "InspireLeftHand",
+          "dof": 6,
+          "joints": [
+            "gripper1_right_joint_l_thumb_proximal_1",
+            "gripper1_right_joint_l_thumb_proximal_2",
+            "gripper1_right_joint_l_thumb_middle",
+            "gripper1_right_joint_l_thumb_distal",
+            "gripper1_right_joint_l_index_proximal",
+            "gripper1_right_joint_l_index_distal",
+            "gripper1_right_joint_l_middle_proximal",
+            "gripper1_right_joint_l_middle_distal",
+            "gripper1_right_joint_l_ring_proximal",
+            "gripper1_right_joint_l_ring_distal",
+            "gripper1_right_joint_l_pinky_proximal",
+            "gripper1_right_joint_l_pinky_distal"
+          ],
+          "format_action_mapping_1based": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            5,
+            5,
+            5,
+            6
+          ],
+          "actuators": [
+            {
+              "actuator_idx": 0,
+              "actuator_name": "gripper1_right_pinky_distal_drive",
+              "joint_name": "gripper1_right_joint_l_pinky_distal",
+              "kp": 2.0,
+              "mapped_from_6dof_drive": 0
+            },
+            {
+              "actuator_idx": 1,
+              "actuator_name": "gripper1_right_pinky_proximal_drive",
+              "joint_name": "gripper1_right_joint_l_pinky_proximal",
+              "kp": 2.0,
+              "mapped_from_6dof_drive": 0
+            },
+            {
+              "actuator_idx": 2,
+              "actuator_name": "gripper1_right_ring_distal_drive",
+              "joint_name": "gripper1_right_joint_l_ring_distal",
+              "kp": 2.0,
+              "mapped_from_6dof_drive": 1
+            },
+            {
+              "actuator_idx": 3,
+              "actuator_name": "gripper1_right_ring_proximal_drive",
+              "joint_name": "gripper1_right_joint_l_ring_proximal",
+              "kp": 2.0,
+              "mapped_from_6dof_drive": 1
+            },
+            {
+              "actuator_idx": 4,
+              "actuator_name": "gripper1_right_middle_distal_drive",
+              "joint_name": "gripper1_right_joint_l_middle_distal",
+              "kp": 2.0,
+              "mapped_from_6dof_drive": 2
+            },
+            {
+              "actuator_idx": 5,
+              "actuator_name": "gripper1_right_middle_proximal_drive",
+              "joint_name": "gripper1_right_joint_l_middle_proximal",
+              "kp": 2.0,
+              "mapped_from_6dof_drive": 2
+            },
+            {
+              "actuator_idx": 6,
+              "actuator_name": "gripper1_right_index_distal_drive",
+              "joint_name": "gripper1_right_joint_l_index_distal",
+              "kp": 2.0,
+              "mapped_from_6dof_drive": 3
+            },
+            {
+              "actuator_idx": 7,
+              "actuator_name": "gripper1_right_index_proximal_drive",
+              "joint_name": "gripper1_right_joint_l_index_proximal",
+              "kp": 2.0,
+              "mapped_from_6dof_drive": 3
+            },
+            {
+              "actuator_idx": 8,
+              "actuator_name": "gripper1_right_thumb_distal_drive",
+              "joint_name": "gripper1_right_joint_l_thumb_distal",
+              "kp": 2.0,
+              "mapped_from_6dof_drive": 4
+            },
+            {
+              "actuator_idx": 9,
+              "actuator_name": "gripper1_right_thumb_middle_drive",
+              "joint_name": "gripper1_right_joint_l_thumb_middle",
+              "kp": 2.0,
+              "mapped_from_6dof_drive": 4
+            },
+            {
+              "actuator_idx": 10,
+              "actuator_name": "gripper1_right_thumb_proximal_2_drive",
+              "joint_name": "gripper1_right_joint_l_thumb_proximal_2",
+              "kp": 2.0,
+              "mapped_from_6dof_drive": 4
+            },
+            {
+              "actuator_idx": 11,
+              "actuator_name": "gripper1_right_thumb_proximal_1_drive",
+              "joint_name": "gripper1_right_joint_l_thumb_proximal_1",
+              "kp": 4.0,
+              "mapped_from_6dof_drive": 5
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+# Upstream codebase (cloned locally, kept 100% unmodified)
+/fpo-control/
+/robosuite/
+
+# Checkpoints, offline datasets & large model weights
+/saved_policies/
+/downloaded_checkpoints/
+/storage/
+/runs/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.npz
+
+# Rollout videos, raw logs & profiling scratch
+/videos/
+videos/
+*.mp4
+*.log
+*_gpu.csv
+profile_gpu_*.csv
+
+# Weights & Biases
+wandb/
+/wandb_sync/
+.cache/
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv*/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~

@@ -1,0 +1,46 @@
+{
+  "name": "sim2real_dr_train",
+  "friction_scale": 1.0,
+  "friction_range": [
+    0.3,
+    1.2
+  ],
+  "mass_scale": 1.0,
+  "mass_range": [
+    0.7,
+    4.0
+  ],
+  "arm_kp_scale": 1.0,
+  "arm_kp_range": [
+    0.6,
+    1.3
+  ],
+  "arm_kd_mode": "same",
+  "hand_kp_scale": 1.0,
+  "hand_kp_range": [
+    0.6,
+    1.3
+  ],
+  "motor_lag_alpha": 0.0,
+  "motor_lag_range": [
+    0.0,
+    0.4
+  ],
+  "obs_delay_steps": 0,
+  "act_delay_steps": 0,
+  "latency_align_shift": 0,
+  "proprio_pos_std": 0.004,
+  "proprio_quat_std": 0.012,
+  "proprio_qpos_std": 0.03,
+  "proprio_pos_bias_std": 0.004,
+  "proprio_qpos_bias_std": 0.025,
+  "proprio_dr_prob": 0.5,
+  "occlusion_mode": "dr_multiview",
+  "patch_size": 24,
+  "clean_episode_prob": 0.2,
+  "agentview_patch_prob": 0.3,
+  "agentview_drop_prob": 0.15,
+  "wrist_patch_prob": 0.15,
+  "dr_patch_min": 20,
+  "dr_patch_max": 42
+}

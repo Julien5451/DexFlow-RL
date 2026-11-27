@@ -1,0 +1,17 @@
+{
+  "task": "TwoArmThreading",
+  "checkpoint_path": "storage/runs/track1_threading_vanilla_fpo_s0/checkpoints/step_7200000",
+  "use_ema": false,
+  "n_action_steps": 16,
+  "horizon": 16,
+  "action_dim": 14,
+  "obs_dim": 31122,
+  "num_episodes": 600,
+  "num_chunks": 13751,
+  "random_n1_success_rate": 0.33,
+  "random_n1_success_rate_se": 0.019196353820452466,
+  "avg_episode_length_steps": 364.74,
+  "avg_episode_length_chunks": 22.918333333333333,
+  "seed": 0,
+  "elapsed_sec": 1579.5999716930091
+}

@@ -1,0 +1,277 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="820" viewBox="0 0 1260 820">
+<defs>
+      <style>
+        .title { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #0f172a; }
+        .subtitle { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 12px; fill: #475569; }
+        .ptitle { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+        .psub { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 10.5px; fill: #64748b; }
+        .axis { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 10.5px; fill: #334155; }
+        .tick { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9.8px; fill: #475569; }
+        .val { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9.8px; font-weight: 700; fill: #0f172a; }
+        .leg { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 10.5px; fill: #1e293b; }
+        .note { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 10px; fill: #334155; }
+      </style>
+    </defs>
+<rect x="0" y="0" width="1260" height="820" fill="#ffffff"/>
+<text x="630.0" y="28" text-anchor="middle" class="title">Track 4: 24-DoF Bimanual Inspire Hand Kinematics, Counterfactual RL Drift &amp; Synergy PCA (TwoArmBoxCleanup)</text>
+<text x="630.0" y="47" text-anchor="middle" class="subtitle">Zero-Training Post-Hoc Audit (50 Paired Zero-Sampling Rollouts Each) — Base BC (H=8, SR=86%) vs. FPO++ 960k (H=16, SR=98%)</text>
+<rect x="56" y="70" width="560" height="325" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="664" y="70" width="560" height="325" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="56" y="445" width="560" height="330" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="664" y="445" width="560" height="330" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="70" y="92" class="ptitle">(a) Counterfactual State-Matched Policy Drift ||a_FPO(s_t) - a_BC(s_t)||</text>
+<text x="70" y="107" class="psub">Chunk-8 overlap L2 drift at identical FPO++ observations: Fingers double (+97%) during Grasp &amp; Lift</text>
+<rect x="112" y="126" width="478" height="223" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="112.0" y="126" width="167.3" height="223" fill="#f1f5f9" opacity="0.45"/>
+<text x="195.6" y="139" text-anchor="middle" class="tick" font-weight="600">Approach</text>
+<rect x="279.3" y="126" width="143.4" height="223" fill="#fef3c7" opacity="0.45"/>
+<text x="351.0" y="139" text-anchor="middle" class="tick" font-weight="600">Contact / Grasp</text>
+<rect x="422.7" y="126" width="167.3" height="223" fill="#dcfce7" opacity="0.45"/>
+<text x="506.4" y="139" text-anchor="middle" class="tick" font-weight="600">Bimanual Lift</text>
+<line x1="112" y1="349.0" x2="590" y2="349.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="105" y="352.5" text-anchor="end" class="tick">0.00</text>
+<line x1="112" y1="293.2" x2="590" y2="293.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="105" y="296.8" text-anchor="end" class="tick">0.15</text>
+<line x1="112" y1="237.5" x2="590" y2="237.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="105" y="241.0" text-anchor="end" class="tick">0.30</text>
+<line x1="112" y1="181.8" x2="590" y2="181.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="105" y="185.2" text-anchor="end" class="tick">0.45</text>
+<line x1="112" y1="126.0" x2="590" y2="126.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="105" y="129.5" text-anchor="end" class="tick">0.60</text>
+<line x1="112.0" y1="126" x2="112.0" y2="349" stroke="#e2e8f0" stroke-width="0.7" stroke-dasharray="2,2"/>
+<text x="112.0" y="363" text-anchor="middle" class="tick">0.0</text>
+<line x1="207.6" y1="126" x2="207.6" y2="349" stroke="#e2e8f0" stroke-width="0.7" stroke-dasharray="2,2"/>
+<text x="207.6" y="363" text-anchor="middle" class="tick">0.2</text>
+<line x1="303.2" y1="126" x2="303.2" y2="349" stroke="#e2e8f0" stroke-width="0.7" stroke-dasharray="2,2"/>
+<text x="303.2" y="363" text-anchor="middle" class="tick">0.4</text>
+<line x1="398.8" y1="126" x2="398.8" y2="349" stroke="#e2e8f0" stroke-width="0.7" stroke-dasharray="2,2"/>
+<text x="398.8" y="363" text-anchor="middle" class="tick">0.6</text>
+<line x1="494.4" y1="126" x2="494.4" y2="349" stroke="#e2e8f0" stroke-width="0.7" stroke-dasharray="2,2"/>
+<text x="494.4" y="363" text-anchor="middle" class="tick">0.8</text>
+<line x1="590.0" y1="126" x2="590.0" y2="349" stroke="#e2e8f0" stroke-width="0.7" stroke-dasharray="2,2"/>
+<text x="590.0" y="363" text-anchor="middle" class="tick">1.0</text>
+<text x="351.0" y="380" text-anchor="middle" class="axis">Normalized Episode Progress u ∈ [0, 1]</text>
+<text x="72" y="237.5" text-anchor="middle" class="axis" transform="rotate(-90 72 237.5)">Counterfactual L2 Drift</text>
+<polyline fill="none" stroke="#0f766e" stroke-width="2.5" points="124.0,226.8 147.8,210.3 171.8,219.5 195.6,254.1 219.6,260.7 243.5,267.4 267.4,256.4 291.2,228.8 315.1,215.3 339.0,205.0 363.0,210.9 386.8,230.7 410.8,234.8 434.7,221.7 458.6,216.6 482.4,206.7 506.3,186.8 530.2,179.6 554.2,151.9 578.0,143.7"/>
+<circle cx="124.0" cy="226.8" r="2.6" fill="#0f766e"/>
+<circle cx="147.8" cy="210.3" r="2.6" fill="#0f766e"/>
+<circle cx="171.8" cy="219.5" r="2.6" fill="#0f766e"/>
+<circle cx="195.6" cy="254.1" r="2.6" fill="#0f766e"/>
+<circle cx="219.6" cy="260.7" r="2.6" fill="#0f766e"/>
+<circle cx="243.5" cy="267.4" r="2.6" fill="#0f766e"/>
+<circle cx="267.4" cy="256.4" r="2.6" fill="#0f766e"/>
+<circle cx="291.2" cy="228.8" r="2.6" fill="#0f766e"/>
+<circle cx="315.1" cy="215.3" r="2.6" fill="#0f766e"/>
+<circle cx="339.0" cy="205.0" r="2.6" fill="#0f766e"/>
+<circle cx="363.0" cy="210.9" r="2.6" fill="#0f766e"/>
+<circle cx="386.8" cy="230.7" r="2.6" fill="#0f766e"/>
+<circle cx="410.8" cy="234.8" r="2.6" fill="#0f766e"/>
+<circle cx="434.7" cy="221.7" r="2.6" fill="#0f766e"/>
+<circle cx="458.6" cy="216.6" r="2.6" fill="#0f766e"/>
+<circle cx="482.4" cy="206.7" r="2.6" fill="#0f766e"/>
+<circle cx="506.3" cy="186.8" r="2.6" fill="#0f766e"/>
+<circle cx="530.2" cy="179.6" r="2.6" fill="#0f766e"/>
+<circle cx="554.2" cy="151.9" r="2.6" fill="#0f766e"/>
+<circle cx="578.0" cy="143.7" r="2.6" fill="#0f766e"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="124.0,272.1 147.8,268.2 171.8,260.3 195.6,261.8 219.6,263.4 243.5,272.0 267.4,261.8 291.2,245.4 315.1,214.5 339.0,230.9 363.0,249.3 386.8,257.2 410.8,258.4 434.7,251.9 458.6,250.2 482.4,243.4 506.3,223.7 530.2,174.1 554.2,126.0 578.0,126.0"/>
+<circle cx="124.0" cy="272.1" r="2.6" fill="#dc2626"/>
+<circle cx="147.8" cy="268.2" r="2.6" fill="#dc2626"/>
+<circle cx="171.8" cy="260.3" r="2.6" fill="#dc2626"/>
+<circle cx="195.6" cy="261.8" r="2.6" fill="#dc2626"/>
+<circle cx="219.6" cy="263.4" r="2.6" fill="#dc2626"/>
+<circle cx="243.5" cy="272.0" r="2.6" fill="#dc2626"/>
+<circle cx="267.4" cy="261.8" r="2.6" fill="#dc2626"/>
+<circle cx="291.2" cy="245.4" r="2.6" fill="#dc2626"/>
+<circle cx="315.1" cy="214.5" r="2.6" fill="#dc2626"/>
+<circle cx="339.0" cy="230.9" r="2.6" fill="#dc2626"/>
+<circle cx="363.0" cy="249.3" r="2.6" fill="#dc2626"/>
+<circle cx="386.8" cy="257.2" r="2.6" fill="#dc2626"/>
+<circle cx="410.8" cy="258.4" r="2.6" fill="#dc2626"/>
+<circle cx="434.7" cy="251.9" r="2.6" fill="#dc2626"/>
+<circle cx="458.6" cy="250.2" r="2.6" fill="#dc2626"/>
+<circle cx="482.4" cy="243.4" r="2.6" fill="#dc2626"/>
+<circle cx="506.3" cy="223.7" r="2.6" fill="#dc2626"/>
+<circle cx="530.2" cy="174.1" r="2.6" fill="#dc2626"/>
+<circle cx="554.2" cy="126.0" r="2.6" fill="#dc2626"/>
+<circle cx="578.0" cy="126.0" r="2.6" fill="#dc2626"/>
+<polyline fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,3" points="124.0,274.3 147.8,269.7 171.8,261.8 195.6,263.8 219.6,265.5 243.5,274.1 267.4,263.9 291.2,247.1 315.1,215.7 339.0,232.5 363.0,250.9 386.8,260.0 410.8,261.2 434.7,254.1 458.6,252.2 482.4,244.8 506.3,225.9 530.2,177.2 554.2,126.0 578.0,126.0"/>
+<circle cx="124.0" cy="274.3" r="2.6" fill="#d97706"/>
+<circle cx="147.8" cy="269.7" r="2.6" fill="#d97706"/>
+<circle cx="171.8" cy="261.8" r="2.6" fill="#d97706"/>
+<circle cx="195.6" cy="263.8" r="2.6" fill="#d97706"/>
+<circle cx="219.6" cy="265.5" r="2.6" fill="#d97706"/>
+<circle cx="243.5" cy="274.1" r="2.6" fill="#d97706"/>
+<circle cx="267.4" cy="263.9" r="2.6" fill="#d97706"/>
+<circle cx="291.2" cy="247.1" r="2.6" fill="#d97706"/>
+<circle cx="315.1" cy="215.7" r="2.6" fill="#d97706"/>
+<circle cx="339.0" cy="232.5" r="2.6" fill="#d97706"/>
+<circle cx="363.0" cy="250.9" r="2.6" fill="#d97706"/>
+<circle cx="386.8" cy="260.0" r="2.6" fill="#d97706"/>
+<circle cx="410.8" cy="261.2" r="2.6" fill="#d97706"/>
+<circle cx="434.7" cy="254.1" r="2.6" fill="#d97706"/>
+<circle cx="458.6" cy="252.2" r="2.6" fill="#d97706"/>
+<circle cx="482.4" cy="244.8" r="2.6" fill="#d97706"/>
+<circle cx="506.3" cy="225.9" r="2.6" fill="#d97706"/>
+<circle cx="530.2" cy="177.2" r="2.6" fill="#d97706"/>
+<circle cx="554.2" cy="126.0" r="2.6" fill="#d97706"/>
+<circle cx="578.0" cy="126.0" r="2.6" fill="#d97706"/>
+<rect x="122" y="150" width="215" height="60" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1"/>
+<line x1="130" y1="165" x2="150" y2="165" stroke="#0f766e" stroke-width="2.4"/>
+<text x="156" y="168.5" class="tick">Wrist 12D L2 (0.29 → 0.44)</text>
+<line x1="130" y1="182" x2="150" y2="182" stroke="#dc2626" stroke-width="2.4"/>
+<text x="156" y="185.5" class="tick">Fingers 12D L2 (0.22 → 0.44)</text>
+<line x1="130" y1="199" x2="150" y2="199" stroke="#d97706" stroke-width="2.4" stroke-dasharray="4,3"/>
+<text x="156" y="202.5" class="tick">4-Finger Flex 8D L2 (×2.04)</text>
+<text x="678" y="92" class="ptitle">(b) Physical Kinematic Execution: Finger Closure &amp; Wrist Seating Depth</text>
+<text x="678" y="107" class="psub">FPO++ seats wrists 6.1 cm deeper at contact (0.885 vs 0.946 m) &amp; closes fingers +32% firmer (0.60 vs 0.46 rad)</text>
+<rect x="720" y="126" width="448" height="223" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="720" y1="349.0" x2="1168" y2="349.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="713" y="352.5" text-anchor="end" class="tick" fill="#2563eb">0.00</text>
+<line x1="720" y1="293.2" x2="1168" y2="293.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="713" y="296.8" text-anchor="end" class="tick" fill="#2563eb">0.17</text>
+<line x1="720" y1="237.5" x2="1168" y2="237.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="713" y="241.0" text-anchor="end" class="tick" fill="#2563eb">0.35</text>
+<line x1="720" y1="181.7" x2="1168" y2="181.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="713" y="185.2" text-anchor="end" class="tick" fill="#2563eb">0.53</text>
+<line x1="720" y1="126.0" x2="1168" y2="126.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="713" y="129.5" text-anchor="end" class="tick" fill="#2563eb">0.70</text>
+<text x="1175" y="352.5" text-anchor="start" class="tick" fill="#0f766e">0.85</text>
+<text x="1175" y="296.7" text-anchor="start" class="tick" fill="#0f766e">0.93</text>
+<text x="1175" y="241.0" text-anchor="start" class="tick" fill="#0f766e">1.00</text>
+<text x="1175" y="185.2" text-anchor="start" class="tick" fill="#0f766e">1.07</text>
+<text x="1175" y="129.5" text-anchor="start" class="tick" fill="#0f766e">1.15</text>
+<text x="720.0" y="363" text-anchor="middle" class="tick">0.0</text>
+<text x="809.6" y="363" text-anchor="middle" class="tick">0.2</text>
+<text x="899.2" y="363" text-anchor="middle" class="tick">0.4</text>
+<text x="988.8" y="363" text-anchor="middle" class="tick">0.6</text>
+<text x="1078.4" y="363" text-anchor="middle" class="tick">0.8</text>
+<text x="1168.0" y="363" text-anchor="middle" class="tick">1.0</text>
+<text x="944.0" y="380" text-anchor="middle" class="axis">Normalized Episode Progress u ∈ [0, 1]</text>
+<text x="679" y="237.5" text-anchor="middle" class="axis" fill="#2563eb" transform="rotate(-90 679 237.5)">Mean Finger qpos (rad)</text>
+<text x="1212" y="237.5" text-anchor="middle" class="axis" fill="#0f766e" transform="rotate(90 1212 237.5)">Mean Wrist Height z (m)</text>
+<polyline fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="5,3" points="731.2,325.7 753.6,311.9 776.0,311.0 798.4,311.5 820.8,307.1 843.2,294.6 865.6,277.7 888.0,267.0 910.4,262.1 932.8,237.5 955.2,218.2 977.6,210.7 1000.0,207.0 1022.4,204.9 1044.8,206.4 1067.2,204.0 1089.6,203.3 1112.0,201.2 1134.4,194.4 1156.8,200.4"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.7" points="731.2,325.8 753.6,307.9 776.0,306.8 798.4,306.9 820.8,304.0 843.2,300.8 865.6,299.8 888.0,293.3 910.4,274.1 932.8,228.8 955.2,185.9 977.6,166.6 1000.0,159.6 1022.4,157.8 1044.8,157.2 1067.2,157.2 1089.6,157.0 1112.0,153.9 1134.4,157.2 1156.8,173.2"/>
+<polyline fill="none" stroke="#94a3b8" stroke-width="1.9" stroke-dasharray="2,3" points="731.2,160.8 753.6,171.4 776.0,202.5 798.4,248.3 820.8,288.7 843.2,305.2 865.6,302.2 888.0,285.3 910.4,277.6 932.8,280.2 955.2,276.4 977.6,251.6 1000.0,223.2 1022.4,197.5 1044.8,191.5 1067.2,197.0 1089.6,211.1 1112.0,226.1 1134.4,240.4 1156.8,247.9"/>
+<polyline fill="none" stroke="#0f766e" stroke-width="2.4" points="731.2,160.0 753.6,163.0 776.0,175.3 798.4,206.5 820.8,249.1 843.2,279.9 865.6,301.4 888.0,318.2 910.4,323.2 932.8,315.2 955.2,290.2 977.6,254.9 1000.0,223.7 1022.4,207.9 1044.8,209.7 1067.2,223.0 1089.6,241.8 1112.0,257.5 1134.4,264.3 1156.8,264.7"/>
+<text x="1105.3" y="147.9" text-anchor="middle" class="val" fill="#2563eb">0.60 rad (+32%)</text>
+<text x="1105.3" y="218.4" text-anchor="middle" class="tick" fill="#64748b">BC: 0.46 rad</text>
+<text x="917.1" y="337.0" text-anchor="middle" class="val" fill="#0f766e">FPO++ z=0.885m (-6.1cm)</text>
+<rect x="728" y="134" width="222" height="58" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1"/>
+<line x1="736" y1="148" x2="754" y2="148" stroke="#2563eb" stroke-width="2.4"/>
+<text x="760" y="151.5" class="tick">FPO++ Finger qpos (left axis)</text>
+<line x1="736" y1="164" x2="754" y2="164" stroke="#64748b" stroke-width="2.4" stroke-dasharray="5,3"/>
+<text x="760" y="167.5" class="tick">Base BC Finger qpos (left axis)</text>
+<line x1="736" y1="180" x2="754" y2="180" stroke="#0f766e" stroke-width="2.4"/>
+<text x="760" y="183.5" class="tick">FPO++ Wrist z / BC z (right)</text>
+<text x="70" y="467" class="ptitle">(c) Postural Hand Synergy PCA: Bimanual Desynchronization Collapse</text>
+<text x="70" y="482" class="psub">Single-hand is ~95% 1D for both; in 12D/24D bimanual space, FPO++ slashes PC2 (R−L lag) by 7.5×</text>
+<rect x="112" y="503" width="480" height="222" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="112" y1="725.0" x2="592" y2="725.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="105" y="728.5" text-anchor="end" class="tick">0%</text>
+<line x1="112" y1="669.5" x2="592" y2="669.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="105" y="673.0" text-anchor="end" class="tick">25%</text>
+<line x1="112" y1="614.0" x2="592" y2="614.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="105" y="617.5" text-anchor="end" class="tick">50%</text>
+<line x1="112" y1="558.5" x2="592" y2="558.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="105" y="562.0" text-anchor="end" class="tick">75%</text>
+<line x1="112" y1="503.0" x2="592" y2="503.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="105" y="506.5" text-anchor="end" class="tick">100%</text>
+<rect x="146.0" y="511.2" width="38" height="213.8" fill="#64748b" rx="2"/>
+<rect x="146.0" y="505.0" width="38" height="6.1" fill="#f59e0b" rx="2"/>
+<text x="165.0" y="622.1" text-anchor="middle" class="val" fill="#ffffff">96.3%</text>
+<text x="165.0" y="501.0" text-anchor="middle" class="tick" fill="#b45309">2.8%</text>
+<rect x="200.0" y="515.3" width="38" height="209.7" fill="#2563eb" rx="2"/>
+<rect x="200.0" y="507.2" width="38" height="8.1" fill="#f59e0b" rx="2"/>
+<text x="219.0" y="624.2" text-anchor="middle" class="val" fill="#ffffff">94.5%</text>
+<text x="219.0" y="503.2" text-anchor="middle" class="tick" fill="#b45309">3.6%</text>
+<text x="192.0" y="740" text-anchor="middle" class="axis" font-weight="600">6D Single</text>
+<text x="192.0" y="753" text-anchor="middle" class="tick">Action (PR: 1.08→1.12)</text>
+<rect x="306.0" y="538.4" width="38" height="186.6" fill="#64748b" rx="2"/>
+<rect x="306.0" y="506.6" width="38" height="31.8" fill="#f59e0b" rx="2"/>
+<text x="325.0" y="635.7" text-anchor="middle" class="val" fill="#ffffff">84.1%</text>
+<text x="325.0" y="526.0" text-anchor="middle" class="val" fill="#0f172a">14.3%</text>
+<rect x="360.0" y="512.8" width="38" height="212.2" fill="#2563eb" rx="2"/>
+<rect x="360.0" y="508.6" width="38" height="4.2" fill="#f59e0b" rx="2"/>
+<text x="379.0" y="622.9" text-anchor="middle" class="val" fill="#ffffff">95.6%</text>
+<text x="379.0" y="504.6" text-anchor="middle" class="tick" fill="#b45309">1.9%</text>
+<text x="352.0" y="740" text-anchor="middle" class="axis" font-weight="600">12D Bimanual</text>
+<text x="352.0" y="753" text-anchor="middle" class="tick">Action (PR: 1.38→1.09)</text>
+<rect x="466.0" y="539.8" width="38" height="185.2" fill="#64748b" rx="2"/>
+<rect x="466.0" y="515.6" width="38" height="24.2" fill="#f59e0b" rx="2"/>
+<text x="485.0" y="636.4" text-anchor="middle" class="val" fill="#ffffff">83.4%</text>
+<text x="485.0" y="531.2" text-anchor="middle" class="val" fill="#0f172a">10.9%</text>
+<rect x="520.0" y="515.8" width="38" height="209.2" fill="#2563eb" rx="2"/>
+<rect x="520.0" y="511.1" width="38" height="4.7" fill="#f59e0b" rx="2"/>
+<text x="539.0" y="624.4" text-anchor="middle" class="val" fill="#ffffff">94.3%</text>
+<text x="539.0" y="507.1" text-anchor="middle" class="tick" fill="#b45309">2.1%</text>
+<text x="512.0" y="740" text-anchor="middle" class="axis" font-weight="600">24D Bimanual</text>
+<text x="512.0" y="753" text-anchor="middle" class="tick">Finger qpos (PR: 1.41→1.12)</text>
+<text x="72" y="614.0" text-anchor="middle" class="axis" transform="rotate(-90 72 614.0)">Explained Variance (%)</text>
+<rect x="122" y="509" width="350" height="22" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1"/>
+<rect x="130" y="515" width="12" height="10" fill="#64748b"/>
+<text x="146" y="524" class="tick">Base BC PC1</text>
+<rect x="228" y="515" width="12" height="10" fill="#2563eb"/>
+<text x="244" y="524" class="tick">FPO++ PC1</text>
+<rect x="320" y="515" width="12" height="10" fill="#f59e0b"/>
+<text x="336" y="524" class="tick">PC2 (Anti-Phase R−L)</text>
+<text x="678" y="467" class="ptitle">(d) Proof of Bimanual Synchronization: 12-DoF Base BC PC2 Loadings</text>
+<text x="678" y="482" class="psub">Base BC PC2 (14.3% var) is pure anti-phase R(−) vs L(+); thumb opposition a[5] is locked at π/2 (0 var)</text>
+<rect x="720" y="503" width="480" height="222" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="720" y1="725.0" x2="1200" y2="725.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="713" y="728.5" text-anchor="end" class="tick">-0.50</text>
+<line x1="720" y1="669.5" x2="1200" y2="669.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="713" y="673.0" text-anchor="end" class="tick">-0.25</text>
+<line x1="720" y1="614.0" x2="1200" y2="614.0" stroke="#475569" stroke-width="1.4"/>
+<text x="713" y="617.5" text-anchor="end" class="tick">+0.00</text>
+<line x1="720" y1="558.5" x2="1200" y2="558.5" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="713" y="562.0" text-anchor="end" class="tick">+0.25</text>
+<line x1="720" y1="503.0" x2="1200" y2="503.0" stroke="#e2e8f0" stroke-width="0.9"/>
+<text x="713" y="506.5" text-anchor="end" class="tick">+0.50</text>
+<line x1="960.0" y1="503" x2="960.0" y2="725" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="840.0" y="517" text-anchor="middle" class="tick" font-weight="700" fill="#dc2626">Right Hand (All Negative in PC2)</text>
+<text x="1080.0" y="517" text-anchor="middle" class="tick" font-weight="700" fill="#2563eb">Left Hand (All Positive in PC2)</text>
+<rect x="729.0" y="614.0" width="14" height="54.2" fill="#dc2626" opacity="0.88" rx="1.5"/>
+<rect x="744.0" y="553.1" width="7" height="60.9" fill="#0f766e" opacity="0.72" rx="1"/>
+<text x="740.0" y="739" text-anchor="middle" class="tick" font-size="8.8">R-Pnk</text>
+<rect x="769.0" y="614.0" width="14" height="92.6" fill="#dc2626" opacity="0.88" rx="1.5"/>
+<rect x="784.0" y="524.7" width="7" height="89.3" fill="#0f766e" opacity="0.72" rx="1"/>
+<text x="780.0" y="739" text-anchor="middle" class="tick" font-size="8.8">R-Rng</text>
+<rect x="809.0" y="614.0" width="14" height="93.4" fill="#dc2626" opacity="0.88" rx="1.5"/>
+<rect x="824.0" y="518.2" width="7" height="95.8" fill="#0f766e" opacity="0.72" rx="1"/>
+<text x="820.0" y="739" text-anchor="middle" class="tick" font-size="8.8">R-Mid</text>
+<rect x="849.0" y="614.0" width="14" height="52.1" fill="#dc2626" opacity="0.88" rx="1.5"/>
+<rect x="864.0" y="529.4" width="7" height="84.6" fill="#0f766e" opacity="0.72" rx="1"/>
+<text x="860.0" y="739" text-anchor="middle" class="tick" font-size="8.8">R-Idx</text>
+<rect x="889.0" y="614.0" width="14" height="1.6" fill="#dc2626" opacity="0.88" rx="1.5"/>
+<rect x="904.0" y="608.9" width="7" height="5.1" fill="#0f766e" opacity="0.72" rx="1"/>
+<text x="900.0" y="739" text-anchor="middle" class="tick" font-size="8.8">R-ThF</text>
+<rect x="929.0" y="614.0" width="14" height="1.0" fill="#2563eb" opacity="0.88" rx="1.5"/>
+<rect x="944.0" y="614.0" width="7" height="1.0" fill="#0f766e" opacity="0.72" rx="1"/>
+<text x="940.0" y="739" text-anchor="middle" class="tick" font-size="8.8">R-Opp</text>
+<rect x="969.0" y="533.8" width="14" height="80.2" fill="#2563eb" opacity="0.88" rx="1.5"/>
+<rect x="984.0" y="541.0" width="7" height="73.0" fill="#0f766e" opacity="0.72" rx="1"/>
+<text x="980.0" y="739" text-anchor="middle" class="tick" font-size="8.8">L-Pnk</text>
+<rect x="1009.0" y="523.7" width="14" height="90.3" fill="#2563eb" opacity="0.88" rx="1.5"/>
+<rect x="1024.0" y="532.9" width="7" height="81.1" fill="#0f766e" opacity="0.72" rx="1"/>
+<text x="1020.0" y="739" text-anchor="middle" class="tick" font-size="8.8">L-Rng</text>
+<rect x="1049.0" y="527.8" width="14" height="86.2" fill="#2563eb" opacity="0.88" rx="1.5"/>
+<rect x="1064.0" y="536.3" width="7" height="77.7" fill="#0f766e" opacity="0.72" rx="1"/>
+<text x="1060.0" y="739" text-anchor="middle" class="tick" font-size="8.8">L-Mid</text>
+<rect x="1089.0" y="555.3" width="14" height="58.7" fill="#2563eb" opacity="0.88" rx="1.5"/>
+<rect x="1104.0" y="562.0" width="7" height="52.0" fill="#0f766e" opacity="0.72" rx="1"/>
+<text x="1100.0" y="739" text-anchor="middle" class="tick" font-size="8.8">L-Idx</text>
+<rect x="1129.0" y="584.7" width="14" height="29.3" fill="#2563eb" opacity="0.88" rx="1.5"/>
+<rect x="1144.0" y="589.5" width="7" height="24.5" fill="#0f766e" opacity="0.72" rx="1"/>
+<text x="1140.0" y="739" text-anchor="middle" class="tick" font-size="8.8">L-ThF</text>
+<rect x="1169.0" y="614.0" width="14" height="1.0" fill="#2563eb" opacity="0.88" rx="1.5"/>
+<rect x="1184.0" y="614.0" width="7" height="1.0" fill="#0f766e" opacity="0.72" rx="1"/>
+<text x="1180.0" y="739" text-anchor="middle" class="tick" font-size="8.8">L-Opp</text>
+<text x="960.0" y="757" text-anchor="middle" class="axis">12 Active Inspire Hand Actuator Drives (Right 6D | Left 6D)</text>
+<text x="680" y="614.0" text-anchor="middle" class="axis" transform="rotate(-90 680 614.0)">PCA Loading Weight</text>
+<rect x="728" y="697" width="256" height="22" rx="4" fill="#ffffff" fill-opacity="0.93" stroke="#cbd5e1"/>
+<rect x="736" y="703" width="10" height="10" fill="#dc2626"/>
+<rect x="748" y="703" width="10" height="10" fill="#2563eb"/>
+<text x="762" y="712" class="tick">BC PC2 (14.3% R−L)</text>
+<rect x="876" y="703" width="8" height="10" fill="#0f766e"/>
+<text x="888" y="712" class="tick">FPO++ PC1 (95.6% R+L)</text>
+</svg>

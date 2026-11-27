@@ -1,0 +1,17 @@
+{
+  "task": "TwoArmBoxCleanup",
+  "checkpoint_path": "downloaded_checkpoints/lainyisy_step_10000",
+  "use_ema": true,
+  "n_action_steps": 8,
+  "horizon": 16,
+  "action_dim": 24,
+  "obs_dim": 31142,
+  "num_episodes": 500,
+  "num_chunks": 21540,
+  "random_n1_success_rate": 0.406,
+  "random_n1_success_rate_se": 0.021961967125009547,
+  "avg_episode_length_steps": 343.066,
+  "avg_episode_length_chunks": 43.08,
+  "seed": 0,
+  "elapsed_sec": 2000.281114242971
+}

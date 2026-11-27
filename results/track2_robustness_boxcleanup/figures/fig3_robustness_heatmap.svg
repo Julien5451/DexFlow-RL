@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440">
+<defs><style>
+  text { font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif; fill: #111827; }
+  .title { font-size: 16px; font-weight: 700; }
+  .subtitle { font-size: 12px; fill: #6B7280; }
+  .panel-title { font-size: 13px; font-weight: 700; }
+  .axis-label { font-size: 12px; font-weight: 600; fill: #374151; }
+  .tick { font-size: 11px; fill: #374151; }
+  .val { font-size: 10px; font-weight: 700; }
+  .legend { font-size: 11.5px; font-weight: 600; }
+  .badge { font-size: 10px; font-weight: 700; }
+</style></defs>
+<rect width="960" height="440" fill="#FFFFFF" />
+
+<text x="480" y="28" class="title" text-anchor="middle">Track 2 Complete 30-Cell Robustness Matrix (Success Rate % / Avg Episode Length)</text>
+<text x="480" y="47" class="subtitle" text-anchor="middle">TwoArmBoxCleanup | 50 episodes per cell | Highlighted rows denote each policy's native training horizon</text>
+<text x="267.0" y="76.0" class="axis-label" text-anchor="middle"><tspan x="267.0" dy="0">Nominal</tspan><tspan x="267.0" dy="13.5">(Clean)</tspan></text>
+<text x="411.0" y="76.0" class="axis-label" text-anchor="middle"><tspan x="411.0" dy="0">Low Friction</tspan><tspan x="411.0" dy="13.5">(0.2x)</tspan></text>
+<text x="555.0" y="76.0" class="axis-label" text-anchor="middle"><tspan x="555.0" dy="0">High Mass</tspan><tspan x="555.0" dy="13.5">(5.0x Lid)</tspan></text>
+<text x="699.0" y="76.0" class="axis-label" text-anchor="middle"><tspan x="699.0" dy="0">Occlude</tspan><tspan x="699.0" dy="13.5">Agentview</tspan></text>
+<text x="843.0" y="76.0" class="axis-label" text-anchor="middle"><tspan x="843.0" dy="0">Occlude</tspan><tspan x="843.0" dy="13.5">Wrist0</tspan></text>
+<text x="183" y="124.0" class="tick" text-anchor="end">Base BC (H=4)</text>
+<rect x="197" y="98" width="140" height="44" rx="4" fill="#B0EFC6" stroke="#FFFFFF" stroke-width="1.5" />
+<text x="267.0" y="117.0" class="panel-title" text-anchor="middle" fill="#111827">72.0%</text>
+<text x="267.0" y="132.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 275</text>
+<rect x="341" y="98" width="140" height="44" rx="4" fill="#DAF5CC" stroke="#FFFFFF" stroke-width="1.5" />
+<text x="411.0" y="117.0" class="panel-title" text-anchor="middle" fill="#111827">54.0%</text>
+<text x="411.0" y="132.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 292</text>
+<rect x="485" y="98" width="140" height="44" rx="4" fill="#FEE5DD" stroke="#FFFFFF" stroke-width="1.5" />
+<text x="555.0" y="117.0" class="panel-title" text-anchor="middle" fill="#111827">6.0%</text>
+<text x="555.0" y="132.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 392</text>
+<rect x="629" y="98" width="140" height="44" rx="4" fill="#FEE5DD" stroke="#FFFFFF" stroke-width="1.5" />
+<text x="699.0" y="117.0" class="panel-title" text-anchor="middle" fill="#111827">6.0%</text>
+<text x="699.0" y="132.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 392</text>
+<rect x="773" y="98" width="140" height="44" rx="4" fill="#FEE7DA" stroke="#FFFFFF" stroke-width="1.5" />
+<text x="843.0" y="117.0" class="panel-title" text-anchor="middle" fill="#111827">10.0%</text>
+<text x="843.0" y="132.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 391</text>
+<text x="183" y="172.0" class="tick" text-anchor="end" font-weight="700">Base BC (H=8) ★</text>
+<rect x="197" y="146" width="140" height="44" rx="4" fill="#79C795" stroke="#111827" stroke-width="1.8" />
+<text x="267.0" y="165.0" class="panel-title" text-anchor="middle" fill="#111827">82.0%</text>
+<text x="267.0" y="180.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 267</text>
+<rect x="341" y="146" width="140" height="44" rx="4" fill="#CEF6CD" stroke="#111827" stroke-width="1.8" />
+<text x="411.0" y="165.0" class="panel-title" text-anchor="middle" fill="#111827">60.0%</text>
+<text x="411.0" y="180.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 288</text>
+<rect x="485" y="146" width="140" height="44" rx="4" fill="#FEE4DF" stroke="#111827" stroke-width="1.8" />
+<text x="555.0" y="165.0" class="panel-title" text-anchor="middle" fill="#111827">4.0%</text>
+<text x="555.0" y="180.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 396</text>
+<rect x="629" y="146" width="140" height="44" rx="4" fill="#FEE8D9" stroke="#111827" stroke-width="1.8" />
+<text x="699.0" y="165.0" class="panel-title" text-anchor="middle" fill="#111827">12.0%</text>
+<text x="699.0" y="180.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 389</text>
+<rect x="773" y="146" width="140" height="44" rx="4" fill="#FEE4DF" stroke="#111827" stroke-width="1.8" />
+<text x="843.0" y="165.0" class="panel-title" text-anchor="middle" fill="#111827">4.0%</text>
+<text x="843.0" y="180.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 392</text>
+<text x="183" y="220.0" class="tick" text-anchor="end">Base BC (H=16)</text>
+<rect x="197" y="194" width="140" height="44" rx="4" fill="#FEE6DC" stroke="#FFFFFF" stroke-width="1.5" />
+<text x="267.0" y="213.0" class="panel-title" text-anchor="middle" fill="#111827">8.0%</text>
+<text x="267.0" y="228.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 388</text>
+<rect x="341" y="194" width="140" height="44" rx="4" fill="#FEE4DF" stroke="#FFFFFF" stroke-width="1.5" />
+<text x="411.0" y="213.0" class="panel-title" text-anchor="middle" fill="#111827">4.0%</text>
+<text x="411.0" y="228.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 396</text>
+<rect x="485" y="194" width="140" height="44" rx="4" fill="#FEE2E2" stroke="#FFFFFF" stroke-width="1.5" />
+<text x="555.0" y="213.0" class="panel-title" text-anchor="middle" fill="#111827">0.0%</text>
+<text x="555.0" y="228.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 400</text>
+<rect x="629" y="194" width="140" height="44" rx="4" fill="#FEE8D9" stroke="#FFFFFF" stroke-width="1.5" />
+<text x="699.0" y="213.0" class="panel-title" text-anchor="middle" fill="#111827">12.0%</text>
+<text x="699.0" y="228.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 382</text>
+<rect x="773" y="194" width="140" height="44" rx="4" fill="#FEECD3" stroke="#FFFFFF" stroke-width="1.5" />
+<text x="843.0" y="213.0" class="panel-title" text-anchor="middle" fill="#111827">20.0%</text>
+<text x="843.0" y="228.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 379</text>
+<text x="183" y="280.0" class="tick" text-anchor="end">FPO++ 960k (H=4)</text>
+<rect x="197" y="254" width="140" height="44" rx="4" fill="#DAF5CC" stroke="#FFFFFF" stroke-width="1.5" />
+<text x="267.0" y="273.0" class="panel-title" text-anchor="middle" fill="#111827">54.0%</text>
+<text x="267.0" y="288.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 325</text>
+<rect x="341" y="254" width="140" height="44" rx="4" fill="#41A064" stroke="#FFFFFF" stroke-width="1.5" />
+<text x="411.0" y="273.0" class="panel-title" text-anchor="middle" fill="#FFFFFF">92.0%</text>
+<text x="411.0" y="288.0" class="val" text-anchor="middle" fill="#FFFFFF" opacity="0.85">len 210</text>
+<rect x="485" y="254" width="140" height="44" rx="4" fill="#FEE8D9" stroke="#FFFFFF" stroke-width="1.5" />
+<text x="555.0" y="273.0" class="panel-title" text-anchor="middle" fill="#111827">12.0%</text>
+<text x="555.0" y="288.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 382</text>
+<rect x="629" y="254" width="140" height="44" rx="4" fill="#FEE2E2" stroke="#FFFFFF" stroke-width="1.5" />
+<text x="699.0" y="273.0" class="panel-title" text-anchor="middle" fill="#111827">0.0%</text>
+<text x="699.0" y="288.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 400</text>
+<rect x="773" y="254" width="140" height="44" rx="4" fill="#FEEDD1" stroke="#FFFFFF" stroke-width="1.5" />
+<text x="843.0" y="273.0" class="panel-title" text-anchor="middle" fill="#111827">22.0%</text>
+<text x="843.0" y="288.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 379</text>
+<text x="183" y="328.0" class="tick" text-anchor="end">FPO++ 960k (H=8)</text>
+<rect x="197" y="302" width="140" height="44" rx="4" fill="#6EBF8B" stroke="#FFFFFF" stroke-width="1.5" />
+<text x="267.0" y="321.0" class="panel-title" text-anchor="middle" fill="#FFFFFF">84.0%</text>
+<text x="267.0" y="336.0" class="val" text-anchor="middle" fill="#FFFFFF" opacity="0.85">len 233</text>
+<rect x="341" y="302" width="140" height="44" rx="4" fill="#2B9051" stroke="#FFFFFF" stroke-width="1.5" />
+<text x="411.0" y="321.0" class="panel-title" text-anchor="middle" fill="#FFFFFF">96.0%</text>
+<text x="411.0" y="336.0" class="val" text-anchor="middle" fill="#FFFFFF" opacity="0.85">len 184</text>
+<rect x="485" y="302" width="140" height="44" rx="4" fill="#E1F5CB" stroke="#FFFFFF" stroke-width="1.5" />
+<text x="555.0" y="321.0" class="panel-title" text-anchor="middle" fill="#111827">50.0%</text>
+<text x="555.0" y="336.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 308</text>
+<rect x="629" y="302" width="140" height="44" rx="4" fill="#FEE2E2" stroke="#FFFFFF" stroke-width="1.5" />
+<text x="699.0" y="321.0" class="panel-title" text-anchor="middle" fill="#111827">0.0%</text>
+<text x="699.0" y="336.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 400</text>
+<rect x="773" y="302" width="140" height="44" rx="4" fill="#FEECD3" stroke="#FFFFFF" stroke-width="1.5" />
+<text x="843.0" y="321.0" class="panel-title" text-anchor="middle" fill="#111827">20.0%</text>
+<text x="843.0" y="336.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 363</text>
+<text x="183" y="376.0" class="tick" text-anchor="end" font-weight="700">FPO++ 960k (H=16) ★</text>
+<rect x="197" y="350" width="140" height="44" rx="4" fill="#15803D" stroke="#111827" stroke-width="1.8" />
+<text x="267.0" y="369.0" class="panel-title" text-anchor="middle" fill="#FFFFFF">100.0%</text>
+<text x="267.0" y="384.0" class="val" text-anchor="middle" fill="#FFFFFF" opacity="0.85">len 190</text>
+<rect x="341" y="350" width="140" height="44" rx="4" fill="#15803D" stroke="#111827" stroke-width="1.8" />
+<text x="411.0" y="369.0" class="panel-title" text-anchor="middle" fill="#FFFFFF">100.0%</text>
+<text x="411.0" y="384.0" class="val" text-anchor="middle" fill="#FFFFFF" opacity="0.85">len 176</text>
+<rect x="485" y="350" width="140" height="44" rx="4" fill="#CAF6CE" stroke="#111827" stroke-width="1.8" />
+<text x="555.0" y="369.0" class="panel-title" text-anchor="middle" fill="#111827">62.0%</text>
+<text x="555.0" y="384.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 288</text>
+<rect x="629" y="350" width="140" height="44" rx="4" fill="#FEE5DD" stroke="#111827" stroke-width="1.8" />
+<text x="699.0" y="369.0" class="panel-title" text-anchor="middle" fill="#111827">6.0%</text>
+<text x="699.0" y="384.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 390</text>
+<rect x="773" y="350" width="140" height="44" rx="4" fill="#FEF2C9" stroke="#111827" stroke-width="1.8" />
+<text x="843.0" y="369.0" class="panel-title" text-anchor="middle" fill="#111827">32.0%</text>
+<text x="843.0" y="384.0" class="val" text-anchor="middle" fill="#111827" opacity="0.85">len 346</text>
+</svg>

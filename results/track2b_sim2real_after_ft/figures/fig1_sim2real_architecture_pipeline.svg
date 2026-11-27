@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="560" viewBox="0 0 1240 560">
+<defs>
+      <style>
+        .title { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #0f172a; }
+        .sub { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 11.5px; fill: #475569; }
+        .colh { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #ffffff; }
+        .bh { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 11.5px; font-weight: 700; fill: #0f172a; }
+        .bt { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 10.2px; fill: #334155; }
+        .metric { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 10.8px; font-weight: 700; fill: #047857; }
+        .warn { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 10.4px; font-weight: 700; fill: #b91c1c; }
+      </style>
+      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      </marker>
+    </defs>
+<rect x="0" y="0" width="1240" height="560" fill="#ffffff"/>
+<text x="620.0" y="30" text-anchor="middle" class="title">Track 2B: Closed-Loop Sim2Real Diagnosis &amp; Two-Prong Mitigation Architecture (TwoArmBoxCleanup)</text>
+<text x="620.0" y="49" text-anchor="middle" class="sub">24-DoF Bimanual Inspire Dexterous Hands (3×84×84 Cameras + 38D Proprioception, Frozen ViT Encoder, H=16 Flow Matching Policy)</text>
+<rect x="30" y="72" width="340" height="456" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+<rect x="30" y="72" width="340" height="34" rx="10" fill="#1e293b"/>
+<rect x="30" y="92" width="340" height="14" fill="#1e293b"/>
+<text x="200.0" y="94" text-anchor="middle" class="colh">Stage 1: 14-Condition Sim2Real Audit</text>
+<rect x="430" y="72" width="390" height="456" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+<rect x="430" y="72" width="390" height="34" rx="10" fill="#1d4ed8"/>
+<rect x="430" y="92" width="390" height="14" fill="#1d4ed8"/>
+<text x="625.0" y="94" text-anchor="middle" class="colh">Stage 2: Two-Prong Mitigation Mechanisms</text>
+<rect x="880" y="72" width="330" height="456" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/>
+<rect x="880" y="72" width="330" height="34" rx="10" fill="#047857"/>
+<rect x="880" y="92" width="330" height="14" fill="#047857"/>
+<text x="1045.0" y="94" text-anchor="middle" class="colh">Stage 3: Verified Recovery (50 eps/cond)</text>
+<rect x="46" y="118" width="308" height="88" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="58" y="136" class="bh">1. Physical &amp; Actuator Mismatch</text>
+<text x="58" y="152" class="bt">• Friction 0.2× | Lid Mass 5.0×</text>
+<text x="58" y="165" class="bt">• Wrist OSC + Inspire Finger Kp: 0.5×, 1.3×</text>
+<text x="58" y="178" class="bt">• 1st-Order Motor EMA Lag (α = 0.50)</text>
+<text x="58" y="197" class="bt">Nominal FPO++: 66% mass | 84% lag | 88% Kp0.5</text>
+<rect x="46" y="217" width="308" height="88" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="58" y="235" class="bh">2. Communication &amp; Perception Latency</text>
+<text x="58" y="251" class="bt">• Δt_obs = 1 step (50 ms @ 20 Hz)</text>
+<text x="58" y="264" class="bt">• Δt_obs=1 + Δt_act=1 (100 ms closed-loop)</text>
+<text x="58" y="277" class="bt">• Fast H=16 chunks desynchronize at boundaries</text>
+<text x="58" y="296" class="warn">Nominal FPO++ drops 100% → 82% (50ms) / 58% (100ms)</text>
+<rect x="46" y="316" width="308" height="88" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="58" y="334" class="bh">3. Proprioceptive Noise &amp; Drift</text>
+<text x="58" y="350" class="bt">• 38D state: eef_pos (±5mm), quat, 24D qpos</text>
+<text x="58" y="363" class="bt">• Per-step Gaussian jitter + per-episode bias</text>
+<text x="58" y="376" class="bt">• Unit-quaternion re-normalization enforced</text>
+<text x="58" y="395" class="bt">Nominal FPO++: 92% (-8%) vs Base BC 68%</text>
+<rect x="46" y="415" width="308" height="88" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="58" y="433" class="bh">4. Multi-View Visual Occlusion (Critical)</text>
+<text x="58" y="449" class="bt">• agentview 24×24 center patch (8.2% area)</text>
+<text x="58" y="462" class="bt">• agentview 100% blackout (wrist+proprio only)</text>
+<text x="58" y="475" class="bt">• robot0_eye_in_hand 24×24 wrist patch</text>
+<text x="58" y="494" class="warn">CATACLYSM: 100% → 14% patch / 2% blackout!</text>
+<rect x="448" y="122" width="354" height="160" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+<rect x="448" y="122" width="354" height="26" rx="8" fill="#dbeafe"/>
+<text x="460" y="139" class="bh" fill="#1e3a8a">Prong A: Zero-Training Chunk-Boundary Latency Alignment</text>
+<text x="460" y="164" class="bt">Exploits Flow Matching H=16 (800 ms) action-chunk lookahead:</text>
+<text x="460" y="180" class="bt">• On step t=0 (stationary): execute full a[0 : 16]</text>
+<text x="460" y="196" class="bt">• On replan boundaries (t &gt; 0) under total delay δ = Δt_obs + Δt_act:</text>
+<text x="460" y="212" class="bt">    Discard stale prefix a[0 : δ], dispatch phase-aligned a[δ : 16]</text>
+<text x="460" y="228" class="bt">    Shorten open-loop cycle to (16 − δ) steps before replanning</text>
+<text x="460" y="244" class="bt">• Cost: 0 GPU training steps, 0 extra parameters!</text>
+<text x="460" y="260" class="bt">• Key condition: requires RL-induced unimodality (FPO++ ✓, BC ✗)</text>
+<rect x="448" y="302" width="354" height="208" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+<rect x="448" y="302" width="354" height="26" rx="8" fill="#dbeafe"/>
+<text x="460" y="319" class="bh" fill="#1e3a8a">Prong B: 15-Iter Sim2Real DR + Multi-View Dropout FPO++</text>
+<text x="460" y="344.0" class="bt">Resumed from Nominal FPO++ (step 960k → 1.68M, +720k steps):</text>
+<text x="460" y="361.5" class="bt">• 20% Clean Nominal Anchor episodes (preserves 98–100% clean SR)</text>
+<text x="460" y="379.0" class="bt">• 80% Compound DR episodes (Frozen ViT + trainable Flow Actor):</text>
+<text x="460" y="396.5" class="bt">    - agentview 20–42px patch (p=0.30) + full blackout (p=0.15)</text>
+<text x="460" y="414.0" class="bt">    - wrist camera 20–42px patch (p=0.15, L/R random)</text>
+<text x="460" y="431.5" class="bt">    - Friction U[0.3, 1.2], Lid Mass U[0.7, 4.0]</text>
+<text x="460" y="449.0" class="bt">    - Arm OSC &amp; Inspire Hand Kp U[0.6, 1.3], EMA Lag U[0, 0.4]</text>
+<text x="460" y="466.5" class="bt">    - Proprioceptive noise + episode calibration bias (p=0.50)</text>
+<text x="460" y="484.0" class="bt">• Outcome: DR Train SR 38.8% → 62.3% (Eval Rand 44.4% → 62.2%)</text>
+<rect x="896" y="118" width="298" height="88" rx="6" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+<text x="908" y="135" class="bh">Latency Alignment (Zero Training)</text>
+<text x="908" y="150.0" class="bt">• 50ms:  82.0% → 92.0% (Nom) | 98.0% (DR)</text>
+<text x="908" y="162.5" class="bt">• 100ms: 58.0% → 98.0% (+40.0%, z=5.4σ!)</text>
+<text x="908" y="175.0" class="bt">• AvgLen restored: 305.9 → 196.5 steps</text>
+<text x="908" y="198" class="metric">vs. Base BC (H=8): 74% → 48% (-26%)</text>
+<rect x="896" y="217" width="298" height="88" rx="6" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+<text x="908" y="234" class="bh">Agentview Occlusion Cured (+66%!)</text>
+<text x="908" y="249.0" class="bt">• occlude_agentview_24px: 14.0% → 80.0%!</text>
+<text x="908" y="261.5" class="bt">• 5.7× recovery (AvgLen 379.5 → 247.9)</text>
+<text x="908" y="274.0" class="bt">• Frozen ViT + Flow UNet fuses wrist+periphery</text>
+<text x="908" y="297" class="metric">Nominal retention: 98.0% (only -2% cost)</text>
+<rect x="896" y="316" width="298" height="88" rx="6" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+<text x="908" y="333" class="bh">Physical, Motor &amp; Proprio Boosted</text>
+<text x="908" y="348.0" class="bt">• low_friction 0.2×: 98% → 100.0%</text>
+<text x="908" y="360.5" class="bt">• high_mass 5.0×:    66% → 70.0% (best: 86%)</text>
+<text x="908" y="373.0" class="bt">• motor_lag α=0.5:   84% → 90.0% (+6%)</text>
+<text x="908" y="385.5" class="bt">• proprio_noise:     92% → 98.0% (+6%)</text>
+<text x="908" y="396" class="metric">motor_kp 0.5× / 1.3×: 88–94% / 100%</text>
+<rect x="896" y="415" width="298" height="88" rx="6" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+<text x="908" y="432" class="bh">Honest Boundary Identified</text>
+<text x="908" y="447.0" class="bt">• drop_agentview_full (100% blackout): 0%</text>
+<text x="908" y="459.5" class="bt">• Sparse R=0 desert + initial wrist blindspot</text>
+<text x="908" y="472.0" class="bt">• Needs progressive mask curriculum / DAgger</text>
+<text x="908" y="495" class="warn">Clear roadmap for next-gen blind fusion</text>
+<line x1="370" y1="220" x2="428" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="370" y1="395" x2="428" y2="395" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="820" y1="200" x2="878" y2="170" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="820" y1="395" x2="878" y2="320" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>
