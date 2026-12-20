@@ -118,5 +118,5 @@
 <rect x="1103.5" y="169.9" width="30.0" height="228.1" rx="2" fill="#059669" />
 <text x="1118.5" y="164.9" class="val" text-anchor="middle" fill="#059669">74%</text>
 <text x="1100.5" y="414" class="tick" text-anchor="middle"><tspan x="1100.5" dy="0">σ=0.25</tspan><tspan x="1100.5" dy="13">N=32</tspan></text>
-<text x="590" y="458" class="subtitle" text-anchor="middle">Key Finding: Shrinking proposal temp σ: 1.0-&gt;0.25 lifts N=1 from 37%-&gt;71%; adding LCB β=0.25 (N=32) reaches 74.0% (+4% over zero_sampling) and beats Mean in 5/5 paired configs.</text>
+<text x="590" y="458" class="subtitle" text-anchor="middle">Key Finding: Shrinking proposal temp σ: 1.0-&gt;0.25 lifts N=1 from 37%-&gt;71%; adding LCB β=0.25 (N=32) reaches 74.0% (+4% over zero_sampling) and beats Mean in 5/5 matched configs (indep. evals; p=0.635 vs 71%).</text>
 </svg>

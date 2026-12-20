@@ -1,0 +1,189 @@
+[
+  {
+    "track": "PhaseB",
+    "task": "TwoArmBoxCleanup",
+    "embodiment": "24-DoF Bimanual Inspire",
+    "method": "FPO++ 960k (15x3200 mb24/ga3)",
+    "metric_name": "Nominal Zero / Rand SR",
+    "value": "98.3%-100.0% / 88.3%",
+    "baseline": "74.0% BC / 25.0% RL init",
+    "audit_status": "verified",
+    "source": "docs/ENVIRONMENT.md"
+  },
+  {
+    "track": "Track1",
+    "task": "TwoArmThreading",
+    "embodiment": "14-DoF Bimanual Panda",
+    "method": "FPO++ 7.20M (200 ep)",
+    "metric_name": "Zero / Rand SR",
+    "value": "92.5% / 52.5%",
+    "baseline": "Vanilla FPO 68.0% / 34.0% (+24.5%, z=6.4s)",
+    "audit_status": "verified",
+    "source": "results/track1_threading_eval200/track1_eval200_results.csv"
+  },
+  {
+    "track": "Track1",
+    "task": "TwoArmThreading",
+    "embodiment": "14-DoF Bimanual Panda",
+    "method": "ASPO 2.40M (200 ep)",
+    "metric_name": "Zero / Rand SR",
+    "value": "45.0% / 16.0%",
+    "baseline": "FPO++ 2.40M 50.5% / 25.0%",
+    "audit_status": "verified",
+    "source": "results/track1_threading_eval200/track1_eval200_results.csv"
+  },
+  {
+    "track": "Track2",
+    "task": "TwoArmBoxCleanup",
+    "embodiment": "24-DoF Bimanual Inspire",
+    "method": "FPO++ 960k (Zero-DR)",
+    "metric_name": "5.0x Mass / 24px Agentview Occ",
+    "value": "66.0% / 14.0%",
+    "baseline": "Base BC 6.0% / 34.0%",
+    "audit_status": "verified",
+    "source": "results/track2_robustness_boxcleanup/robustness_results.csv"
+  },
+  {
+    "track": "Track2B",
+    "task": "TwoArmBoxCleanup",
+    "embodiment": "24-DoF Bimanual Inspire",
+    "method": "Zero-Train Latency Align [2:16]",
+    "metric_name": "100ms Delay SR",
+    "value": "98.0%",
+    "baseline": "58.0% raw (+40.0%; P0 Exp 2 decouples freq)",
+    "audit_status": "verified",
+    "source": "results/track2b_sim2real_after_ft/sim2real_results.csv"
+  },
+  {
+    "track": "Track2B",
+    "task": "TwoArmBoxCleanup",
+    "embodiment": "24-DoF Bimanual Inspire",
+    "method": "15-Iter Sim2Real DR (1.68M)",
+    "metric_name": "24px Agentview Occ / Nominal SR",
+    "value": "80.0% / 98.0%",
+    "baseline": "14.0% / 98.0% (5.7x recovery, z=8.7s)",
+    "audit_status": "verified",
+    "source": "results/track2b_sim2real_after_ft/sim2real_results.csv"
+  },
+  {
+    "track": "Track3A",
+    "task": "TwoArmBoxCleanup",
+    "embodiment": "24-DoF Base BC (H=8)",
+    "method": "Best-of-N Single MSE Q (N=32)",
+    "metric_name": "Stochastic BoN SR (+1.0ms)",
+    "value": "72.5%",
+    "baseline": "41.2% N=1 / 67.5% zero_sampling",
+    "audit_status": "audit_clean_iql_46.2%",
+    "source": "results/track3a_iql_audit_clean/"
+  },
+  {
+    "track": "Track3B",
+    "task": "TwoArmThreading",
+    "embodiment": "14-DoF Vanilla FPO 7.2M",
+    "method": "Low-Temp sigma=0.25 + LCB N=32",
+    "metric_name": "BoN SR (+2.5ms)",
+    "value": "74.0%",
+    "baseline": "37.0% sigma=1 N=1 / 71.0% sigma=0.25 N=1 (p=0.635)",
+    "audit_status": "verified",
+    "source": "results/track3b_threading_vfpo_7.2M/"
+  },
+  {
+    "track": "Track4",
+    "task": "TwoArmBoxCleanup",
+    "embodiment": "24-DoF Bimanual Inspire",
+    "method": "Postural Synergy PCA",
+    "metric_name": "Bimanual Anti-Phase PC2 Variance",
+    "value": "1.9% action / 2.1% qpos",
+    "baseline": "Base BC 14.3% / 10.9% (7.5x reduction)",
+    "audit_status": "verified",
+    "source": "results/track4_inspire_kinematics/kinematics_summary.json"
+  },
+  {
+    "track": "Track5A",
+    "task": "Can",
+    "embodiment": "7-DoF Panda",
+    "method": "Flow-BC x0/x0 @ 3k steps",
+    "metric_name": "Zero / Rand SR",
+    "value": "96.0% / 96.0%",
+    "baseline": "u/u 92% / 46%; u/eps 48% / 6%",
+    "audit_status": "verified",
+    "source": "results/track5a_il_ablation/"
+  },
+  {
+    "track": "Track5B",
+    "task": "Can",
+    "embodiment": "7-DoF Panda",
+    "method": "Converged BC (step_6000) -> FPO++",
+    "metric_name": "Peak Zero / Final Rand SR",
+    "value": "100.0% / 88.3%",
+    "baseline": "Early BC (step_1000) 96.7% / 31.7% (+56.6%)",
+    "audit_status": "verified",
+    "source": "results/track5b_can_plasticity/"
+  },
+  {
+    "track": "Track5C",
+    "task": "TwoArmThreading",
+    "embodiment": "14-DoF Bimanual Panda",
+    "method": "Distilled Student (FPOInit FrozenViT)",
+    "metric_name": "H=8 Zero / Rand SR & Jerk",
+    "value": "89.0% / 58.0% (9.3x lower jerk)",
+    "baseline": "FPO++ Teacher @ H=8: 11.0% / 4.0%",
+    "audit_status": "audit_clean",
+    "source": "results/track5c_threading_distill_audit_clean/distill_results.csv"
+  },
+  {
+    "track": "Track6",
+    "task": "Unitree-Go2 (Isaac Lab)",
+    "embodiment": "12-DoF Quadruped (4096 envs)",
+    "method": "FPO-PPO vs FPO-ASPO @ eps=0.01",
+    "metric_name": "Mean Return @ 600 iters",
+    "value": "+23.18 (PPO) vs +8.54 (ASPO)",
+    "baseline": "2.71x PPO advantage; eps 0.05->0.01 crashes ASPO -76%",
+    "audit_status": "audit_clean",
+    "source": "results/track6_isaaclab_audit_clean/"
+  },
+  {
+    "track": "Track7",
+    "task": "TwoArmBoxCleanup",
+    "embodiment": "24-DoF Bimanual Inspire",
+    "method": "Arm B Asym Tactile Critic (Clean)",
+    "metric_name": "All-7 Stress / Occ+Slip / Nominal",
+    "value": "67.1% / 84.0% / 74.0%",
+    "baseline": "Arm A VisionDR: 61.1% / 30.0% / 100.0% (P0 Exp 1 isolates)",
+    "audit_status": "audit_clean",
+    "source": "results/track7_visuotactile_audit_clean/eval_unified/track7_eval_results.csv"
+  },
+  {
+    "track": "Track7",
+    "task": "TwoArmBoxCleanup",
+    "embodiment": "24-DoF Bimanual Inspire",
+    "method": "Arm C Visuo-Tactile / D1 / D2 (Clean)",
+    "metric_name": "All-7 Stress / Blackout Delta / Jerk",
+    "value": "65.7% / +2.9% / D1 0.261 (6.8x down)",
+    "baseline": "D1 96.1% & D2 91.7% retention; D2 84% #1 noise+slip",
+    "audit_status": "audit_clean",
+    "source": "results/track7_visuotactile_audit_clean/eval_unified/track7_eval_results.csv"
+  },
+  {
+    "track": "Track8",
+    "task": "Shadow Hand Cube (Isaac Lab)",
+    "embodiment": "20-DoF Shadow Hand (4096 envs)",
+    "method": "Part A Scratch PPO vs FPO-PPO/ASPO",
+    "metric_name": "Nominal / 6-OOD Consec Rotations",
+    "value": "PPO 25.71-26.00 / 12.61 vs FPO-PPO 16.25 / 6.95",
+    "baseline": "163.8M scratch steps; value_loss_coef=1e-3 fixes critic starvation",
+    "audit_status": "verified",
+    "source": "results/track8_shadow_hand/partC_robustness/track8_robustness_results.csv"
+  },
+  {
+    "track": "Track8",
+    "task": "Shadow Hand Cube (Isaac Lab)",
+    "embodiment": "20-DoF Shadow Hand (2048 eval envs)",
+    "method": "Part B/C Flow BC -> FPO-ASPO eps=0.01",
+    "metric_name": "Nominal / 6-OOD Consec Rotations",
+    "value": "16.18 / 7.53 (46.5% retention, sweeps 7/7)",
+    "baseline": "Gauss BC->PPO 7.64 / 2.77 (2.72x); Flow BC 14.52 / 6.62",
+    "audit_status": "verified",
+    "source": "results/track8_shadow_hand/partC_robustness/track8_robustness_results.csv"
+  }
+]

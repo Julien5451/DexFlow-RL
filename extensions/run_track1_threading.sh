@@ -8,33 +8,30 @@
 #   MODE=aspo         : Official TwoArmThreading ASPO  (aspo, per-sample, Huber+STE — 1-flag diff vs fpo++!)
 #   MODE=vanilla_fpo  : Official TwoArmThreading Vanilla FPO (ppo, per-action, MSE, no clamps)
 #
-# Single-script exact --total_timesteps + timeout + optional trap EXIT cloud shutdown.
+# Single-script exact --total_timesteps + timeout + guaranteed trap EXIT auto-shutdown.
 # NEVER uses external watcher / pkill. NEVER sets expandable_segments:True.
 #
-# Examples:
-#   # 1. Preflight profiling (~18 min):
-#   MODE=profile bash extensions/run_track1_threading.sh 2>&1 | tee track1_profile.log
+# Examples on AutoDL:
+#   # 1. Preflight profiling (~18 min, auto-shutdown off or on):
+#   AUTO_SHUTDOWN=0 MODE=profile bash /root/autodl-tmp/FPO++/extensions/run_track1_threading.sh 2>&1 | tee /root/autodl-tmp/FPO++/track1_profile.log
 #
-#   # 2. Full run in tmux:
-#   tmux new -d -s track1_fpo 'MODE=fpo++ SEED=0 TOTAL_TIMESTEPS=7200000 bash extensions/run_track1_threading.sh 2>&1 | tee track1_fpo++_s0.log'
+#   # 2. Full run in tmux (after setting exact TOTAL_TIMESTEPS from profiling):
+#   tmux new -d -s track1_fpo 'MODE=fpo++ SEED=0 TOTAL_TIMESTEPS=1920000 bash /root/autodl-tmp/FPO++/extensions/run_track1_threading.sh 2>&1 | tee /root/autodl-tmp/FPO++/track1_fpo++_s0.log'
 # =============================================================================
 set -euo pipefail
 
 MODE="${MODE:-profile}"
 SEED="${SEED:-0}"
-TOTAL_TIMESTEPS="${TOTAL_TIMESTEPS:-1920000}"  # 40 iters * 48k/iter (override as needed, e.g. 7200000)
+TOTAL_TIMESTEPS="${TOTAL_TIMESTEPS:-1920000}"  # 40 iters * 48k/iter (override after profiling)
 ROLLOUT_FREQ="${ROLLOUT_FREQ:-5}"
 EVAL_EPISODES="${EVAL_EPISODES:-60}"
 SAVE_FREQ="${SAVE_FREQ:-10}"
-AUTO_SHUTDOWN="${AUTO_SHUTDOWN:-0}"
+AUTO_SHUTDOWN="${AUTO_SHUTDOWN:-1}"
 TIMEOUT_SEC="${TIMEOUT_SEC:-28800}"           # 8h hard safety ceiling (bump to 54000 for 100-iter resume)
 RESUME_FROM="${RESUME_FROM:-}"                # Optional: path to checkpoints/latest for exact zero-loss resume
-WANDB_ENTITY="${WANDB_ENTITY:-your-wandb-entity}"
-WANDB_PROJECT="${WANDB_PROJECT:-FPO++}"
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT_DIR="${FPO_ROOT:-$(cd "${SCRIPT_DIR}/.." && pwd)}"
-MANIP_DIR="${FPO_MANIP_DIR:-${ROOT_DIR}/fpo-control/manipulation_experiments}"
+ROOT_DIR="/root/autodl-tmp/FPO++"
+MANIP_DIR="${ROOT_DIR}/fpo-control/manipulation_experiments"
 EXT_DIR="${ROOT_DIR}/extensions"
 BASE_CKPT="downloaded_checkpoints/6vqrn614_step_10000"
 RUN_ROOT="${ROOT_DIR}/storage/runs"
@@ -69,10 +66,10 @@ cleanup_and_shutdown() {
     echo "=== LAST 5 LINES OF aspo_diag.jsonl ==="
     tail -n 5 "${OUT_DIR}/aspo_diag.jsonl"
   fi
-  df -h "${ROOT_DIR}" || true
+  df -h / /root/autodl-tmp || true
   sync
   if [[ "${AUTO_SHUTDOWN}" == "1" ]]; then
-    echo "[$(date '+%F %T')] AUTO_SHUTDOWN=1 -> shutting down cloud instance in 10s..."
+    echo "[$(date '+%F %T')] AUTO_SHUTDOWN=1 -> shutting down AutoDL instance in 10s..."
     sleep 10
     /usr/bin/shutdown || shutdown -h now || true
   else
@@ -82,16 +79,10 @@ cleanup_and_shutdown() {
 trap cleanup_and_shutdown EXIT
 
 # Activate env & clean proxy/CUDA env
-if [[ -f "${ROOT_DIR}/activate.sh" ]]; then
-  source "${ROOT_DIR}/activate.sh"
-elif [[ -f "${MANIP_DIR}/source_env.sh" ]]; then
-  source "${MANIP_DIR}/source_env.sh"
-fi
+source "${ROOT_DIR}/activate.sh"
 unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY all_proxy ALL_PROXY || true
-export MUJOCO_GL="${MUJOCO_GL:-egl}"
-export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
 export FPO_MANIP_DIR="${MANIP_DIR}"
-export WANDB_MODE="${WANDB_MODE:-offline}"
+export WANDB_MODE=offline
 cd "${MANIP_DIR}"
 
 if [[ ! -d "${BASE_CKPT}" ]]; then
@@ -109,8 +100,8 @@ SHARED_ARGS=(
   --base_policy_local_path "${BASE_CKPT}"
   --load-ema True
   --wandb_enable True
-  --wandb_entity "${WANDB_ENTITY}"
-  --wandb_project "${WANDB_PROJECT}"
+  --wandb_entity st_julien-texas-a-m-university
+  --wandb_project "FPO++"
   --task TwoArmThreading
   --eval_env TwoArmThreading
   --discount 0.999

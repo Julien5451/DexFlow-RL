@@ -1,0 +1,28 @@
+{
+  "task": "Isaac-Velocity-Flat-G1-v0",
+  "num_envs": 4096,
+  "max_iterations": 600,
+  "seed": 0,
+  "trust_region_mode": "aspo",
+  "clip_param": 0.05,
+  "schedule": "fixed",
+  "cfm_loss_reduction": "sqrt",
+  "train_sec": 4350.2,
+  "peak_vram_gb": 13.11,
+  "eval": {
+    "zero": {
+      "completed_episodes": 4102,
+      "mean_reward": 16.1725,
+      "std_reward": 10.8639,
+      "mean_ep_len": 445.15,
+      "elapsed_sec": 49.0
+    },
+    "random": {
+      "completed_episodes": 4112,
+      "mean_reward": 11.9205,
+      "std_reward": 8.0235,
+      "mean_ep_len": 444.47,
+      "elapsed_sec": 49.6
+    }
+  }
+}

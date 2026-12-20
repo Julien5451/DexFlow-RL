@@ -8,11 +8,11 @@
 #   Stage 2: Track 4 Post-Hoc 24-DoF Bimanual Inspire Hand Kinematics,
 #            Counterfactual State-Matched Wrist-vs-Finger Drift & Synergy PCA.
 #
-# Single-script with hard timeout + optional trap EXIT cloud shutdown.
+# Single-script with hard timeout + guaranteed trap EXIT auto-shutdown.
 # NEVER sets PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True.
 #
-# Usage:
-#   tmux new -d -s phaseE_run1 'bash extensions/run_phaseE_run1_diag_and_kinematics.sh 2>&1 | tee phaseE_run1.log'
+# Usage on AutoDL:
+#   tmux new -d -s phaseE_run1 'bash /root/autodl-tmp/FPO++/extensions/run_phaseE_run1_diag_and_kinematics.sh 2>&1 | tee /root/autodl-tmp/FPO++/phaseE_run1.log'
 # =============================================================================
 set -euo pipefail
 
@@ -22,11 +22,10 @@ NUM_EPISODES_KINEMATICS="${NUM_EPISODES_KINEMATICS:-50}"
 NUM_ENVS_SIM2REAL="${NUM_ENVS_SIM2REAL:-15}"
 NUM_ENVS_KINEMATICS="${NUM_ENVS_KINEMATICS:-10}"
 SAVE_VIDEOS="${SAVE_VIDEOS:-True}"
-AUTO_SHUTDOWN="${AUTO_SHUTDOWN:-0}"
+AUTO_SHUTDOWN="${AUTO_SHUTDOWN:-1}"
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT_DIR="${FPO_ROOT:-$(cd "${SCRIPT_DIR}/.." && pwd)}"
-MANIP_DIR="${FPO_MANIP_DIR:-${ROOT_DIR}/fpo-control/manipulation_experiments}"
+ROOT_DIR="/root/autodl-tmp/FPO++"
+MANIP_DIR="${ROOT_DIR}/fpo-control/manipulation_experiments"
 EXT_DIR="${ROOT_DIR}/extensions"
 RUN_ROOT="${ROOT_DIR}/storage/runs"
 
@@ -58,10 +57,10 @@ cleanup_and_shutdown() {
     echo "=== Track 4 Kinematics Summary ==="
     cat "${OUT_KINEMATICS}/kinematics_summary.md"
   fi
-  df -h "${ROOT_DIR}" || true
+  df -h / /root/autodl-tmp || true
   sync
   if [[ "${AUTO_SHUTDOWN}" == "1" ]]; then
-    echo "[$(date '+%F %T')] AUTO_SHUTDOWN=1 -> shutting down cloud instance in 10s..."
+    echo "[$(date '+%F %T')] AUTO_SHUTDOWN=1 -> shutting down AutoDL instance in 10s..."
     sleep 10
     /usr/bin/shutdown || shutdown -h now || true
   else
@@ -70,17 +69,11 @@ cleanup_and_shutdown() {
 }
 trap cleanup_and_shutdown EXIT
 
-if [[ -f "${ROOT_DIR}/activate.sh" ]]; then
-  source "${ROOT_DIR}/activate.sh"
-elif [[ -f "${MANIP_DIR}/source_env.sh" ]]; then
-  source "${MANIP_DIR}/source_env.sh"
-fi
+source "${ROOT_DIR}/activate.sh"
 unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY all_proxy ALL_PROXY || true
-export MUJOCO_GL="${MUJOCO_GL:-egl}"
-export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
 export FPO_MANIP_DIR="${MANIP_DIR}"
 export PYTHONPATH="${MANIP_DIR}:${EXT_DIR}:${PYTHONPATH:-}"
-export WANDB_MODE="${WANDB_MODE:-offline}"
+export WANDB_MODE=offline
 cd "${MANIP_DIR}"
 
 if [[ ! -d "${BC_CKPT}" ]]; then

@@ -1,15 +1,4 @@
 #!/usr/bin/env python
-"""
-Diagnostic & Zero-Loss Checkpoint-Resume Wrapper for FPO++ Manipulation RL Fine-Tuning.
-
-Adapted from upstream `amazon-far/fpo-control/manipulation_experiments/finetune_online_rl.py`
-(commit 8f460e4) so that upstream `fpo-control/` remains 100% unmodified while adding:
-  1. Split positive- vs. negative-advantage (`A > 0` vs. `A <= 0`) CFM ratio, clipping,
-     SPO quadratic pullback, and exact additive actor gradient telemetry (`aspo_diag.jsonl`).
-  2. L2 parameter drift tracking from the initial frozen pretrained Flow-BC actor (`bc_drift`).
-  3. Zero-loss checkpoint resume (`--resume_from_dir`) restoring actor, critic, both optimizers,
-     both LR schedulers, `global_step`, and `best_eval_success_rate`.
-"""
 
 from __future__ import annotations
 
@@ -170,7 +159,7 @@ class FlowPPOConfig:
     # W&B
     wandb_enable: bool = True
     wandb_project: Optional[str] = "flow-bc-fpo-finetuning"
-    wandb_entity: str = field(default_factory=lambda: os.environ.get("WANDB_ENTITY", "your-wandb-entity"))
+    wandb_entity: str = "far-wandb"
     wandb_notes: Optional[str] = None
     wandb_continue_run_id: Optional[str] = None
     experiment: str = "finetune_fpo"
@@ -841,7 +830,7 @@ def main(cfg: FlowPPOConfig):
         local_batch_size = batch_size
         minibatch_size = max(batch_size // cfg.num_minibatches, 1)
 
-    num_iterations = cfg.total_timesteps // batch_size
+    num_iterations = max(1, cfg.total_timesteps // (cfg.data_collection_steps * cfg.num_envs))
     assert cfg.gradient_accumulation_steps <= cfg.num_minibatches
     effective_minibatch_size = minibatch_size * cfg.gradient_accumulation_steps
     logger.info(f"[Rank {rank}] Grad accum steps: {cfg.gradient_accumulation_steps} | "
@@ -879,16 +868,26 @@ def main(cfg: FlowPPOConfig):
         eps=1e-5,
         weight_decay=1e-6,
     )
+    _actor_sched_name = (
+        "constant_with_warmup"
+        if cfg.lr_scheduler_name == "constant" and cfg.lr_scheduler_actor_warmup_steps > 0
+        else cfg.lr_scheduler_name
+    )
     lr_scheduler_actor = get_scheduler(
-        name=cfg.lr_scheduler_name,
+        name=_actor_sched_name,
         optimizer=optimizer_actor,
         num_warmup_steps=cfg.lr_scheduler_actor_warmup_steps,
         num_training_steps=num_iterations,
     )
     critic_params = critic.parameters()
     optimizer_critic = optim.AdamW(critic_params, lr=cfg.learning_rate_critic, eps=1e-5, weight_decay=1e-6)
+    _critic_sched_name = (
+        "constant_with_warmup"
+        if cfg.lr_scheduler_name == "constant" and cfg.lr_scheduler_critic_warmup_steps > 0
+        else cfg.lr_scheduler_name
+    )
     lr_scheduler_critic = get_scheduler(
-        name=cfg.lr_scheduler_name,
+        name=_critic_sched_name,
         optimizer=optimizer_critic,
         num_warmup_steps=cfg.lr_scheduler_critic_warmup_steps,
         num_training_steps=num_iterations,
@@ -1038,8 +1037,12 @@ def main(cfg: FlowPPOConfig):
                 f"Global step (approx): {global_step}/{cfg.total_timesteps}", "yellow"
             ))
 
+        # [Audit Fix 1.1] Clear per-iteration invalid CFM mask so mid-chunk dones never leak across iterations!
+        cfm_value_invalid_stored.zero_()
+
         if cfg.reset_every_iteration:
             next_obs, _ = env.reset()
+            next_done.zero_()
             actor_module.reset()
 
         done_episodes = 0
@@ -1104,16 +1107,13 @@ def main(cfg: FlowPPOConfig):
                     if rank == 0:
                         global_step += cfg.num_envs
 
-                # Get CFM values for the chunk
+                # [Audit Fix 1.2] Do NOT zero next_done at chunk end so episodes ending at
+                # action_idx == n_action_steps - 1 (e.g., 400-step timeouts) retain true GAE boundaries!
                 actor_module.reset()
-                next_done[:] = False
 
                 curr_obs_chunk = first_obs_from_chunk
                 curr_obs_chunk["action"] = actions_stored[step - action_idx:step].permute(1, 0, 2).to(device)
 
-                # actions_stored
-                # curr_obs_chunk["action"] = actions_stored[step - horizon:step] 
-                
                 # For FPO finetuning
                 cfm_loss, cfm_loss_t, cfm_loss_eps = get_cfm_values(
                     actor, curr_obs_chunk, n_action_samples
@@ -1122,21 +1122,20 @@ def main(cfg: FlowPPOConfig):
                 cfm_loss_ts_stored[step - action_idx:step] = cfm_loss_t.cpu()
                 cfm_loss_epsilons_stored[step - action_idx:step] = cfm_loss_eps.cpu()
 
-                # For DPPO finetuning
-                # mdp_x_t_paths_stored: (n_action_steps, sampling_steps, num_envs_per_process, action_dim) 
-                # ->: (num_envs_per_process, n_action_steps, sampling_steps, action_dim)
-                curr_obs_chunk["mdp_x_t_path"] = mdp_x_t_paths_stored[step - action_idx:step].permute(2, 0, 1, 3).to(device)
-                dppo_log_prob, dppo_entropy, dppo_sde_sigma = get_log_prob_and_entropy(actor, curr_obs_chunk) # dppo_log_prob: (num_envs, horizon, sampling_steps)
-                dppo_log_probs_stored[step - action_idx:step] = dppo_log_prob.permute(1, 2, 0).cpu()
-                # dppo_entropy and dppo_sde_sigma are not stored during data collection, only used during training
+                # [Audit Fix 1.6] Only compute DPPO 10-step Euler log-probs when loss_mode == "dppo"
+                if cfg.loss_mode == "dppo":
+                    curr_obs_chunk["mdp_x_t_path"] = mdp_x_t_paths_stored[step - action_idx:step].permute(2, 0, 1, 3).to(device)
+                    dppo_log_prob, dppo_entropy, dppo_sde_sigma = get_log_prob_and_entropy(actor, curr_obs_chunk)
+                    dppo_log_probs_stored[step - action_idx:step] = dppo_log_prob.permute(1, 2, 0).cpu()
 
-                # Should be used both for FPO and DPPO finetuning
+                # [Audit Fix 1.1b] Skip index 0 of chunk_dones (marks previous chunk's terminal step);
+                # only mask steps AFTER a mid-chunk done (action_idx in 1..H-1) inside this chunk.
                 chunk_dones = dones_stored[step - action_idx:step]
-                cfm_value_invalid_chunk = cfm_value_invalid_stored[step - action_idx:step]
+                cfm_value_invalid_chunk = torch.zeros_like(cfm_value_invalid_stored[step - action_idx:step])
                 for i in range(num_envs_per_process):
-                    chunk_done_idx = torch.where(chunk_dones[:, i] == 1)[0]
+                    chunk_done_idx = torch.where(chunk_dones[1:, i] == 1)[0]
                     if len(chunk_done_idx) > 0:
-                        cfm_value_invalid_chunk[chunk_done_idx:, i] = 1
+                        cfm_value_invalid_chunk[chunk_done_idx[0] + 1:, i] = 1
                 cfm_value_invalid_stored[step - action_idx:step] = cfm_value_invalid_chunk
 
         # Local SR for this rank
@@ -1407,7 +1406,7 @@ def main(cfg: FlowPPOConfig):
                     _per_elem_pg_loss = -spo_obj
                     pg_loss = _per_elem_pg_loss.mean()
                 elif cfg.trust_region_mode == "aspo":
-                    clipfracs += [0.0]
+                    # [Audit Fix 1.3] Removed stray clipfracs += [0.0] that halved logged ASPO clipfrac
                     spo_obj = mb_advantages * ratio - mb_advantages.abs() / (2.0 * cfg.spo_clip_coef) * (ratio - 1.0) ** 2
                     spo_obj = -spo_obj
                     pg_loss1 = -mb_advantages * ratio
@@ -1418,11 +1417,11 @@ def main(cfg: FlowPPOConfig):
                     # positive-advantage sample and leaked it onto negatives too, so ASPO was
                     # optimizing a corrupted objective. Matches loco impl (flow_rsl_rl ppo.py).
                     ppo_obj = torch.max(pg_loss1, pg_loss2)
-                    positive_mask = mb_advantages > 0
-                    if cfg.do_chunk_level_ppo:
-                        clipfracs += [((ratio - 1.0).abs() > cfg.clip_coef)[positive_mask[:, 0], :].float().mean().item()]
-                    else:
+                    positive_mask = (mb_advantages > 0).expand_as(ratio)
+                    if positive_mask.any():
                         clipfracs += [((ratio - 1.0).abs() > cfg.clip_coef)[positive_mask].float().mean().item()]
+                    else:
+                        clipfracs += [0.0]
                     _per_elem_pg_loss = torch.where(mb_advantages > 0, ppo_obj, spo_obj)
                     pg_loss = _per_elem_pg_loss.mean()
                 else:

@@ -1,0 +1,10 @@
+{
+  "policy": "shadow_bc_flow",
+  "steps": 40000,
+  "batch_size": 1024,
+  "ema_decay": 0.995,
+  "best_val_cfm_sqrt": 1.06598,
+  "final_val_vel_mse": 0.23836,
+  "train_sec": 185.5,
+  "ckpt_path": "/root/autodl-tmp/FPO++/storage/runs/track8_shadow_hand/partB/bc_models/shadow_bc_flow/bc_flow.pt"
+}

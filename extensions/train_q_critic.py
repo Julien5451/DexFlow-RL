@@ -59,6 +59,7 @@ class TrainQConfig:
     gamma: float = 0.96             # chunk-level discount (for H=8, 0.96^35 ~ 0.24)
     expectile_tau: float = 0.7      # only used when target_mode == "td_expectile"
     polyak_tau: float = 0.005       # target Q update rate for td_expectile
+    iql_target_subset_size: int = 2 # [Audit Fix 4] Clipped Double-Q subset (2) instead of min over all K=5
     num_ensembles: int = 1
     bootstrap_ensemble: bool = True
     latent_dim: int = 256
@@ -279,6 +280,7 @@ def main(cfg: TrainQConfig) -> None:
         value_optim = torch.optim.AdamW(value_net.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
         value_sched = torch.optim.lr_scheduler.CosineAnnealingLR(value_optim, T_max=max(1, cfg.epochs))
         target_critic = copy.deepcopy(critic).to(device)
+        target_critic.eval()  # [Audit Fix 4] Keep target_critic in eval() so Dropout is disabled on targets!
         for p in target_critic.parameters():
             p.requires_grad_(False)
     elif cfg.target_mode != "mc":
@@ -340,12 +342,21 @@ def main(cfg: TrainQConfig) -> None:
             perm_v = train_idx_gpu[torch.randperm(n_train, device=device)]
 
             for start in range(0, n_train, cfg.batch_size):
-                # 1. Update V(s) toward expectile_tau of target Q_min(s, a)
+                # 1. Update V(s) toward expectile_tau of clipped Double-Q target (subset size M=2, .eval()!)
                 idx_v = perm_v[start : start + cfg.batch_size]
                 obs_v = obs_cond_gpu[idx_v].float()
                 act_v = act_flat_gpu[idx_v].float()
+                target_critic.eval()
                 with torch.no_grad():
-                    q_targ, _, _ = target_critic.score(obs_v, act_v, mode="min")
+                    k_tot = len(target_critic.members)
+                    m_sub = min(max(1, cfg.iql_target_subset_size), k_tot)
+                    if m_sub == k_tot:
+                        q_targ, _, _ = target_critic.score(obs_v, act_v, mode="min")
+                    else:
+                        sub_ids = torch.randperm(k_tot, device=device)[:m_sub].tolist()
+                        q_preds = torch.stack([target_critic.members[sid](obs_v, act_v) for sid in sub_ids], dim=0)
+                        q_targ = q_preds.min(dim=0).values
+                value_net.train()
                 v_pred = value_net(obs_v)
                 v_loss = expectile_loss(q_targ - v_pred, cfg.expectile_tau)
                 value_optim.zero_grad()
@@ -354,7 +365,8 @@ def main(cfg: TrainQConfig) -> None:
                 value_optim.step()
                 epoch_v_losses.append(float(v_loss.item()))
 
-                # 2. Update each ensemble Q_k(s, a) toward r + gamma * (1 - done) * V(s')
+                # 2. Update each ensemble Q_k(s, a) toward r + gamma * (1 - done) * V(s') with value_net.eval()!
+                value_net.eval()
                 for k, member in enumerate(critic.members):
                     idx_q = member_perms[k][start : start + cfg.batch_size]
                     if len(idx_q) == 0:
@@ -386,6 +398,7 @@ def main(cfg: TrainQConfig) -> None:
                 with torch.no_grad():
                     for p, pt in zip(critic.parameters(), target_critic.parameters()):
                         pt.data.mul_(1.0 - cfg.polyak_tau).add_(cfg.polyak_tau * p.data)
+                target_critic.eval()
 
             for sched in member_scheds:
                 sched.step()
@@ -407,11 +420,11 @@ def main(cfg: TrainQConfig) -> None:
             val_metrics["train_v_loss"] = float(np.mean(epoch_v_losses))
         history.append(val_metrics)
 
-        # Select best checkpoint (scale-invariant ranking quality for IQL; Spearman - 0.5*MSE for MC)
+        # Select best checkpoint (penalize MSE overfitting more strongly on MC to prevent late overfit epochs)
         if cfg.target_mode == "td_expectile":
             selection_score = val_metrics["val_spearman_mc"] + 0.5 * val_metrics["val_auroc_all"]
         else:
-            selection_score = val_metrics["val_spearman_mc"] - 0.5 * val_metrics["val_mse"]
+            selection_score = val_metrics["val_spearman_mc"] - 2.0 * val_metrics["val_mse"]
         if selection_score > best_val_score:
             best_val_score = selection_score
             best_state_dict = copy.deepcopy(critic.state_dict())

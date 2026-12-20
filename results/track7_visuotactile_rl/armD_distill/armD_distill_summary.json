@@ -1,0 +1,166 @@
+{
+  "config": {
+    "teacher_checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track7_visuotactile_rl/armC_visuotactile_dr/checkpoints/best",
+    "student_init_checkpoint": "/root/autodl-tmp/FPO++/saved_policies/boxcleanup_fpo++_960k",
+    "output_dir": "/root/autodl-tmp/FPO++/storage/runs/track7_visuotactile_rl/armD_distill",
+    "env_name": "TwoArmBoxCleanup",
+    "collect_num_envs": 12,
+    "target_zero_episodes": 200,
+    "target_sigma_episodes": 100,
+    "collect_noise_std": 0.25,
+    "train_steps": 3000,
+    "batch_size": 256,
+    "lr": 0.0001,
+    "lr_backbone": 1e-05,
+    "seed": 0,
+    "device": "cuda"
+  },
+  "collect_stats": {
+    "zero": {
+      "kept": 200,
+      "attempts": 322,
+      "teacher_dr_sr": 0.6211,
+      "elapsed_sec": 1251.3
+    },
+    "sigma_0.25": {
+      "kept": 100,
+      "attempts": 158,
+      "teacher_dr_sr": 0.6329,
+      "elapsed_sec": 617.1
+    }
+  },
+  "students": [
+    {
+      "name": "ArmD1_VisionOnly_Student",
+      "include_torque": false,
+      "steps": 3000,
+      "train_sec": 245.6,
+      "peak_vram_gb": 1.54,
+      "final_cfm_loss": 0.58041,
+      "loss_curve": [
+        {
+          "step": 1,
+          "cfm_loss": 1.04876,
+          "grad_norm": 4.365
+        },
+        {
+          "step": 300,
+          "cfm_loss": 0.67188,
+          "grad_norm": 1.992
+        },
+        {
+          "step": 600,
+          "cfm_loss": 0.6522,
+          "grad_norm": 1.643
+        },
+        {
+          "step": 900,
+          "cfm_loss": 0.64026,
+          "grad_norm": 1.584
+        },
+        {
+          "step": 1200,
+          "cfm_loss": 0.61391,
+          "grad_norm": 1.51
+        },
+        {
+          "step": 1500,
+          "cfm_loss": 0.57932,
+          "grad_norm": 1.345
+        },
+        {
+          "step": 1800,
+          "cfm_loss": 0.58777,
+          "grad_norm": 1.138
+        },
+        {
+          "step": 2100,
+          "cfm_loss": 0.59107,
+          "grad_norm": 1.0
+        },
+        {
+          "step": 2400,
+          "cfm_loss": 0.58774,
+          "grad_norm": 0.927
+        },
+        {
+          "step": 2700,
+          "cfm_loss": 0.60555,
+          "grad_norm": 0.834
+        },
+        {
+          "step": 3000,
+          "cfm_loss": 0.58041,
+          "grad_norm": 0.898
+        }
+      ],
+      "checkpoint_dir": "/root/autodl-tmp/FPO++/storage/runs/track7_visuotactile_rl/armD_distill/students/ArmD1_VisionOnly_Student"
+    },
+    {
+      "name": "ArmD2_VisionTorque_Student",
+      "include_torque": true,
+      "steps": 3000,
+      "train_sec": 248.7,
+      "peak_vram_gb": 1.55,
+      "final_cfm_loss": 0.5362,
+      "loss_curve": [
+        {
+          "step": 1,
+          "cfm_loss": 1.02961,
+          "grad_norm": 4.147
+        },
+        {
+          "step": 300,
+          "cfm_loss": 0.65728,
+          "grad_norm": 1.643
+        },
+        {
+          "step": 600,
+          "cfm_loss": 0.63997,
+          "grad_norm": 1.486
+        },
+        {
+          "step": 900,
+          "cfm_loss": 0.61978,
+          "grad_norm": 1.762
+        },
+        {
+          "step": 1200,
+          "cfm_loss": 0.61095,
+          "grad_norm": 1.35
+        },
+        {
+          "step": 1500,
+          "cfm_loss": 0.59842,
+          "grad_norm": 1.372
+        },
+        {
+          "step": 1800,
+          "cfm_loss": 0.55468,
+          "grad_norm": 1.113
+        },
+        {
+          "step": 2100,
+          "cfm_loss": 0.57215,
+          "grad_norm": 0.976
+        },
+        {
+          "step": 2400,
+          "cfm_loss": 0.5909,
+          "grad_norm": 1.056
+        },
+        {
+          "step": 2700,
+          "cfm_loss": 0.56085,
+          "grad_norm": 1.065
+        },
+        {
+          "step": 3000,
+          "cfm_loss": 0.5362,
+          "grad_norm": 0.844
+        }
+      ],
+      "checkpoint_dir": "/root/autodl-tmp/FPO++/storage/runs/track7_visuotactile_rl/armD_distill/students/ArmD2_VisionTorque_Student"
+    }
+  ]
+}

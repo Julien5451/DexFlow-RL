@@ -1,0 +1,142 @@
+{
+  "run_name": "can_unet_128_u_aug",
+  "config": {
+    "run_name": "can_unet_128_u_aug",
+    "dataset": "ankile/robomimic-mh-can-image",
+    "eval_env": "Can",
+    "image_observation_keys": [
+      "robot0_eye_in_hand_image"
+    ],
+    "steps": 6000,
+    "batch_size": 512,
+    "learning_rate": 0.0001,
+    "lr_backbone": 1e-05,
+    "weight_decay": 1e-06,
+    "grad_clip_norm": 25.0,
+    "ema_power": 0.995,
+    "num_workers": 8,
+    "seed": 3,
+    "vision_backbone": "vit",
+    "network_architecture": "unet",
+    "mlp_dims": [
+      1024,
+      1024,
+      1024
+    ],
+    "down_dims": [
+      128,
+      256,
+      512
+    ],
+    "horizon": 16,
+    "n_action_steps": 8,
+    "sampling_steps": 10,
+    "flow_network_output_param": "u",
+    "cfm_loss_mode": "u",
+    "cfm_loss_use_huber": false,
+    "cfm_loss_huber_delta": 0.5,
+    "enable_geometric_augmentations": true,
+    "eval_steps": [
+      1000,
+      3000,
+      6000
+    ],
+    "save_steps": [
+      6000
+    ],
+    "eval_num_envs": 15,
+    "eval_num_episodes": 50,
+    "log_freq": 200,
+    "profile_only_steps": 0,
+    "cache_path": null,
+    "output_dir": "/root/autodl-tmp/FPO++/storage/runs/track5a_il_ablation/can_unet_128_u_aug",
+    "device": "cuda",
+    "debug": false
+  },
+  "params": {
+    "total_params": 90275803,
+    "vision_params": 381184,
+    "flow_head_params": 89894619,
+    "film_params": 74618880
+  },
+  "peak_vram_gb": 2.55,
+  "mean_step_ms": 65.29,
+  "train_steps_per_sec": 15.32,
+  "ode_10step_b1_latency_ms": 59.43,
+  "final_train_loss": 2.0464,
+  "total_elapsed_sec": 1019.9,
+  "eval_history": [
+    {
+      "step": 1000,
+      "zero": {
+        "episodes": 50,
+        "successes": 0,
+        "success_rate": 0.0,
+        "success_rate_se": 0.0,
+        "avg_len": 300.0,
+        "ode_straightness": 0.9593,
+        "action_jerk": 0.15923,
+        "elapsed_sec": 62.4
+      },
+      "ode_10step_b1_latency_ms": 60.09,
+      "random": {
+        "episodes": 50,
+        "successes": 16,
+        "success_rate": 0.32,
+        "success_rate_se": 0.066,
+        "avg_len": 267.8,
+        "ode_straightness": 0.9679,
+        "action_jerk": 0.45473,
+        "elapsed_sec": 101.8
+      }
+    },
+    {
+      "step": 3000,
+      "zero": {
+        "episodes": 50,
+        "successes": 29,
+        "success_rate": 0.58,
+        "success_rate_se": 0.0698,
+        "avg_len": 274.6,
+        "ode_straightness": 0.9833,
+        "action_jerk": 0.09096,
+        "elapsed_sec": 116.6
+      },
+      "ode_10step_b1_latency_ms": 56.48,
+      "random": {
+        "episodes": 50,
+        "successes": 28,
+        "success_rate": 0.56,
+        "success_rate_se": 0.0702,
+        "avg_len": 242.1,
+        "ode_straightness": 0.9756,
+        "action_jerk": 0.30778,
+        "elapsed_sec": 98.0
+      }
+    },
+    {
+      "step": 6000,
+      "zero": {
+        "episodes": 50,
+        "successes": 37,
+        "success_rate": 0.74,
+        "success_rate_se": 0.062,
+        "avg_len": 219.8,
+        "ode_straightness": 0.9838,
+        "action_jerk": 0.10346,
+        "elapsed_sec": 110.0
+      },
+      "ode_10step_b1_latency_ms": 59.43,
+      "random": {
+        "episodes": 50,
+        "successes": 33,
+        "success_rate": 0.66,
+        "success_rate_se": 0.067,
+        "avg_len": 225.1,
+        "ode_straightness": 0.9826,
+        "action_jerk": 0.26755,
+        "elapsed_sec": 109.7
+      }
+    }
+  ]
+}

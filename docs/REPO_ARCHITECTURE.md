@@ -1,12 +1,10 @@
 # FPO++ Manipulation Codebase Architecture & Algorithm Walkthrough
 
-[← Back to Main README](../README.md) | [简体中文首页](../README_zh.md) | [Final Report](FINAL_REPORT.md) | [Environment](ENVIRONMENT.md) | [Experiments](EXPERIMENTS.md)
+This document maps every algorithmic component of **FPO++ (Flow Policy Optimization)** to its exact implementation in `fpo-control/manipulation_experiments/`, and explicitly distinguishes the general paper formulation ([arXiv:2602.02481](https://arxiv.org/abs/2602.02481)) from what the manipulation fine-tuning codebase actually executes.
 
-This document maps every algorithmic component of **FPO++ (Flow Policy Optimization)** to its exact implementation in [`amazon-far/fpo-control`](https://github.com/amazon-far/fpo-control) (`manipulation_experiments/`, commit `8f460e4`), and explicitly distinguishes the general paper formulation ([arXiv:2602.02481](https://arxiv.org/abs/2602.02481)) from what the manipulation fine-tuning codebase actually executes.
-
-> **Repository Separation:** Upstream `fpo-control/` contains two completely independent pipelines:
+> **Repository Separation:** `fpo-control/` contains two completely independent pipelines:
 > - `isaaclab_experiments/` — From-scratch RL for locomotion & motion tracking in NVIDIA Isaac Lab (4096 GPU envs, uses ASPO).
-> - `manipulation_experiments/` — **Our focus:** BC pretraining + online RL fine-tuning for vision-based robotic manipulation in Robosuite / DexMimicGen (CPU MuJoCo envs + GPU EGL rendering).
+> - `manipulation_experiments/` — **Our focus:** BC pretraining + online RL fine-tuning for vision-based robotic manipulation in Robosuite / DexMimicGen (30 CPU MuJoCo envs + GPU EGL rendering).
 
 ---
 
@@ -17,9 +15,9 @@ flowchart LR
     A["HF LeRobot Dataset<br/>(Robomimic / DexMimicGen)"] --> B["pretrain_flow_bc.py<br/>Flow Matching BC (L2 velocity loss + EMA)"]
     B --> C["Pretrained Checkpoint<br/>policy/{config.json, model.safetensors}<br/>+ optimizer.pt (ema_state_dict)"]
     C --> D["finetune_online_rl.py<br/>Load EMA -> Freeze ViT -> Init Critic"]
-    D --> E["Rollout Collection<br/>AsyncVectorEnv (15x3200 on RTX 4090)<br/>16-step action chunks"]
+    D --> E["Rollout Collection<br/>AsyncVectorEnv (30 MuJoCo EGL envs)<br/>16-step action chunks"]
     E --> F["Compute Old CFM Loss<br/>(8 MC (t, eps) pairs per chunk)<br/>+ GAE Advantages"]
-    F --> G["PPO Minibatch Updates<br/>10 epochs x 8 opt steps (mb24/ga3)<br/>Per-sample / Per-action Ratios"]
+    F --> G["PPO Minibatch Updates<br/>10 epochs x 8 minibatches<br/>Per-sample / Per-action Ratios"]
     G --> H["Eval (eval_all_ranks)<br/>Zero & Random Sampling<br/>+ Annotated MP4 + W&B"]
     G --> E
 ```
@@ -40,9 +38,7 @@ flowchart LR
 - **Normalization:** LeRobot `Normalize` and `Unnormalize` (`MEAN_STD` for visual, state, and action features) stored inside the policy state dict (`src/flow_model.py` L92–94).
 - **Flow Formulation & ODE Sampling (`src/flow_model.py`):**
   - **Interpolation convention (`get_cfm_loss`, L579):**
-
     $$x_t = (1 - t) x_0 + t x_1, \quad t \sim \mathcal{U}(0, 1), \quad x_1 = \epsilon \sim \mathcal{N}(0, I)$$
-
     where $t=0$ is the clean action chunk $x_0$ and $t=1$ is pure Gaussian noise $x_1$. Target velocity (`cfm_loss_mode="u"`, L605) is $u = x_1 - x_0$.
   - **Inference via Euler integration (`predict_action_chunk`, L254–335):**
     - Schedule (`get_schedule`, L196–198): `torch.linspace(1.0, 0.0, sampling_steps + 1)` with `sampling_steps=10` ($dt = -0.1$).
@@ -69,9 +65,7 @@ flowchart LR
 
 1. **Modified Huber CFM Loss (`src/flow_model.py` L665–681):**
    - When `cfm_loss_use_huber=True` (**FPO++**), element-wise error uses a scaled Huber loss matching MSE inside $|e| \le \delta$:
-
      $$\ell_\delta(e) = \begin{cases} e^2 & |e| \le \delta \\ 2\delta |e| - \delta^2 & |e| > \delta \end{cases}$$
-
    - When `cfm_loss_use_huber=False` (**Vanilla FPO**), uses standard MSE $e^2$.
    - Averaged over the action dimension `D` (`cfm_loss.mean(-1)` at L550) to produce shape `(T, B, n_action_samples)`.
 2. **Monte Carlo Sampling at Rollout Time (`finetune_online_rl.py` L1027–1039):**
@@ -88,9 +82,7 @@ flowchart LR
      - `group_size = n_action_samples if cfg.cfm_loss_average_group_size == -1 else cfg.cfm_loss_average_group_size`
      - `n_groups = n_action_samples // group_size`
      - Reshapes `(B, T, 8)` → `(B, T, n_groups, group_size)`, sums over `T`, averages over `group_size` (`dim=-1`), then computes:
-
        $$\log \hat{\rho} = \mathcal{L}_{\text{CFM}}^{\text{old}} - \mathcal{L}_{\text{CFM}}^{\text{curr}}, \qquad \hat{\rho} = \exp(\text{clamp\_ste}(\log \hat{\rho}, \pm c))$$
-
      - **FPO++ (`cfm_loss_average_group_size=1`):** `n_groups=8, group_size=1` → **8 independent per-sample ratios** per action chunk (reduces gradient variance, increases effective sample count).
      - **Vanilla FPO (`cfm_loss_average_group_size=-1`):** `n_groups=1, group_size=8` → averages all 8 CFM losses *before* exponentiating into **1 per-action ratio** per chunk.
    - **Chunk-level advantage alignment (L1221):** `mb_advantages = mb_advantages[:, 0:1]` — uses the GAE advantage at the **first** step of the chunk and broadcasts it across `n_groups`.
@@ -107,10 +99,10 @@ flowchart LR
 ---
 
 ### 2.5 Trust Region Implementation: PPO vs. SPO vs. ASPO
-- **Implementation:** `finetune_online_rl.py` L1297–1325 (and instrumented in [`extensions/finetune_online_rl_diag.py`](../extensions/finetune_online_rl_diag.py)).
+- **Implementation:** `finetune_online_rl.py` L1297–1325.
   - **`ppo`:** Standard clipped surrogate $\mathcal{L}_{\text{PPO}} = \mathbb{E}\left[\max(-A \hat{\rho},\; -A\,\text{clip}(\hat{\rho}, 1-\epsilon, 1+\epsilon))\right]$ with tight `clip_coef` (`0.01`–`0.03`).
   - **`spo`:** Quadratic trust-region penalty $\mathcal{L}_{\text{SPO}} = -\mathbb{E}\left[A \hat{\rho} - \frac{|A|}{2\epsilon_{\text{spo}}}(\hat{\rho} - 1)^2\right]$ (`spo_clip_coef=0.01`).
-  - **`aspo`:** Asymmetric surrogate — applies `ppo_obj` when $A > 0$ and `spo_obj` when $A \le 0$ via `torch.where(mb_advantages > 0, ppo_obj, spo_obj).mean()` (L1302–1319, fixed in upstream commit `8f460e4` so `ppo_obj` stays element-wise before `torch.where`). See [`FINAL_REPORT.md` Section 2.3](FINAL_REPORT.md#23-formal-theoretical-synthesis--empirical-alignment-propositions-1--2) for formal Proposition 2 explaining why ASPO still underperforms PPO on pretrained Flow-BC manifolds.
+  - **`aspo`:** Asymmetric surrogate — applies `ppo_obj` when $A > 0$ and `spo_obj` when $A \le 0$ via `torch.where(mb_advantages > 0, ppo_obj, spo_obj).mean()` (L1302–1319). Note the inline comment at L1308–1312 confirming a fix so `ppo_obj` stays element-wise before `torch.where`.
 
 ---
 
@@ -132,8 +124,20 @@ flowchart LR
   - **Sparse binary reward & early termination (L312–314):** `success = (reward == 1.0)` sets `terminated=True`; timeout sets `truncated=True`.
   - **Vectorization (L686–702):** `gym.vector.AsyncVectorEnv(..., shared_memory=True, copy=True, context="spawn", autoreset_mode=SAME_STEP)` in production; `SyncVectorEnv` when `--debug True`.
 - **Collection loop (`finetune_online_rl.py` L957–1057):**
-  - `reset_every_iteration=True` resets all parallel envs each iteration.
-  - Official L40S config collects `1600` steps × `30` envs = **48,000 env steps/iteration** (`3,000` chunks of length 16); our single-RTX 4090 config collects `3200` steps × `15` envs = **48,000 env steps/iteration** with `mb=24, ga=3` (`125 × 3 = 375` identical effective minibatch).
+  - `reset_every_iteration=True` resets all 30 envs each iteration.
+  - Collects `data_collection_steps=1600` steps × `num_envs=30` = **48,000 env steps/iteration** (`3,000` chunks of length 16).
+  - All rollout tensors are stored on **CPU RAM** (L906–925) and transferred to GPU per minibatch (`num_minibatches=8` → `375` chunks/minibatch, `update_epochs=10`).
+
+---
+
+### 2.8 Checkpoint Loading, Evaluation & Logging
+- **Checkpoint Loading:**
+  - `finetune_online_rl.py` (L609–687): Rank 0 loads from `--base_policy_local_path` (recommended: Google Drive folder) or W&B artifact, reads `policy/config.json`, `policy/model.safetensors`, and `optimizer.pt` (`ema_state_dict`), broadcasts to all ranks via `dist.broadcast_object_list`, and copies EMA weights into `actor.model` when `--load-ema True`.
+  - `eval_checkpoint.py` (L393–468): Standalone evaluator supporting `--local_checkpoint_path` or `--wandb_run_id`.
+- **Evaluation (`finetune_online_rl.py` `eval_all_ranks` L346–459 & L1519–1621):**
+  - Triggers at Iteration 1, every `rollout_freq=2` iterations, and final iteration.
+  - Deep-copies actor, evaluates **both** `zero_sampling=True` (200 eps) and `zero_sampling=False` (200 eps) = **400 total eval episodes per eval cycle**.
+  - Renders `240×320` frames via `env.render()`, annotates with PIL text, writes MP4 via `imageio` (ffmpeg), and uploads both video and checkpoints (`step_<N>`, `latest`, `best`) to W&B.
 
 ---
 
@@ -141,12 +145,12 @@ flowchart LR
 
 | Topic | Paper / General FPO++ Description | Actual `manipulation_experiments/` Implementation | Engineering Impact |
 |---|---|---|---|
-| **Trust Region (`ASPO` vs `PPO`)** | Paper highlights **ASPO** (asymmetric PPO/SPO) as a core component of FPO++ (essential for from-scratch RL in `isaaclab_experiments/`). | **All 5 main manipulation benchmark FPO++ runs use `--trust_region_mode ppo`**, NOT `aspo` (`README.md` L154, `scripts/run_main_benchmark.sh` L122). ASPO hurts BC fine-tuning and is only tested in Experiment 3 ablation (`run_fpo_ablation.sh`). | Keep `trust_region_mode=ppo` for main manipulation benchmarks; see Track 1 for full ASPO mechanistic diagnosis. |
-| **Huber Loss & STE Clamping** | Paper focuses conceptually on per-sample ratios and trust region stability. | Manipulation FPO++ relies heavily on **modified Huber CFM loss** (`cfm_loss_use_huber=True`, $\delta \in \{0.1, 0.5, 1.0\}$) + **STE clamping** (`clamp_old_cfm_loss=4`, `clamp_logratio=5`, except Square = `None`). Vanilla FPO disables both. | Preserve exact per-task Huber $\delta$ and clamping flags for faithful reproduction. |
-| **Action Execution Horizon** | Base BC policies are pretrained with `horizon=16`, `n_action_steps=8`. | RL fine-tuning overrides `--n_action_steps 16` (`reproduce.md` L227, `finetune_online_rl.py` L694–698) so full 16-step chunks execute open-loop. | Creates horizon lock-in between BC (`H=8`) and RL (`H=16`), systematically analyzed in Track 2. |
-| **Single-GPU DDP Requirement (Bug)** | `reproduce.md` states all runs use `--distributed True`. | Running with `--distributed False` **crashes at `finetune_online_rl.py:1073`** (`UnboundLocalError: episodes_global` is only assigned inside `if is_ddp:`). Also DDP sets `actor.ema_model = None` (L773). | **Always** launch single-GPU training with `torchrun --nproc_per_node=1 ... --distributed True`. |
-| **`num_iterations` vs. Actual Loop Bound (Quirk)** | `total_timesteps` is 5M (Can/Box) or 8M (Square/Tray/Threading). | L822 computes `num_iterations = total_timesteps // batch_size` (using chunks = 3000 → displays `1666`), **but** the actual `while` loop (L949) terminates at `iteration * steps * envs >= total_timesteps` = **`105` iterations (5M)** or **`167` iterations (8M)**! | Crucial for runtime planning: a 5M run is **105 iterations** (not 1666). |
-| **Wasted DPPO Forward Pass in FPO Mode (Quirk)** | FPO++ does not use DPPO log-probs. | `finetune_online_rl.py` L1044–1046 still computes `get_log_prob_and_entropy` (10 Euler forward passes/chunk) during rollout collection even when `loss_mode="fpo"`. | Minor compute overhead (~2–5% of iteration time); left untouched for baseline fidelity. |
-| **`eval_checkpoint.py --save_video False` Crash (Bug)** | `--save_video` is a boolean CLI option. | When `save_video=False`, `episode_frames[env_idx]` is empty, so `eval_checkpoint.py:226` (`episode_frames[env_idx].pop(-1)`) raises `IndexError`. | Always keep `--save_video True` when running upstream `eval_checkpoint.py`. |
+| **Trust Region (`ASPO` vs `PPO`)** | Paper highlights **ASPO** (asymmetric PPO/SPO) as a core component of FPO++ (essential for from-scratch RL in `isaaclab_experiments/`). | **All 5 main manipulation benchmark FPO++ runs use `--trust_region_mode ppo`**, NOT `aspo` (`README.md` L154, `scripts/run_main_benchmark.sh` L122). ASPO hurts BC fine-tuning and is only tested in Experiment 3 ablation (`run_fpo_ablation.sh`). | Do **not** enable `aspo` for the primary manipulation reproduction; keep `trust_region_mode=ppo`. |
+| **Huber Loss & STE Clamping** | Paper focuses conceptually on per-sample ratios and trust region stability. | Manipulation FPO++ relies heavily on **modified Huber CFM loss** (`cfm_loss_use_huber=True`, $\delta \in \{0.1, 0.5, 1.0\}$) + **STE clamping** (`clamp_old_cfm_loss=4`, `clamp_logratio=5`, except Square = `None`). Vanilla FPO disables both. | Must preserve exact per-task Huber $\delta$ and clamping flags for faithful reproduction. |
+| **Action Execution Horizon** | Base BC policies are pretrained with `horizon=16`, `n_action_steps=8`. | RL fine-tuning overrides `--n_action_steps 16` (`reproduce.md` L227, `finetune_online_rl.py` L694–698) so full 16-step chunks execute open-loop. | Expect a slight shift between BC evaluation (`n_action_steps=8`) and RL chunk execution (`n_action_steps=16`). |
+| **Single-GPU DDP Requirement (Bug)** | `reproduce.md` states all runs use `--distributed True`. | Running with `--distributed False` **crashes at `finetune_online_rl.py:1073`** (`UnboundLocalError: episodes_global` is only assigned inside `if is_ddp:`). Also DDP sets `actor.ema_model = None` (L773). | **Always** launch single-GPU training with `torchrun --nproc_per_node=1 finetune_online_rl.py --distributed True`. |
+| **`num_iterations` vs. Actual Loop Bound (Quirk)** | `total_timesteps` is 5M (Can/Box) or 8M (Square/Tray/Threading). | L822 computes `num_iterations = total_timesteps // batch_size` (using chunks = 3000 → displays `1666`), **but** the actual `while` loop (L949) terminates at `iteration * 1600 * 30 >= total_timesteps` = **`105` iterations (5M)** or **`167` iterations (8M)**! | Crucial for runtime planning: a 5M run is **105 iterations** (not 1666), with **~53 eval cycles** at `rollout_freq=2`. |
+| **Wasted DPPO Forward Pass in FPO Mode (Quirk)** | FPO++ does not use DPPO log-probs. | `finetune_online_rl.py` L1044–1046 still computes `get_log_prob_and_entropy` (10 Euler forward passes/chunk) during rollout collection even when `loss_mode="fpo"`. | Minor compute overhead (~2–5% of iteration time); leave untouched for baseline fidelity. |
+| **`eval_checkpoint.py --save_video False` Crash (Bug)** | `--save_video` is a boolean CLI option. | When `save_video=False`, `episode_frames[env_idx]` is empty, so `eval_checkpoint.py:226` (`episode_frames[env_idx].pop(-1)`) raises `IndexError`. | Always keep `--save_video True` when running `eval_checkpoint.py`. |
 | **Unused `target_kl` / `early_stop`** | Config exposes `target_kl=0.1`. | `early_stop` (L1148, L1371) is never set to `True`; all 10 epochs always run. | No KL early stopping occurs in the official code. |
-| **W&B Default Entity** | `reproduce.md` refers to `SOME-WANDB-ENTITY`. | Upstream scripts default to `--wandb_entity far-wandb` (private Amazon FAR entity). | External users must pass `--wandb_entity "$WANDB_ENTITY"` (or `WANDB_MODE=offline`) and `--base_policy_local_path`. |
+| **W&B Default Entity** | `reproduce.md` refers to `SOME-WANDB-ENTITY`. | Scripts default to `--wandb_entity far-wandb` (private Amazon FAR entity). | External users must pass `--wandb_entity <your_entity>` and `--base_policy_local_path`. |

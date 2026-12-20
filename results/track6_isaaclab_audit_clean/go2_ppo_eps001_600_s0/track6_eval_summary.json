@@ -1,0 +1,42 @@
+{
+  "task": "Isaac-Velocity-Flat-Unitree-Go2-v0",
+  "num_envs": 4096,
+  "max_iterations": 600,
+  "seed": 0,
+  "trust_region_mode": "ppo",
+  "clip_param": 0.01,
+  "schedule": "fixed",
+  "cfm_loss_reduction": "sqrt",
+  "train_sec": 1525.3,
+  "peak_vram_gb": 3.61,
+  "eval": {
+    "zero": {
+      "completed_episodes": 4096,
+      "mean_reward": 13.491,
+      "std_reward": 7.1832,
+      "mean_ep_len": 987.99,
+      "elapsed_sec": 25.9
+    },
+    "random": {
+      "completed_episodes": 4096,
+      "mean_reward": 24.0121,
+      "std_reward": 4.2291,
+      "mean_ep_len": 993.1,
+      "elapsed_sec": 31.7
+    },
+    "ema_zero": {
+      "completed_episodes": 4096,
+      "mean_reward": 12.5544,
+      "std_reward": 6.9097,
+      "mean_ep_len": 987.54,
+      "elapsed_sec": 29.4
+    },
+    "ema_random": {
+      "completed_episodes": 4097,
+      "mean_reward": 23.2293,
+      "std_reward": 4.3655,
+      "mean_ep_len": 994.76,
+      "elapsed_sec": 34.0
+    }
+  }
+}

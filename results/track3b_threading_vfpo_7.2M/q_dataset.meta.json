@@ -1,6 +1,6 @@
 {
   "task": "TwoArmThreading",
-  "checkpoint_path": "storage/runs/track1_threading_vanilla_fpo_s0/checkpoints/step_7200000",
+  "checkpoint_path": "/root/autodl-tmp/FPO++/storage/runs/track1_threading_vanilla_fpo_s0/checkpoints/step_7200000",
   "use_ema": false,
   "n_action_steps": 16,
   "horizon": 16,

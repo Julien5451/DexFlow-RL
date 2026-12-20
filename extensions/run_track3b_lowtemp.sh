@@ -3,7 +3,7 @@
 # Track 3B-v2 — Low-Temperature Proposal (x_1 ~ N(0, sigma^2 I)) + Best-of-N
 #
 # Zero data collection & zero retraining! Reuses already-trained:
-#   storage/runs/track3b_threading_vfpo_7.2M/critic_ensemble_k5_fulldata/q_critic.pt
+#   /root/autodl-tmp/FPO++/storage/runs/track3b_threading_vfpo_7.2M/critic_ensemble_k5_fulldata/q_critic.pt
 #
 # Tests whether shrinking Flow Matching proposal temperature sigma in {0.25, 0.50}
 # eliminates millimeter-jitter outliers on TwoArmThreading (Vanilla FPO @ 7.20M) and
@@ -12,17 +12,16 @@
 #   Part 2: sigma=0.50, Ensemble_K5_FullData (mean)       on N in {1, 16, 32} [~12 min]
 #   Part 3: sigma=0.25, Ensemble_K5_FullData (LCB b=0.25) on N in {16, 32}    [~8 min]
 #
-# Total runtime: ~32-36 min on RTX 4090 (15 envs, 100 eps/point).
+# Total runtime: ~32-36 min on RTX 4090 (15 envs, 100 eps/point) -> guaranteed auto-shutdown.
 # =============================================================================
 set -euo pipefail
 
 EVAL_EPISODES="${EVAL_EPISODES:-100}"
-AUTO_SHUTDOWN="${AUTO_SHUTDOWN:-0}"
+AUTO_SHUTDOWN="${AUTO_SHUTDOWN:-1}"
 TIMEOUT_SEC="${TIMEOUT_SEC:-4200}"
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT_DIR="${FPO_ROOT:-$(cd "${SCRIPT_DIR}/.." && pwd)}"
-MANIP_DIR="${FPO_MANIP_DIR:-${ROOT_DIR}/fpo-control/manipulation_experiments}"
+ROOT_DIR="/root/autodl-tmp/FPO++"
+MANIP_DIR="${ROOT_DIR}/fpo-control/manipulation_experiments"
 EXT_DIR="${ROOT_DIR}/extensions"
 OUT_DIR="${ROOT_DIR}/storage/runs/track3b_threading_vfpo_7.2M"
 POLICY_CKPT="${ROOT_DIR}/storage/runs/track1_threading_vanilla_fpo_s0/checkpoints/step_7200000"
@@ -45,7 +44,7 @@ cleanup_and_shutdown() {
   done
   sync
   if [[ "${AUTO_SHUTDOWN}" == "1" ]]; then
-    echo "[$(date '+%F %T')] AUTO_SHUTDOWN=1 -> shutting down cloud instance in 10s..."
+    echo "[$(date '+%F %T')] AUTO_SHUTDOWN=1 -> shutting down AutoDL instance in 10s..."
     sleep 10
     /usr/bin/shutdown || shutdown -h now || true
   else
@@ -54,16 +53,10 @@ cleanup_and_shutdown() {
 }
 trap cleanup_and_shutdown EXIT
 
-if [[ -f "${ROOT_DIR}/activate.sh" ]]; then
-  source "${ROOT_DIR}/activate.sh"
-elif [[ -f "${MANIP_DIR}/source_env.sh" ]]; then
-  source "${MANIP_DIR}/source_env.sh"
-fi
+source "${ROOT_DIR}/activate.sh"
 unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY all_proxy ALL_PROXY || true
-export MUJOCO_GL="${MUJOCO_GL:-egl}"
-export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
 export FPO_MANIP_DIR="${MANIP_DIR}"
-export WANDB_MODE="${WANDB_MODE:-offline}"
+export WANDB_MODE=offline
 cd "${MANIP_DIR}"
 
 echo "============================================================"

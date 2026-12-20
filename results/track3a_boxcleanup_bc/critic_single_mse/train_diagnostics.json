@@ -1,7 +1,7 @@
 {
   "train_config": {
-    "dataset_path": "storage/runs/track3a_boxcleanup_bc/q_dataset.pt",
-    "output_dir": "storage/runs/track3a_boxcleanup_bc/critic_single_mse",
+    "dataset_path": "/root/autodl-tmp/FPO++/storage/runs/track3a_boxcleanup_bc/q_dataset.pt",
+    "output_dir": "/root/autodl-tmp/FPO++/storage/runs/track3a_boxcleanup_bc/critic_single_mse",
     "target_mode": "mc",
     "loss_type": "mse",
     "gamma": 0.96,

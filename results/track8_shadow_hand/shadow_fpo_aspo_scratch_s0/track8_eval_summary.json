@@ -1,0 +1,72 @@
+{
+  "algo": "fpo",
+  "task": "Isaac-Repose-Cube-Shadow-Direct-v0",
+  "num_envs": 4096,
+  "num_steps_per_env": 16,
+  "max_iterations": 2500,
+  "total_env_steps": 163840000,
+  "seed": 0,
+  "clip_actions": 1.0,
+  "trust_region_mode": "aspo",
+  "clip_param": 0.05,
+  "learning_rate": 0.0001,
+  "schedule": "fixed",
+  "sampling_steps": 16,
+  "n_samples_per_action": 16,
+  "num_learning_epochs": 16,
+  "cfm_loss_type": "mse",
+  "cfm_loss_reduction": "sqrt",
+  "train_sec": 6515.2,
+  "steps_per_sec": 25147.3,
+  "peak_vram_gb": 6.67,
+  "eval": {
+    "zero": {
+      "completed_episodes": 61880,
+      "consecutive_successes": 0.0025,
+      "consecutive_successes_std": 0.0497,
+      "consecutive_successes_ema": 0.0036,
+      "drop_rate": 0.9412,
+      "mean_reward": -27.41,
+      "std_reward": 62.153,
+      "mean_ep_len": 64.13,
+      "action_jerk": 0.0,
+      "elapsed_sec": 38.6
+    },
+    "random": {
+      "completed_episodes": 61345,
+      "consecutive_successes": 0.0023,
+      "consecutive_successes_std": 0.0477,
+      "consecutive_successes_ema": 0.0022,
+      "drop_rate": 0.9404,
+      "mean_reward": -27.922,
+      "std_reward": 61.451,
+      "mean_ep_len": 64.68,
+      "action_jerk": 0.0,
+      "elapsed_sec": 39.4
+    },
+    "ema_zero": {
+      "completed_episodes": 61861,
+      "consecutive_successes": 0.0023,
+      "consecutive_successes_std": 0.0482,
+      "consecutive_successes_ema": 0.0056,
+      "drop_rate": 0.9413,
+      "mean_reward": -27.551,
+      "std_reward": 61.211,
+      "mean_ep_len": 64.25,
+      "action_jerk": 0.0,
+      "elapsed_sec": 36.8
+    },
+    "ema_random": {
+      "completed_episodes": 61501,
+      "consecutive_successes": 0.0019,
+      "consecutive_successes_std": 0.0439,
+      "consecutive_successes_ema": 0.0028,
+      "drop_rate": 0.9407,
+      "mean_reward": -27.856,
+      "std_reward": 62.013,
+      "mean_ep_len": 64.44,
+      "action_jerk": 0.0,
+      "elapsed_sec": 39.6
+    }
+  }
+}

@@ -1,0 +1,2 @@
+{"step": 1, "loss": 14.94323, "grad_norm": 60.2264, "step_ms": 0.0, "steps_per_sec": 0.0}
+{"step": 50, "loss": 6.85183, "grad_norm": 15.8281, "step_ms": 79.75, "steps_per_sec": 12.54}

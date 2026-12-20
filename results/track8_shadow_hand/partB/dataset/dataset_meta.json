@@ -1,0 +1,43 @@
+{
+  "task": "Isaac-Repose-Cube-Shadow-Direct-v0",
+  "ckpt_s0": "/root/autodl-tmp/FPO++/storage/runs/track8_shadow_hand/shadow_ppo_scratch_s0/model_750.pt",
+  "ckpt_s1": "/root/autodl-tmp/FPO++/storage/runs/track8_shadow_hand/shadow_ppo_scratch_s1/model_750.pt",
+  "total_transitions": 200000,
+  "obs_dim": 157,
+  "action_dim": 20,
+  "eval_s0": {
+    "completed_episodes": 8447,
+    "consecutive_successes": 14.9074,
+    "consecutive_successes_std": 5.4507,
+    "consecutive_successes_ema": 13.2259,
+    "drop_rate": 0.2159,
+    "mean_reward": 4332.709,
+    "std_reward": 1522.851,
+    "mean_ep_len": 533.3,
+    "action_jerk": 3.4403,
+    "elapsed_sec": 64.6
+  },
+  "eval_s1": {
+    "completed_episodes": 8419,
+    "consecutive_successes": 14.253,
+    "consecutive_successes_std": 4.7809,
+    "consecutive_successes_ema": 13.6955,
+    "drop_rate": 0.1937,
+    "mean_reward": 4194.359,
+    "std_reward": 1368.911,
+    "mean_ep_len": 540.19,
+    "action_jerk": 3.5516,
+    "elapsed_sec": 59.6
+  },
+  "multimodality": {
+    "probe_states": 8192,
+    "cross_seed_action_l2_mean": 3.7073,
+    "cross_seed_action_l2_std": 0.8175,
+    "cross_seed_action_l2_p90": 4.7382,
+    "cross_seed_action_cos_mean": 0.526,
+    "action_abs_mean": 0.8311,
+    "action_std_mean": 0.8134
+  },
+  "dataset_path": "/root/autodl-tmp/FPO++/storage/runs/track8_shadow_hand/partB/dataset/multimodal_bc_dataset.pt",
+  "elapsed_sec": 148.4
+}

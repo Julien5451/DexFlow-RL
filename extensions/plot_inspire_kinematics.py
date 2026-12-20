@@ -56,7 +56,7 @@ def build_track4_svg(data: Dict, out_path: Path) -> None:
     )
     add(
         f'<text x="{W/2:.1f}" y="47" text-anchor="middle" class="subtitle">'
-        f'Zero-Training Post-Hoc Audit (50 Paired Zero-Sampling Rollouts Each) — Base BC (H=8, SR=86%) vs. FPO++ 960k (H=16, SR=98%)</text>'
+        f'Zero-Training Post-Hoc Audit (50 Independent Zero-Sampling Rollouts Each) — Base BC (H=8, SR=86%) vs. FPO++ 960k (H=16, SR=98%)</text>'
     )
 
     # Colors

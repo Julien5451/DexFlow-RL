@@ -1,0 +1,92 @@
+{
+  "algo": "bc_to_fpo_aspo",
+  "bc_ckpt": "/root/autodl-tmp/FPO++/storage/runs/track8_shadow_hand/partB/bc_models/shadow_bc_flow/bc_flow.pt",
+  "critic_warmup_iters": 10,
+  "max_iterations": 1000,
+  "total_env_steps": 66191360,
+  "seed": 0,
+  "trust_region_mode": "aspo",
+  "clip_param": 0.05,
+  "learning_rate": 5e-05,
+  "cfm_loss_type": "modified_huber",
+  "cfm_loss_reduction": "sqrt",
+  "final_bc_drift_l2": 11.7466,
+  "train_sec": 2647.8,
+  "peak_vram_gb": 4.56,
+  "iter0_bc_eval": {
+    "zero": {
+      "completed_episodes": 8432,
+      "consecutive_successes": 14.0343,
+      "consecutive_successes_std": 5.3735,
+      "consecutive_successes_ema": 14.1776,
+      "drop_rate": 0.2004,
+      "mean_reward": 4136.517,
+      "std_reward": 1474.501,
+      "mean_ep_len": 538.26,
+      "action_jerk": 3.1515,
+      "elapsed_sec": 69.8
+    },
+    "random": {
+      "completed_episodes": 8415,
+      "consecutive_successes": 13.9792,
+      "consecutive_successes_std": 4.9161,
+      "consecutive_successes_ema": 13.5303,
+      "drop_rate": 0.2071,
+      "mean_reward": 4108.681,
+      "std_reward": 1386.794,
+      "mean_ep_len": 538.06,
+      "action_jerk": 3.3164,
+      "elapsed_sec": 66.2
+    }
+  },
+  "eval": {
+    "zero": {
+      "completed_episodes": 8514,
+      "consecutive_successes": 11.1189,
+      "consecutive_successes_std": 5.0901,
+      "consecutive_successes_ema": 10.0217,
+      "drop_rate": 0.2475,
+      "mean_reward": 3446.805,
+      "std_reward": 1370.91,
+      "mean_ep_len": 525.52,
+      "action_jerk": 2.3716,
+      "elapsed_sec": 58.8
+    },
+    "random": {
+      "completed_episodes": 8567,
+      "consecutive_successes": 11.705,
+      "consecutive_successes_std": 4.8085,
+      "consecutive_successes_ema": 12.6308,
+      "drop_rate": 0.2658,
+      "mean_reward": 3535.367,
+      "std_reward": 1367.057,
+      "mean_ep_len": 519.74,
+      "action_jerk": 2.6354,
+      "elapsed_sec": 60.2
+    },
+    "ema_zero": {
+      "completed_episodes": 8561,
+      "consecutive_successes": 11.1094,
+      "consecutive_successes_std": 5.1902,
+      "consecutive_successes_ema": 11.3576,
+      "drop_rate": 0.2535,
+      "mean_reward": 3432.575,
+      "std_reward": 1409.678,
+      "mean_ep_len": 520.61,
+      "action_jerk": 2.3895,
+      "elapsed_sec": 59.1
+    },
+    "ema_random": {
+      "completed_episodes": 8582,
+      "consecutive_successes": 11.6772,
+      "consecutive_successes_std": 4.8011,
+      "consecutive_successes_ema": 11.0099,
+      "drop_rate": 0.2736,
+      "mean_reward": 3518.134,
+      "std_reward": 1374.564,
+      "mean_ep_len": 516.89,
+      "action_jerk": 2.6428,
+      "elapsed_sec": 62.0
+    }
+  }
+}

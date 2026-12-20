@@ -1,0 +1,10 @@
+{
+  "policy": "shadow_bc_gaussian",
+  "steps": 40000,
+  "batch_size": 1024,
+  "best_val_nll": -1.39097,
+  "final_val_mse": 0.02229,
+  "final_std_mean": 0.1221,
+  "train_sec": 234.2,
+  "ckpt_path": "/root/autodl-tmp/FPO++/storage/runs/track8_shadow_hand/partB/bc_models/shadow_bc_gaussian/bc_gaussian.pt"
+}

@@ -250,7 +250,7 @@ class Sim2RealEvalConfig:
     policies: List[str] = field(
         default_factory=lambda: [
             "Base_BC::downloaded_checkpoints/lainyisy_step_10000::True::8",
-            "FPO++_960k::storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000::False::16",
+            "FPO++_960k::/root/autodl-tmp/FPO++/storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000::False::16",
         ]
     )
     num_episodes: int = 50
@@ -260,7 +260,7 @@ class Sim2RealEvalConfig:
     video_conditions: List[str] = field(
         default_factory=lambda: ["occlude_agentview_24px", "drop_agentview_full", "latency_100ms_raw", "latency_100ms_aligned"]
     )
-    output_dir: str = "storage/runs/track2b_sim2real_diag"
+    output_dir: str = "/root/autodl-tmp/FPO++/storage/runs/track2b_sim2real_diag"
     resume_existing: bool = False
     device: str = "cuda"
     seed: int = 0

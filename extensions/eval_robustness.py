@@ -438,14 +438,14 @@ def evaluate_policy_on_env(
 class RobustnessEvalConfig:
     env_name: str = "TwoArmBoxCleanup"
     bc_checkpoint: str = "downloaded_checkpoints/lainyisy_step_10000"
-    fpo_checkpoint: str = "storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000"
+    fpo_checkpoint: str = "/root/autodl-tmp/FPO++/storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000"
     num_episodes: int = 50
     num_envs: int = 15
     horizons: List[int] = field(default_factory=lambda: [4, 8, 16])
     conditions: Optional[List[str]] = None  # None => all 5 DEFAULT_CONDITIONS
     save_sample_videos: bool = True
     video_horizon: int = 8  # Save 3-episode qualitative videos at this horizon per condition & policy
-    output_dir: str = "storage/runs/track2_robustness_boxcleanup"
+    output_dir: str = "/root/autodl-tmp/FPO++/storage/runs/track2_robustness_boxcleanup"
     device: str = "cuda"
     seed: int = 0
     debug: bool = False

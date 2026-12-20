@@ -1,40 +1,30 @@
 #!/usr/bin/env bash
 # Track 2: Clean Zero-Shot Physical Perturbation, Occlusion & Execution-Horizon Evaluation
+# Guaranteed auto-shutdown on ANY exit path (normal finish, error, or 90-min timeout).
 set -u
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT_DIR="${FPO_ROOT:-$(cd "${SCRIPT_DIR}/.." && pwd)}"
-MANIP_DIR="${FPO_MANIP_DIR:-${ROOT_DIR}/fpo-control/manipulation_experiments}"
-
-AUTO_SHUTDOWN="${AUTO_SHUTDOWN:-0}"
-OUT_DIR="${OUT_DIR:-${ROOT_DIR}/storage/runs/track2_robustness_boxcleanup}"
-LOG_FILE="${LOG_FILE:-${ROOT_DIR}/track2_robustness.log}"
+AUTO_SHUTDOWN="${AUTO_SHUTDOWN:-1}"
+OUT_DIR="/root/autodl-tmp/FPO++/storage/runs/track2_robustness_boxcleanup"
+LOG_FILE="/root/autodl-tmp/FPO++/track2_robustness.log"
 mkdir -p "$OUT_DIR"
 
 cleanup_and_shutdown() {
   local EXIT_CODE=$?
   echo "[$(date '+%F %T')] Track 2 script exiting with code=$EXIT_CODE. Syncing filesystem..." | tee -a "$LOG_FILE"
-  df -h "$ROOT_DIR" | tee -a "$LOG_FILE" || true
+  df -h / /root/autodl-tmp | tee -a "$LOG_FILE"
   sync
   if [ "$AUTO_SHUTDOWN" = "1" ]; then
-    echo "[$(date '+%F %T')] AUTO_SHUTDOWN=1 => Shutting down cloud instance in 10s..." | tee -a "$LOG_FILE"
+    echo "[$(date '+%F %T')] AUTO_SHUTDOWN=1 => Shutting down AutoDL instance in 10s..." | tee -a "$LOG_FILE"
     sleep 10
     /usr/bin/shutdown || shutdown -h now
   fi
 }
 trap cleanup_and_shutdown EXIT
 
-if [ -f "${ROOT_DIR}/activate.sh" ]; then
-  source "${ROOT_DIR}/activate.sh"
-elif [ -f "${MANIP_DIR}/source_env.sh" ]; then
-  source "${MANIP_DIR}/source_env.sh"
-fi
+source /root/autodl-tmp/FPO++/activate.sh
 unset http_proxy https_proxy all_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY
-export MUJOCO_GL="${MUJOCO_GL:-egl}"
-export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
-export FPO_MANIP_DIR="$MANIP_DIR"
-export PYTHONPATH="$FPO_MANIP_DIR:${ROOT_DIR}/extensions:${PYTHONPATH:-}"
-cd "$MANIP_DIR"
+export FPO_MANIP_DIR="/root/autodl-tmp/FPO++/fpo-control/manipulation_experiments"
+export PYTHONPATH="$FPO_MANIP_DIR:/root/autodl-tmp/FPO++/extensions:${PYTHONPATH:-}"
 
 # Step 1: 60-second smoke test (2 AsyncVectorEnv workers, 2 eps across all 5 conditions) to verify spawn + perturbed bodies!
 if [ "${SMOKE_ONLY:-0}" = "1" ]; then

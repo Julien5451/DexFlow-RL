@@ -1,0 +1,70 @@
+{
+  "run_name": "can_unet_256_profile",
+  "config": {
+    "run_name": "can_unet_256_profile",
+    "dataset": "ankile/robomimic-mh-can-image",
+    "eval_env": "Can",
+    "image_observation_keys": [
+      "robot0_eye_in_hand_image"
+    ],
+    "steps": 6000,
+    "batch_size": 512,
+    "learning_rate": 0.0001,
+    "lr_backbone": 1e-05,
+    "weight_decay": 1e-06,
+    "grad_clip_norm": 25.0,
+    "ema_power": 0.995,
+    "num_workers": 8,
+    "seed": 3,
+    "vision_backbone": "vit",
+    "network_architecture": "unet",
+    "mlp_dims": [
+      1024,
+      1024,
+      1024
+    ],
+    "down_dims": [
+      256,
+      512,
+      1024
+    ],
+    "horizon": 16,
+    "n_action_steps": 8,
+    "sampling_steps": 10,
+    "flow_network_output_param": "u",
+    "cfm_loss_mode": "u",
+    "cfm_loss_use_huber": false,
+    "cfm_loss_huber_delta": 0.5,
+    "enable_geometric_augmentations": true,
+    "eval_steps": [
+      1000,
+      3000,
+      6000
+    ],
+    "save_steps": [
+      1000,
+      6000
+    ],
+    "eval_num_envs": 15,
+    "eval_num_episodes": 50,
+    "log_freq": 200,
+    "profile_only_steps": 50,
+    "cache_path": null,
+    "output_dir": "/root/autodl-tmp/FPO++/storage/runs/track5a_il_ablation/can_unet_256_profile",
+    "device": "cuda",
+    "debug": false
+  },
+  "params": {
+    "total_params": 210636251,
+    "vision_params": 381184,
+    "flow_head_params": 210255067,
+    "film_params": 149237760
+  },
+  "peak_vram_gb": 4.81,
+  "mean_step_ms": 79.75,
+  "train_steps_per_sec": 12.54,
+  "ode_10step_b1_latency_ms": 56.18,
+  "final_train_loss": 6.85183,
+  "total_elapsed_sec": 8.7,
+  "eval_history": []
+}

@@ -1,0 +1,142 @@
+{
+  "run_name": "can_mlp_u_noaug",
+  "config": {
+    "run_name": "can_mlp_u_noaug",
+    "dataset": "ankile/robomimic-mh-can-image",
+    "eval_env": "Can",
+    "image_observation_keys": [
+      "robot0_eye_in_hand_image"
+    ],
+    "steps": 6000,
+    "batch_size": 512,
+    "learning_rate": 0.0001,
+    "lr_backbone": 1e-05,
+    "weight_decay": 1e-06,
+    "grad_clip_norm": 25.0,
+    "ema_power": 0.995,
+    "num_workers": 8,
+    "seed": 3,
+    "vision_backbone": "vit",
+    "network_architecture": "mlp",
+    "mlp_dims": [
+      1024,
+      1024,
+      1024
+    ],
+    "down_dims": [
+      256,
+      512,
+      1024
+    ],
+    "horizon": 16,
+    "n_action_steps": 8,
+    "sampling_steps": 10,
+    "flow_network_output_param": "u",
+    "cfm_loss_mode": "u",
+    "cfm_loss_use_huber": false,
+    "cfm_loss_huber_delta": 0.5,
+    "enable_geometric_augmentations": false,
+    "eval_steps": [
+      1000,
+      3000,
+      6000
+    ],
+    "save_steps": [
+      6000
+    ],
+    "eval_num_envs": 15,
+    "eval_num_episodes": 50,
+    "log_freq": 200,
+    "profile_only_steps": 0,
+    "cache_path": null,
+    "output_dir": "/root/autodl-tmp/FPO++/storage/runs/track5a_il_ablation/can_mlp_u_noaug",
+    "device": "cuda",
+    "debug": false
+  },
+  "params": {
+    "total_params": 13369764,
+    "vision_params": 381184,
+    "flow_head_params": 12988580,
+    "film_params": 0
+  },
+  "peak_vram_gb": 0.91,
+  "mean_step_ms": 20.01,
+  "train_steps_per_sec": 49.98,
+  "ode_10step_b1_latency_ms": 6.23,
+  "final_train_loss": 2.94158,
+  "total_elapsed_sec": 578.7,
+  "eval_history": [
+    {
+      "step": 1000,
+      "zero": {
+        "episodes": 50,
+        "successes": 33,
+        "success_rate": 0.66,
+        "success_rate_se": 0.067,
+        "avg_len": 215.2,
+        "ode_straightness": 0.9969,
+        "action_jerk": 0.28273,
+        "elapsed_sec": 74.9
+      },
+      "ode_10step_b1_latency_ms": 5.46,
+      "random": {
+        "episodes": 50,
+        "successes": 7,
+        "success_rate": 0.14,
+        "success_rate_se": 0.0491,
+        "avg_len": 288.2,
+        "ode_straightness": 0.9927,
+        "action_jerk": 1.88236,
+        "elapsed_sec": 70.5
+      }
+    },
+    {
+      "step": 3000,
+      "zero": {
+        "episodes": 50,
+        "successes": 36,
+        "success_rate": 0.72,
+        "success_rate_se": 0.0635,
+        "avg_len": 214.6,
+        "ode_straightness": 0.9962,
+        "action_jerk": 0.23739,
+        "elapsed_sec": 79.9
+      },
+      "ode_10step_b1_latency_ms": 5.6,
+      "random": {
+        "episodes": 50,
+        "successes": 24,
+        "success_rate": 0.48,
+        "success_rate_se": 0.0707,
+        "avg_len": 249.3,
+        "ode_straightness": 0.9847,
+        "action_jerk": 0.65797,
+        "elapsed_sec": 82.7
+      }
+    },
+    {
+      "step": 6000,
+      "zero": {
+        "episodes": 50,
+        "successes": 38,
+        "success_rate": 0.76,
+        "success_rate_se": 0.0604,
+        "avg_len": 207.9,
+        "ode_straightness": 0.9951,
+        "action_jerk": 0.24047,
+        "elapsed_sec": 68.1
+      },
+      "ode_10step_b1_latency_ms": 6.23,
+      "random": {
+        "episodes": 50,
+        "successes": 29,
+        "success_rate": 0.58,
+        "success_rate_se": 0.0698,
+        "avg_len": 235.6,
+        "ode_straightness": 0.987,
+        "action_jerk": 0.59431,
+        "elapsed_sec": 69.3
+      }
+    }
+  ]
+}

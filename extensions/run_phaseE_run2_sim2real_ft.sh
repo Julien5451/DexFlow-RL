@@ -11,11 +11,11 @@
 #   Stage 2: Post-FT 14-Condition Sim2Real Evaluation (`eval_sim2real.py`, 50 eps/cond)
 #            on `Sim2Real_FPO++_latest` (and `Sim2Real_FPO++_best` if saved).
 #
-# Single-script with disk-cache hygiene, hard timeout, and optional trap EXIT cloud shutdown.
+# Single-script with disk-cache hygiene, hard timeout, and guaranteed trap EXIT auto-shutdown.
 # NEVER sets PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True.
 #
-# Usage:
-#   tmux new -d -s phaseE_run2 'bash extensions/run_phaseE_run2_sim2real_ft.sh 2>&1 | tee phaseE_run2.log'
+# Usage on AutoDL:
+#   tmux new -d -s phaseE_run2 'bash /root/autodl-tmp/FPO++/extensions/run_phaseE_run2_sim2real_ft.sh 2>&1 | tee /root/autodl-tmp/FPO++/phaseE_run2.log'
 # =============================================================================
 set -euo pipefail
 
@@ -25,7 +25,7 @@ ROLLOUT_FREQ="${ROLLOUT_FREQ:-5}"
 EVAL_EPISODES="${EVAL_EPISODES:-45}"            # 45 = 3 waves of 15 envs (fast in-training DR check)
 SAVE_FREQ="${SAVE_FREQ:-5}"
 EVAL_POST_EPISODES="${EVAL_POST_EPISODES:-50}"
-AUTO_SHUTDOWN="${AUTO_SHUTDOWN:-0}"
+AUTO_SHUTDOWN="${AUTO_SHUTDOWN:-1}"
 TIMEOUT_TRAIN_SEC="${TIMEOUT_TRAIN_SEC:-12600}" # 3.5h safety cap for 15 iters (~2.2-2.5h expected)
 TIMEOUT_EVAL_SEC="${TIMEOUT_EVAL_SEC:-6000}"    # 100 min safety cap for post-FT 14-cond eval (1 or 2 ckpts)
 
@@ -35,9 +35,8 @@ DR_AV_PATCH_PROB="${DR_AV_PATCH_PROB:-0.30}"
 DR_AV_DROP_PROB="${DR_AV_DROP_PROB:-0.15}"
 DR_WRIST_PATCH_PROB="${DR_WRIST_PATCH_PROB:-0.15}"
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT_DIR="${FPO_ROOT:-$(cd "${SCRIPT_DIR}/.." && pwd)}"
-MANIP_DIR="${FPO_MANIP_DIR:-${ROOT_DIR}/fpo-control/manipulation_experiments}"
+ROOT_DIR="/root/autodl-tmp/FPO++"
+MANIP_DIR="${ROOT_DIR}/fpo-control/manipulation_experiments"
 EXT_DIR="${ROOT_DIR}/extensions"
 RUN_ROOT="${ROOT_DIR}/storage/runs"
 
@@ -68,10 +67,10 @@ cleanup_and_shutdown() {
     echo "=== Post-FT Track 2B Sim2Real Summary ==="
     cat "${OUT_EVAL_DIR}/sim2real_summary.md"
   fi
-  df -h "${ROOT_DIR}" || true
+  df -h / /root/autodl-tmp || true
   sync
   if [[ "${AUTO_SHUTDOWN}" == "1" ]]; then
-    echo "[$(date '+%F %T')] AUTO_SHUTDOWN=1 -> shutting down cloud instance in 10s..."
+    echo "[$(date '+%F %T')] AUTO_SHUTDOWN=1 -> shutting down AutoDL instance in 10s..."
     sleep 10
     /usr/bin/shutdown || shutdown -h now || true
   else
@@ -80,17 +79,11 @@ cleanup_and_shutdown() {
 }
 trap cleanup_and_shutdown EXIT
 
-if [[ -f "${ROOT_DIR}/activate.sh" ]]; then
-  source "${ROOT_DIR}/activate.sh"
-elif [[ -f "${MANIP_DIR}/source_env.sh" ]]; then
-  source "${MANIP_DIR}/source_env.sh"
-fi
+source "${ROOT_DIR}/activate.sh"
 unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY all_proxy ALL_PROXY || true
-export MUJOCO_GL="${MUJOCO_GL:-egl}"
-export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
 export FPO_MANIP_DIR="${MANIP_DIR}"
 export PYTHONPATH="${MANIP_DIR}:${EXT_DIR}:${PYTHONPATH:-}"
-export WANDB_MODE="${WANDB_MODE:-offline}"
+export WANDB_MODE=offline
 cd "${MANIP_DIR}"
 
 # Clear redundant W&B offline artifact cache (never touches checkpoints/runs)
@@ -98,7 +91,7 @@ if [[ -d "${ROOT_DIR}/.cache/wandb_data" ]]; then
   echo "[Disk Hygiene] Clearing ${ROOT_DIR}/.cache/wandb_data ..."
   rm -rf "${ROOT_DIR}/.cache/wandb_data"/* || true
 fi
-df -h "${ROOT_DIR}" || true
+df -h /root/autodl-tmp
 
 if [[ ! -d "${BASE_BC_CKPT}" ]]; then
   echo "ERROR: Base BC checkpoint not found at ${MANIP_DIR}/${BASE_BC_CKPT}"

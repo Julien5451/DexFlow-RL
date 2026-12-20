@@ -1,7 +1,7 @@
 [
   {
     "policy": "Sim2Real_FPO++_latest",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
     "n_action_steps": 16,
     "condition": "nominal",
     "friction_scale": 1.0,
@@ -26,7 +26,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_best",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
     "n_action_steps": 16,
     "condition": "nominal",
     "friction_scale": 1.0,
@@ -51,7 +51,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_latest",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
     "n_action_steps": 16,
     "condition": "low_friction_0.2x",
     "friction_scale": 0.2,
@@ -76,7 +76,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_best",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
     "n_action_steps": 16,
     "condition": "low_friction_0.2x",
     "friction_scale": 0.2,
@@ -101,7 +101,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_latest",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
     "n_action_steps": 16,
     "condition": "high_mass_5.0x",
     "friction_scale": 1.0,
@@ -126,7 +126,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_best",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
     "n_action_steps": 16,
     "condition": "high_mass_5.0x",
     "friction_scale": 1.0,
@@ -151,7 +151,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_latest",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
     "n_action_steps": 16,
     "condition": "motor_kp_0.5x",
     "friction_scale": 1.0,
@@ -176,7 +176,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_best",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
     "n_action_steps": 16,
     "condition": "motor_kp_0.5x",
     "friction_scale": 1.0,
@@ -201,7 +201,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_latest",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
     "n_action_steps": 16,
     "condition": "motor_kp_1.3x",
     "friction_scale": 1.0,
@@ -226,7 +226,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_best",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
     "n_action_steps": 16,
     "condition": "motor_kp_1.3x",
     "friction_scale": 1.0,
@@ -251,7 +251,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_latest",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
     "n_action_steps": 16,
     "condition": "motor_lag_a0.5",
     "friction_scale": 1.0,
@@ -276,7 +276,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_best",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
     "n_action_steps": 16,
     "condition": "motor_lag_a0.5",
     "friction_scale": 1.0,
@@ -301,7 +301,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_latest",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
     "n_action_steps": 16,
     "condition": "latency_50ms_raw",
     "friction_scale": 1.0,
@@ -326,7 +326,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_best",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
     "n_action_steps": 16,
     "condition": "latency_50ms_raw",
     "friction_scale": 1.0,
@@ -351,7 +351,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_latest",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
     "n_action_steps": 16,
     "condition": "latency_50ms_aligned",
     "friction_scale": 1.0,
@@ -376,7 +376,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_best",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
     "n_action_steps": 16,
     "condition": "latency_50ms_aligned",
     "friction_scale": 1.0,
@@ -401,7 +401,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_latest",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
     "n_action_steps": 16,
     "condition": "latency_100ms_raw",
     "friction_scale": 1.0,
@@ -426,7 +426,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_best",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
     "n_action_steps": 16,
     "condition": "latency_100ms_raw",
     "friction_scale": 1.0,
@@ -451,7 +451,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_latest",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
     "n_action_steps": 16,
     "condition": "latency_100ms_aligned",
     "friction_scale": 1.0,
@@ -476,7 +476,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_best",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
     "n_action_steps": 16,
     "condition": "latency_100ms_aligned",
     "friction_scale": 1.0,
@@ -501,7 +501,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_latest",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
     "n_action_steps": 16,
     "condition": "proprio_noise_bias",
     "friction_scale": 1.0,
@@ -526,7 +526,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_best",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
     "n_action_steps": 16,
     "condition": "proprio_noise_bias",
     "friction_scale": 1.0,
@@ -551,7 +551,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_latest",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
     "n_action_steps": 16,
     "condition": "occlude_agentview_24px",
     "friction_scale": 1.0,
@@ -576,7 +576,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_best",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
     "n_action_steps": 16,
     "condition": "occlude_agentview_24px",
     "friction_scale": 1.0,
@@ -601,7 +601,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_latest",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
     "n_action_steps": 16,
     "condition": "drop_agentview_full",
     "friction_scale": 1.0,
@@ -626,7 +626,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_best",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
     "n_action_steps": 16,
     "condition": "drop_agentview_full",
     "friction_scale": 1.0,
@@ -651,7 +651,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_latest",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/latest",
     "n_action_steps": 16,
     "condition": "occlude_wrist0_24px",
     "friction_scale": 1.0,
@@ -676,7 +676,7 @@
   },
   {
     "policy": "Sim2Real_FPO++_best",
-    "checkpoint": "storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track2b_boxcleanup_sim2real_dr_s0/checkpoints/best",
     "n_action_steps": 16,
     "condition": "occlude_wrist0_24px",
     "friction_scale": 1.0,

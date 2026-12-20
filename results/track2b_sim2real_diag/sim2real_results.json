@@ -26,7 +26,7 @@
   },
   {
     "policy": "FPO++_960k",
-    "checkpoint": "storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
     "n_action_steps": 16,
     "condition": "nominal",
     "friction_scale": 1.0,
@@ -76,7 +76,7 @@
   },
   {
     "policy": "FPO++_960k",
-    "checkpoint": "storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
     "n_action_steps": 16,
     "condition": "low_friction_0.2x",
     "friction_scale": 0.2,
@@ -126,7 +126,7 @@
   },
   {
     "policy": "FPO++_960k",
-    "checkpoint": "storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
     "n_action_steps": 16,
     "condition": "high_mass_5.0x",
     "friction_scale": 1.0,
@@ -176,7 +176,7 @@
   },
   {
     "policy": "FPO++_960k",
-    "checkpoint": "storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
     "n_action_steps": 16,
     "condition": "motor_kp_0.5x",
     "friction_scale": 1.0,
@@ -226,7 +226,7 @@
   },
   {
     "policy": "FPO++_960k",
-    "checkpoint": "storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
     "n_action_steps": 16,
     "condition": "motor_kp_1.3x",
     "friction_scale": 1.0,
@@ -276,7 +276,7 @@
   },
   {
     "policy": "FPO++_960k",
-    "checkpoint": "storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
     "n_action_steps": 16,
     "condition": "motor_lag_a0.5",
     "friction_scale": 1.0,
@@ -326,7 +326,7 @@
   },
   {
     "policy": "FPO++_960k",
-    "checkpoint": "storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
     "n_action_steps": 16,
     "condition": "latency_50ms_raw",
     "friction_scale": 1.0,
@@ -376,7 +376,7 @@
   },
   {
     "policy": "FPO++_960k",
-    "checkpoint": "storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
     "n_action_steps": 16,
     "condition": "latency_50ms_aligned",
     "friction_scale": 1.0,
@@ -426,7 +426,7 @@
   },
   {
     "policy": "FPO++_960k",
-    "checkpoint": "storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
     "n_action_steps": 16,
     "condition": "latency_100ms_raw",
     "friction_scale": 1.0,
@@ -476,7 +476,7 @@
   },
   {
     "policy": "FPO++_960k",
-    "checkpoint": "storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
     "n_action_steps": 16,
     "condition": "latency_100ms_aligned",
     "friction_scale": 1.0,
@@ -526,7 +526,7 @@
   },
   {
     "policy": "FPO++_960k",
-    "checkpoint": "storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
     "n_action_steps": 16,
     "condition": "proprio_noise_bias",
     "friction_scale": 1.0,
@@ -576,7 +576,7 @@
   },
   {
     "policy": "FPO++_960k",
-    "checkpoint": "storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
     "n_action_steps": 16,
     "condition": "occlude_agentview_24px",
     "friction_scale": 1.0,
@@ -626,7 +626,7 @@
   },
   {
     "policy": "FPO++_960k",
-    "checkpoint": "storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
     "n_action_steps": 16,
     "condition": "drop_agentview_full",
     "friction_scale": 1.0,
@@ -676,7 +676,7 @@
   },
   {
     "policy": "FPO++_960k",
-    "checkpoint": "storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
     "n_action_steps": 16,
     "condition": "occlude_wrist0_24px",
     "friction_scale": 1.0,

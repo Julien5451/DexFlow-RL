@@ -2,23 +2,23 @@
 # =============================================================================
 # Track 3A — Best-of-N Q-Critic Test-Time Scaling Pilot (TwoArmBoxCleanup Base BC)
 #
-# Single-script pipeline with optional cloud shutdown on EXIT:
+# Single-script pipeline with guaranteed auto-shutdown on EXIT:
 #   Stage 1: Collect offline stochastic rollouts (zero_sampling=False) + frozen obs_cond
 #   Stage 2: Train Single MSE Q-Critic (TwoStreamQCritic) + print held-out diagnostics
 #   Stage 3: Evaluate zero_sampling=True reference + Best-of-N (N in {1,2,4,8,16,32})
 #            + single-robot (B=1) CUDA latency benchmark
 #   Optional (RUN_ENSEMBLE=1): Also train & eval Conservative Ensemble Q (K=5, LCB)
 #
-# Usage:
-#   # 1. Fast smoke test (~2 min):
-#   SMOKE_ONLY=1 bash extensions/run_track3a_pilot.sh
+# Usage on AutoDL:
+#   # 1. Fast smoke test (~2 min, no shutdown):
+#   AUTO_SHUTDOWN=0 SMOKE_ONLY=1 bash /root/autodl-tmp/FPO++/extensions/run_track3a_pilot.sh
 #
-#   # 2. Full Track 3A Pilot (~70 min):
-#   tmux new -d -s track3a 'bash extensions/run_track3a_pilot.sh 2>&1 | tee track3a_pilot.log'
+#   # 2. Full Track 3A Pilot (~70 min, guaranteed auto-shutdown):
+#   tmux new -d -s track3a 'bash /root/autodl-tmp/FPO++/extensions/run_track3a_pilot.sh 2>&1 | tee /root/autodl-tmp/FPO++/track3a_pilot.log'
 # =============================================================================
 set -euo pipefail
 
-AUTO_SHUTDOWN="${AUTO_SHUTDOWN:-0}"
+AUTO_SHUTDOWN="${AUTO_SHUTDOWN:-1}"
 SMOKE_ONLY="${SMOKE_ONLY:-0}"
 FORCE_RECOLLECT="${FORCE_RECOLLECT:-0}"
 RUN_ENSEMBLE="${RUN_ENSEMBLE:-0}"
@@ -26,9 +26,8 @@ COLLECT_EPISODES="${COLLECT_EPISODES:-500}"
 EVAL_EPISODES="${EVAL_EPISODES:-80}"
 TIMEOUT_SEC="${TIMEOUT_SEC:-7200}"  # 2h hard ceiling
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT_DIR="${FPO_ROOT:-$(cd "${SCRIPT_DIR}/.." && pwd)}"
-MANIP_DIR="${FPO_MANIP_DIR:-${ROOT_DIR}/fpo-control/manipulation_experiments}"
+ROOT_DIR="/root/autodl-tmp/FPO++"
+MANIP_DIR="${ROOT_DIR}/fpo-control/manipulation_experiments"
 EXT_DIR="${ROOT_DIR}/extensions"
 OUT_DIR="${ROOT_DIR}/storage/runs/track3a_boxcleanup_bc"
 if [[ "${SMOKE_ONLY}" == "1" ]]; then
@@ -50,7 +49,7 @@ cleanup_and_shutdown() {
   fi
   sync
   if [[ "${AUTO_SHUTDOWN}" == "1" ]]; then
-    echo "[$(date '+%F %T')] AUTO_SHUTDOWN=1 -> shutting down cloud instance in 10s..."
+    echo "[$(date '+%F %T')] AUTO_SHUTDOWN=1 -> shutting down AutoDL instance in 10s..."
     sleep 10
     /usr/bin/shutdown || shutdown -h now || true
   else
@@ -60,16 +59,10 @@ cleanup_and_shutdown() {
 trap cleanup_and_shutdown EXIT
 
 # Activate environment & clean proxy/CUDA env (NEVER set expandable_segments:True on Docker!)
-if [[ -f "${ROOT_DIR}/activate.sh" ]]; then
-  source "${ROOT_DIR}/activate.sh"
-elif [[ -f "${MANIP_DIR}/source_env.sh" ]]; then
-  source "${MANIP_DIR}/source_env.sh"
-fi
+source "${ROOT_DIR}/activate.sh"
 unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY all_proxy ALL_PROXY || true
-export MUJOCO_GL="${MUJOCO_GL:-egl}"
-export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
 export FPO_MANIP_DIR="${MANIP_DIR}"
-export WANDB_MODE="${WANDB_MODE:-offline}"
+export WANDB_MODE=offline
 cd "${MANIP_DIR}"
 
 DATASET_PATH="${OUT_DIR}/q_dataset.pt"

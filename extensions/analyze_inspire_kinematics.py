@@ -582,12 +582,12 @@ def write_kinematics_markdown(summary: Dict[str, Any], out_path: Path):
 class KinematicsConfig:
     env_name: str = "TwoArmBoxCleanup"
     bc_checkpoint: str = "downloaded_checkpoints/lainyisy_step_10000"
-    fpo_checkpoint: str = "storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000"
+    fpo_checkpoint: str = "/root/autodl-tmp/FPO++/storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000"
     bc_horizon: int = 8
     fpo_horizon: int = 16
     num_episodes: int = 50
     num_envs: int = 10
-    output_dir: str = "storage/runs/track4_inspire_kinematics"
+    output_dir: str = "/root/autodl-tmp/FPO++/storage/runs/track4_inspire_kinematics"
     device: str = "cuda"
     seed: int = 0
     debug: bool = False

@@ -10,7 +10,7 @@
     "total_steps": 12145
   },
   "fpo_pp": {
-    "checkpoint": "storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
+    "checkpoint": "/root/autodl-tmp/FPO++/storage/runs/phaseB_fpo++_boxcleanup_s0/checkpoints/step_960000",
     "horizon": 16,
     "episodes": 50,
     "successes": 49,

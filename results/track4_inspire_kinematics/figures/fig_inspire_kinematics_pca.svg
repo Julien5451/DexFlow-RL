@@ -14,7 +14,7 @@
     </defs>
 <rect x="0" y="0" width="1260" height="820" fill="#ffffff"/>
 <text x="630.0" y="28" text-anchor="middle" class="title">Track 4: 24-DoF Bimanual Inspire Hand Kinematics, Counterfactual RL Drift &amp; Synergy PCA (TwoArmBoxCleanup)</text>
-<text x="630.0" y="47" text-anchor="middle" class="subtitle">Zero-Training Post-Hoc Audit (50 Paired Zero-Sampling Rollouts Each) — Base BC (H=8, SR=86%) vs. FPO++ 960k (H=16, SR=98%)</text>
+<text x="630.0" y="47" text-anchor="middle" class="subtitle">Zero-Training Post-Hoc Audit (50 Independent Zero-Sampling Rollouts Each) — Base BC (H=8, SR=86%) vs. FPO++ 960k (H=16, SR=98%)</text>
 <rect x="56" y="70" width="560" height="325" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
 <rect x="664" y="70" width="560" height="325" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
 <rect x="56" y="445" width="560" height="330" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>

@@ -6,21 +6,21 @@
 # Applies Track 3A-v3 lesson: compares Single_MSE_Q vs NON-BOOTSTRAPPED Full-Data
 # Ensemble (K=5, bootstrap_ensemble=False) under both Mean (beta=0) and Mild LCB (beta=0.25).
 #
-# Pipeline (~95-105 min total on RTX 4090, 15 envs):
+# Pipeline (~95-105 min total on RTX 4090, 15 envs -> guaranteed auto-shutdown):
 #   Stage 1: Collect 600 stochastic episodes (~12,000 chunks, ~750 MB)       [~22 min]
 #   Stage 2: Train Single_MSE_Q (K=1) & Ensemble_K5_FullData (K=5, no boot)  [~2 min]
 #   Stage 3: Eval zero_sampling + Single_MSE_Q on N in {1,2,4,8,16,32,64}    [~40 min]
 #   Stage 4: Eval Ensemble_K5_FullData (mean & LCB beta=0.25) on {16,32,64}  [~30 min]
 #
-# Usage:
-#   # 1. Fast 2-min smoke check (2 envs):
-#   SMOKE_ONLY=1 TARGET=vanilla_fpo bash extensions/run_track3b_threading.sh
+# Usage on AutoDL:
+#   # 1. Fast 2-min smoke check (2 envs, no shutdown):
+#   AUTO_SHUTDOWN=0 SMOKE_ONLY=1 TARGET=vanilla_fpo bash /root/autodl-tmp/FPO++/extensions/run_track3b_threading.sh
 #
-#   # 2. Full Track 3B on Vanilla FPO @ 7.20M (~1.7h):
-#   tmux new -d -s track3b_vfpo 'TARGET=vanilla_fpo bash extensions/run_track3b_threading.sh 2>&1 | tee track3b_vfpo.log'
+#   # 2. Full Track 3B on Vanilla FPO @ 7.20M (~1.7h, auto-shutdown):
+#   tmux new -d -s track3b_vfpo 'TARGET=vanilla_fpo AUTO_SHUTDOWN=1 bash /root/autodl-tmp/FPO++/extensions/run_track3b_threading.sh 2>&1 | tee /root/autodl-tmp/FPO++/track3b_vfpo.log'
 #
-#   # 3. Full Track 3B on FPO++ @ 7.20M (~1.7h):
-#   tmux new -d -s track3b_fpo 'TARGET=fpo++ bash extensions/run_track3b_threading.sh 2>&1 | tee track3b_fpo.log'
+#   # 3. Full Track 3B on FPO++ @ 7.20M (~1.7h, auto-shutdown):
+#   tmux new -d -s track3b_fpo 'TARGET=fpo++ AUTO_SHUTDOWN=1 bash /root/autodl-tmp/FPO++/extensions/run_track3b_threading.sh 2>&1 | tee /root/autodl-tmp/FPO++/track3b_fpo.log'
 # =============================================================================
 set -euo pipefail
 
@@ -31,12 +31,11 @@ EVAL_EPISODES="${EVAL_EPISODES:-100}"
 GAMMA="${GAMMA:-0.92}"                  # H=16 -> ~20 chunks/ep, 0.92^20 ~ 0.19
 SMOKE_ONLY="${SMOKE_ONLY:-0}"
 FORCE_RECOLLECT="${FORCE_RECOLLECT:-0}"
-AUTO_SHUTDOWN="${AUTO_SHUTDOWN:-0}"
+AUTO_SHUTDOWN="${AUTO_SHUTDOWN:-1}"
 TIMEOUT_SEC="${TIMEOUT_SEC:-10800}"     # 3h hard ceiling
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT_DIR="${FPO_ROOT:-$(cd "${SCRIPT_DIR}/.." && pwd)}"
-MANIP_DIR="${FPO_MANIP_DIR:-${ROOT_DIR}/fpo-control/manipulation_experiments}"
+ROOT_DIR="/root/autodl-tmp/FPO++"
+MANIP_DIR="${ROOT_DIR}/fpo-control/manipulation_experiments"
 EXT_DIR="${ROOT_DIR}/extensions"
 RUN_ROOT="${ROOT_DIR}/storage/runs"
 
@@ -75,10 +74,10 @@ cleanup_and_shutdown() {
       cat "${OUT_DIR}/${sub}/best_of_n_summary.md"
     fi
   done
-  df -h "${ROOT_DIR}" || true
+  df -h / /root/autodl-tmp || true
   sync
   if [[ "${AUTO_SHUTDOWN}" == "1" ]]; then
-    echo "[$(date '+%F %T')] AUTO_SHUTDOWN=1 -> shutting down cloud instance in 10s..."
+    echo "[$(date '+%F %T')] AUTO_SHUTDOWN=1 -> shutting down AutoDL instance in 10s..."
     sleep 10
     /usr/bin/shutdown || shutdown -h now || true
   else
@@ -87,16 +86,10 @@ cleanup_and_shutdown() {
 }
 trap cleanup_and_shutdown EXIT
 
-if [[ -f "${ROOT_DIR}/activate.sh" ]]; then
-  source "${ROOT_DIR}/activate.sh"
-elif [[ -f "${MANIP_DIR}/source_env.sh" ]]; then
-  source "${MANIP_DIR}/source_env.sh"
-fi
+source "${ROOT_DIR}/activate.sh"
 unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY all_proxy ALL_PROXY || true
-export MUJOCO_GL="${MUJOCO_GL:-egl}"
-export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
 export FPO_MANIP_DIR="${MANIP_DIR}"
-export WANDB_MODE="${WANDB_MODE:-offline}"
+export WANDB_MODE=offline
 cd "${MANIP_DIR}"
 
 DATASET_PATH="${OUT_DIR}/q_dataset.pt"

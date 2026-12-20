@@ -9,25 +9,24 @@
 #   Stage 4: Evaluate Ensemble_K5_MC (LCB beta=1.0) on N in {4, 8, 16, 32, 64}  [~26 min]
 #   Stage 5: Evaluate Ensemble_K5_IQL (LCB beta=0.5) on N in {8, 16, 32, 64}    [~21 min]
 #
-# Total runtime: ~60-65 min on RTX 4090 (15 envs, 80 eps/point).
+# Total runtime: ~60-65 min on RTX 4090 (15 envs, 80 eps/point) -> guaranteed auto-shutdown.
 #
 # Usage:
-#   # Quick train-only check (~4 min):
-#   TRAIN_ONLY=1 bash extensions/run_track3a_v2.sh
+#   # Quick train-only check (~4 min, no shutdown):
+#   AUTO_SHUTDOWN=0 TRAIN_ONLY=1 bash /root/autodl-tmp/FPO++/extensions/run_track3a_v2.sh
 #
-#   # Full Track 3A-v2 (~62 min):
-#   tmux new -d -s track3a_v2 'bash extensions/run_track3a_v2.sh 2>&1 | tee track3a_v2.log'
+#   # Full Track 3A-v2 (~62 min, auto-shutdown):
+#   tmux new -d -s track3a_v2 'bash /root/autodl-tmp/FPO++/extensions/run_track3a_v2.sh 2>&1 | tee /root/autodl-tmp/FPO++/track3a_v2.log'
 # =============================================================================
 set -euo pipefail
 
-AUTO_SHUTDOWN="${AUTO_SHUTDOWN:-0}"
+AUTO_SHUTDOWN="${AUTO_SHUTDOWN:-1}"
 TRAIN_ONLY="${TRAIN_ONLY:-0}"
 EVAL_EPISODES="${EVAL_EPISODES:-80}"
 TIMEOUT_SEC="${TIMEOUT_SEC:-7200}"  # 2h hard ceiling
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT_DIR="${FPO_ROOT:-$(cd "${SCRIPT_DIR}/.." && pwd)}"
-MANIP_DIR="${FPO_MANIP_DIR:-${ROOT_DIR}/fpo-control/manipulation_experiments}"
+ROOT_DIR="/root/autodl-tmp/FPO++"
+MANIP_DIR="${ROOT_DIR}/fpo-control/manipulation_experiments"
 EXT_DIR="${ROOT_DIR}/extensions"
 OUT_DIR="${ROOT_DIR}/storage/runs/track3a_boxcleanup_bc"
 DATASET_PATH="${OUT_DIR}/q_dataset.pt"
@@ -54,7 +53,7 @@ cleanup_and_shutdown() {
   done
   sync
   if [[ "${AUTO_SHUTDOWN}" == "1" ]]; then
-    echo "[$(date '+%F %T')] AUTO_SHUTDOWN=1 -> shutting down cloud instance in 10s..."
+    echo "[$(date '+%F %T')] AUTO_SHUTDOWN=1 -> shutting down AutoDL instance in 10s..."
     sleep 10
     /usr/bin/shutdown || shutdown -h now || true
   else
@@ -64,16 +63,10 @@ cleanup_and_shutdown() {
 trap cleanup_and_shutdown EXIT
 
 # Activate env & clean proxy/CUDA env (NEVER set expandable_segments:True on Docker!)
-if [[ -f "${ROOT_DIR}/activate.sh" ]]; then
-  source "${ROOT_DIR}/activate.sh"
-elif [[ -f "${MANIP_DIR}/source_env.sh" ]]; then
-  source "${MANIP_DIR}/source_env.sh"
-fi
+source "${ROOT_DIR}/activate.sh"
 unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY all_proxy ALL_PROXY || true
-export MUJOCO_GL="${MUJOCO_GL:-egl}"
-export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
 export FPO_MANIP_DIR="${MANIP_DIR}"
-export WANDB_MODE="${WANDB_MODE:-offline}"
+export WANDB_MODE=offline
 cd "${MANIP_DIR}"
 
 echo "============================================================"

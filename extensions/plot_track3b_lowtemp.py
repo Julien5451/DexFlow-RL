@@ -9,7 +9,6 @@ Zero third-party dependencies (pure Python stdlib + strict XML escaping).
 
 from __future__ import annotations
 
-import argparse
 import csv
 import html
 from pathlib import Path
@@ -41,14 +40,8 @@ def _load(path: Path) -> Dict[int, dict]:
 
 
 def main() -> None:
-    default_root = Path(__file__).resolve().parent.parent / "results" / "track3b_threading_vfpo_7.2M"
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--run_dir", type=Path, default=default_root)
-    parser.add_argument("--out_dir", type=Path, default=None)
-    args = parser.parse_args()
-
-    root = args.run_dir
-    out_svg = (args.out_dir if args.out_dir is not None else (root / "figures")) / "fig_lowtemp_bon.svg"
+    root = Path("/home/julien04/projects/FPO++/results/track3b_threading_vfpo_7.2M")
+    out_svg = root / "figures" / "fig_lowtemp_bon.svg"
     out_svg.parent.mkdir(parents=True, exist_ok=True)
 
     s1_single = _load(root / "eval_single_mse" / "best_of_n_results.csv")
@@ -204,7 +197,7 @@ def main() -> None:
     parts.append(
         f'<text x="590" y="{H - 12}" class="subtitle" text-anchor="middle">'
         'Key Finding: Shrinking proposal temp σ: 1.0-&gt;0.25 lifts N=1 from 37%-&gt;71%; adding LCB β=0.25 (N=32) reaches 74.0% (+4% over zero_sampling) '
-        'and beats Mean in 5/5 paired configs.'
+        'and beats Mean in 5/5 matched configs (indep. evals; p=0.635 vs 71%).'
         '</text>'
     )
     parts.append("</svg>\n")

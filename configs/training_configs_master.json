@@ -1,0 +1,182 @@
+{
+  "project": "DexFlow-RL",
+  "upstream_repo": "https://github.com/amazon-far/fpo-control",
+  "upstream_commit": "8f460e4415a2a6debfbeb689093f5e36140bd178",
+  "upstream_modified": false,
+  "hardware_reference": {
+    "gpu": "1x NVIDIA RTX 4090 (24 GB VRAM)",
+    "cpu": "16 vCPU Intel Xeon Platinum 8352V",
+    "ram_gb": 120,
+    "single_gpu_equivalence": {
+      "official_config": "num_envs=30, data_collection_steps=1600, num_minibatches=8, grad_accum=1 (OOMs at 21.14 GiB EGL)",
+      "rtx4090_equivalent": "num_envs=15, data_collection_steps=3200, num_minibatches=24, grad_accum=3 (exact 48,000 steps/iter, 3,000 chunks/iter, 375 eff minibatch, 16.7 GiB peak VRAM)"
+    }
+  },
+  "tracks": {
+    "phaseB_boxcleanup_repro": {
+      "task": "TwoArmBoxCleanup",
+      "embodiment": "2x Franka Panda + 24-DoF Bimanual Inspire Dexterous Hands",
+      "observations": "3x 84x84 RGB (agentview, robot0_eye_in_hand, robot1_eye_in_hand) + 38D state",
+      "base_checkpoint": "lainyisy_step_10000 (Flow-BC, H=8 native)",
+      "script": "extensions/finetune_online_rl_diag.py",
+      "total_timesteps": 960000,
+      "iterations": 20,
+      "n_action_steps": 16,
+      "n_action_samples": 8,
+      "sampling_steps": 10,
+      "discount": 0.995,
+      "gae_lambda": 0.95,
+      "lr_actor": 1e-5,
+      "lr_critic": 3e-4,
+      "clip_coef": 0.01,
+      "cfm_loss": "modified_huber (delta=0.5), group_size=1",
+      "freeze_vision_encoder": true,
+      "eval_protocol": "60 eps zero + 60 eps random every 5 iters"
+    },
+    "track1_threading_aspo_theory": {
+      "task": "TwoArmThreading",
+      "embodiment": "2x Franka Panda (14-DoF sub-millimeter needle insertion)",
+      "base_checkpoint": "6vqrn614_step_10000 (Flow-BC)",
+      "script": "extensions/finetune_online_rl_diag.py",
+      "launcher": "extensions/run_track1_threading.sh",
+      "eval_script": "extensions/eval_track1_200ep.py",
+      "arms": {
+        "FPO++": {"trust_region_mode": "ppo", "cfm_loss_use_huber": true, "huber_delta": 0.5, "group_size": 1, "clip_coef": 0.01, "total_timesteps": 7200000},
+        "Vanilla_FPO": {"trust_region_mode": "ppo", "cfm_loss_use_huber": false, "group_size": 8, "clip_coef": 0.01, "total_timesteps": 7200000},
+        "ASPO": {"trust_region_mode": "aspo", "cfm_loss_use_huber": true, "huber_delta": 0.5, "group_size": 1, "clip_coef": 0.01, "total_timesteps": 2400000}
+      },
+      "eval_protocol": "200 independent episodes x 2 modes (zero + random) per checkpoint = 2,800 episodes"
+    },
+    "track2_and_2b_sim2real": {
+      "task": "TwoArmBoxCleanup",
+      "eval_scripts": ["extensions/eval_robustness.py", "extensions/eval_sim2real.py"],
+      "train_script": "extensions/finetune_sim2real_dr.py",
+      "dr_spec": {
+        "friction_range": [0.3, 1.2],
+        "mass_range": [0.7, 3.5],
+        "arm_kp_range": [0.65, 1.3],
+        "hand_kp_range": [0.65, 1.3],
+        "motor_lag_range": [0.0, 0.35],
+        "clean_episode_prob": 0.2,
+        "agentview_patch_prob": 0.25,
+        "agentview_drop_prob": 0.12,
+        "wrist_patch_prob": 0.1,
+        "total_timesteps": 720000,
+        "init_checkpoint": "boxcleanup_fpo++_960k",
+        "freeze_vision_encoder": true
+      },
+      "eval_protocol": "14 Sim2Real conditions x 50 independent episodes/cell"
+    },
+    "track3_best_of_n_q_critic": {
+      "tasks": ["TwoArmBoxCleanup (Base BC H=8)", "TwoArmThreading (Vanilla FPO 7.2M H=16)"],
+      "scripts": ["extensions/collect_q_data.py", "extensions/train_q_critic.py", "extensions/eval_best_of_n.py"],
+      "critic_arch": "TwoStreamQCritic (31,142D frozen ViT -> 512D + action chunk -> 512D, K=1 or K=5 ensemble)",
+      "audit_clean_iql_fix": "eval() target networks + Clipped Double-Q (M=2)",
+      "eval_protocol": "80 eps/pt (BoxCleanup), 100 eps/pt (Threading), B=1 CUDA latency benchmark"
+    },
+    "track4_inspire_kinematics": {
+      "task": "TwoArmBoxCleanup",
+      "script": "extensions/analyze_inspire_kinematics.py",
+      "protocol": "50 independent rollouts each (Base BC vs FPO++ 960k) + counterfactual state-matched queries + Santello synergy PCA"
+    },
+    "track5_il_plasticity_distill": {
+      "track5a_can_il": {"script": "extensions/pretrain_flow_bc_ext.py", "steps": 6000, "arms": ["u/u", "x0/x0", "u/eps", "no-aug", "ResMLP", "UNet-128", "UNet-256"]},
+      "track5b_plasticity": {"script": "extensions/probe_bc_plasticity.py", "compare": "step_1000 vs step_6000 followed by 29-iter FPO++"},
+      "track5c_distill_audit_clean": {
+        "script": "extensions/distill_rl_to_bc.py",
+        "launcher": "extensions/run_audit_rerun_track5c.sh",
+        "dataset": "300 successful RL episodes (200 Zero + 100 sigma=0.25)",
+        "train_steps": 3000,
+        "ema_decay": 0.995,
+        "use_ema_warmup": false,
+        "eval_protocol": "100 eps @ H=8 + 60 eps @ K in {1, 2, 4, 10}"
+      }
+    },
+    "track6_isaaclab_audit_clean": {
+      "tasks": ["Unitree-Go2-Velocity-Rough/Flat", "Unitree-G1-Locomotion"],
+      "script": "extensions/train_isaaclab_diag.py",
+      "launcher": "extensions/run_audit_rerun_track6.sh",
+      "num_envs": 4096,
+      "grid": "{PPO, ASPO} x {clip_param=0.01, 0.05} (600-1000 iters, post-update probe + EMA eval)"
+    },
+    "track7_visuotactile_audit_clean": {
+      "task": "TwoArmBoxCleanup",
+      "scripts": [
+        "extensions/audit_inspire_contacts.py",
+        "extensions/tactile_env.py",
+        "extensions/tactile_policy.py",
+        "extensions/finetune_visuotactile_rl.py",
+        "extensions/distill_visuotactile_to_student.py",
+        "extensions/eval_visuotactile.py"
+      ],
+      "launcher": "extensions/run_audit_rerun_track7.sh",
+      "rl_config": {
+        "total_timesteps": 720000,
+        "iterations": 15,
+        "critic_warmup_iters": 2,
+        "lr_actor": 1e-5,
+        "lr_adapter": 3e-5,
+        "lr_critic": 3e-4,
+        "clip_coef": 0.01,
+        "discount": 0.995,
+        "max_grad_norm": 1.0,
+        "clean_episode_prob": 0.15,
+        "friction_range": [0.2, 1.1],
+        "mass_range": [0.8, 4.0]
+      },
+      "distill_config": {
+        "episodes": 300,
+        "mix": "100 nominal + 140 DR zero + 60 DR sigma=0.25",
+        "train_steps": 3000,
+        "batch_size": 256,
+        "ema_decay": 0.995
+      },
+      "eval_protocol": "8 scenarios x 9 policies = 72 cells x 50 independent episodes = 3,600 episodes"
+    },
+    "track8_shadow_hand": {
+      "task": "Isaac-Repose-Cube-Shadow-Direct-v0 (20-DoF actuated / 157D obs, 60 Hz)",
+      "scripts": [
+        "extensions/track8_train_shadow_rl.py",
+        "extensions/track8_collect_bc_data.py",
+        "extensions/track8_pretrain_bc.py",
+        "extensions/track8_finetune_rl.py",
+        "extensions/track8_eval_robustness.py"
+      ],
+      "partA_scratch": {"num_envs": 4096, "iters": 2500, "env_steps": 163840000, "arms": ["A1_PPO_s0", "A1_PPO_s1", "A2_FPO_ASPO", "A3_FPO_PPO"]},
+      "partB_bc_to_rl": {
+        "dataset": "200,000 transitions from 2 multimodal teachers (A1 s0 & s1 @ it750, cross-seed L2=3.707)",
+        "bc_steps": 40000,
+        "ft_iters": 1000,
+        "critic_warmup_iters": 10,
+        "value_loss_coef": 0.001,
+        "lr": 5e-5,
+        "arms": ["B3_Gauss_BC_to_PPO", "B4_Flow_BC_to_FPO_PPO_eps001", "B5a_Flow_BC_to_FPO_ASPO_eps001", "B5b_Flow_BC_to_FPO_ASPO_eps005"]
+      },
+      "partC_ood_eval": "2,048 envs x 1,200 steps (~280k episodes) across nominal + 6 OOD physics regimes"
+    },
+    "p0_followup_ablations": {
+      "exp1_tactile_vs_torque": {
+        "script": "extensions/finetune_tactile_ablation.py",
+        "eval_script": "extensions/eval_tactile_ablation.py",
+        "launcher": "extensions/run_p0_exp1_tactile_torque_ablation.sh",
+        "fixed_critic": "TwoStreamTactileCritic(31142, 156) identical across B0 / BT / BQ / BTQ / B_shuffle + BTQ_clean30",
+        "seed_protocol": "Stage 1: seed=0 all 6 arms (~16.5h); Stage 2: seeds 1-2 on core 4 arms B0/BT/BQ/BTQ (~22h)"
+      },
+      "exp2_latency_decoupling": {
+        "script": "extensions/eval_latency_decoupling.py",
+        "launcher": "extensions/run_p0_exp2_latency_decoupling.sh",
+        "strategies": ["orig_0_16", "freq_0_14", "align_2_16", "freq_0_15", "align_1_16"],
+        "conditions": ["delay_0ms", "delay_50ms", "delay_100ms", "delay_random_0_50_100ms", "delay_jitter_50_100ms", "delay_100ms_jitter_framedrop"],
+        "num_episodes": 100
+      },
+      "exp3_deployable_tactile_ladder": {
+        "env_wrapper": "extensions/deployable_tactile_env.py",
+        "script": "extensions/train_eval_deployable_tactile.py",
+        "launcher": "extensions/run_p0_exp3_deployable_tactile.sh",
+        "tiers": ["T0_vision_prop", "T1_torque_only", "T2_normal_only", "T3_normal_shear", "T4_tactile_array", "T5_oracle_privileged"],
+        "sim_cheats_removed": ["true friction mu", "target object geom ID", "exact 3D contact coordinates"],
+        "scenarios": 9
+      }
+    }
+  }
+}

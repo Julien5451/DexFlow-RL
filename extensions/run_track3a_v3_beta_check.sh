@@ -3,26 +3,25 @@
 # Track 3A-v3 — Surgical Beta-Calibration Verification on Existing Ensemble_K5_MC
 #
 # Zero data collection & zero retraining! Reuses already-trained:
-#   storage/runs/track3a_boxcleanup_bc/critic_ensemble_k5_mc/q_critic.pt
+#   /root/autodl-tmp/FPO++/storage/runs/track3a_boxcleanup_bc/critic_ensemble_k5_mc/q_critic.pt
 #
 # Tests our quantitative prediction (EnsStd ~ 0.060 vs CandQStd ~ 0.023):
 #   1. Ensemble_K5_MC with score_mode=mean (beta=0.0)   on N in {16, 32, 64} [~15 min]
 #   2. Ensemble_K5_MC with score_mode=lcb  (beta=0.25)  on N in {16, 32, 64} [~15 min]
 #
-# Total runtime: ~28-32 min on RTX 4090 (15 envs, 80 eps/point).
+# Total runtime: ~28-32 min on RTX 4090 (15 envs, 80 eps/point) -> guaranteed auto-shutdown.
 #
 # Usage:
-#   tmux new -d -s track3a_v3 'bash extensions/run_track3a_v3_beta_check.sh 2>&1 | tee track3a_v3.log'
+#   tmux new -d -s track3a_v3 'bash /root/autodl-tmp/FPO++/extensions/run_track3a_v3_beta_check.sh 2>&1 | tee /root/autodl-tmp/FPO++/track3a_v3.log'
 # =============================================================================
 set -euo pipefail
 
-AUTO_SHUTDOWN="${AUTO_SHUTDOWN:-0}"
+AUTO_SHUTDOWN="${AUTO_SHUTDOWN:-1}"
 EVAL_EPISODES="${EVAL_EPISODES:-80}"
 TIMEOUT_SEC="${TIMEOUT_SEC:-3600}"  # 1h hard ceiling
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT_DIR="${FPO_ROOT:-$(cd "${SCRIPT_DIR}/.." && pwd)}"
-MANIP_DIR="${FPO_MANIP_DIR:-${ROOT_DIR}/fpo-control/manipulation_experiments}"
+ROOT_DIR="/root/autodl-tmp/FPO++"
+MANIP_DIR="${ROOT_DIR}/fpo-control/manipulation_experiments"
 EXT_DIR="${ROOT_DIR}/extensions"
 OUT_DIR="${ROOT_DIR}/storage/runs/track3a_boxcleanup_bc"
 ENS_CKPT="${OUT_DIR}/critic_ensemble_k5_mc/q_critic.pt"
@@ -44,7 +43,7 @@ cleanup_and_shutdown() {
   done
   sync
   if [[ "${AUTO_SHUTDOWN}" == "1" ]]; then
-    echo "[$(date '+%F %T')] AUTO_SHUTDOWN=1 -> shutting down cloud instance in 10s..."
+    echo "[$(date '+%F %T')] AUTO_SHUTDOWN=1 -> shutting down AutoDL instance in 10s..."
     sleep 10
     /usr/bin/shutdown || shutdown -h now || true
   else
@@ -53,16 +52,10 @@ cleanup_and_shutdown() {
 }
 trap cleanup_and_shutdown EXIT
 
-if [[ -f "${ROOT_DIR}/activate.sh" ]]; then
-  source "${ROOT_DIR}/activate.sh"
-elif [[ -f "${MANIP_DIR}/source_env.sh" ]]; then
-  source "${MANIP_DIR}/source_env.sh"
-fi
+source "${ROOT_DIR}/activate.sh"
 unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY all_proxy ALL_PROXY || true
-export MUJOCO_GL="${MUJOCO_GL:-egl}"
-export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
 export FPO_MANIP_DIR="${MANIP_DIR}"
-export WANDB_MODE="${WANDB_MODE:-offline}"
+export WANDB_MODE=offline
 cd "${MANIP_DIR}"
 
 echo "============================================================"

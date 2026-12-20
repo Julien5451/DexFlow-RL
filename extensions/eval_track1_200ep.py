@@ -73,9 +73,9 @@ class EvalTrack1Config:
     camera_size: int = 84
     seed: int = 0
     save_videos: bool = True
-    runs_root: str = "storage/runs"
+    runs_root: str = "/root/autodl-tmp/FPO++/storage/runs"
     base_bc_path: str = "downloaded_checkpoints/6vqrn614_step_10000"
-    output_dir: str = "storage/runs/track1_threading_eval200"
+    output_dir: str = "/root/autodl-tmp/FPO++/storage/runs/track1_threading_eval200"
     device: str = "cuda"
     debug: bool = False
 

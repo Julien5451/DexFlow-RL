@@ -1,6 +1,6 @@
 # Track 3 — Best-of-N Q-Critic Test-Time Scaling (`TwoArmThreading`)
 
-- **Policy Checkpoint:** `storage/runs/track1_threading_vanilla_fpo_s0/checkpoints/step_7200000` (`use_ema=False`, `H=16`)
+- **Policy Checkpoint:** `/root/autodl-tmp/FPO++/storage/runs/track1_threading_vanilla_fpo_s0/checkpoints/step_7200000` (`use_ema=False`, `H=16`)
 - **Q-Critic:** `Ens_K5_Full_LCB025_vanilla_fpo` (`score_mode=lcb`, `lcb_beta=0.25`)
 - **Episodes per point:** `100` (nominal physics)
 

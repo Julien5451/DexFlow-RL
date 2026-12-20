@@ -7,24 +7,23 @@
 #   SUITE=ablation  : FPO++ @ 2.40M, ASPO @ 2.40M, Vanilla FPO @ 2.40M         (~55 min)
 #   SUITE=all       : Both tables together                                      (~2.0 h)
 #
-# Usage:
-#   # Fast 2-min smoke check (2 envs, 4 eps):
-#   SMOKE_ONLY=1 bash extensions/run_track1_eval200.sh
+# Usage on AutoDL:
+#   # Fast 2-min smoke check (2 envs, 4 eps, no shutdown):
+#   AUTO_SHUTDOWN=0 SMOKE_ONLY=1 bash /root/autodl-tmp/FPO++/extensions/run_track1_eval200.sh
 #
-#   # Full 200-ep evaluation (all 7 checkpoints x 2 modes, ~2h):
-#   tmux new -d -s track1_eval200 'SUITE=all bash extensions/run_track1_eval200.sh 2>&1 | tee track1_eval200.log'
+#   # Full 200-ep evaluation (all 7 checkpoints x 2 modes, ~2h, auto-shutdown):
+#   tmux new -d -s track1_eval200 'SUITE=all AUTO_SHUTDOWN=1 bash /root/autodl-tmp/FPO++/extensions/run_track1_eval200.sh 2>&1 | tee /root/autodl-tmp/FPO++/track1_eval200.log'
 # =============================================================================
 set -euo pipefail
 
 SUITE="${SUITE:-all}"
 NUM_EPISODES="${NUM_EPISODES:-200}"
 SMOKE_ONLY="${SMOKE_ONLY:-0}"
-AUTO_SHUTDOWN="${AUTO_SHUTDOWN:-0}"
+AUTO_SHUTDOWN="${AUTO_SHUTDOWN:-1}"
 TIMEOUT_SEC="${TIMEOUT_SEC:-12600}"  # 3.5h ceiling
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT_DIR="${FPO_ROOT:-$(cd "${SCRIPT_DIR}/.." && pwd)}"
-MANIP_DIR="${FPO_MANIP_DIR:-${ROOT_DIR}/fpo-control/manipulation_experiments}"
+ROOT_DIR="/root/autodl-tmp/FPO++"
+MANIP_DIR="${ROOT_DIR}/fpo-control/manipulation_experiments"
 EXT_DIR="${ROOT_DIR}/extensions"
 OUT_DIR="${ROOT_DIR}/storage/runs/track1_threading_eval200"
 if [[ "${SMOKE_ONLY}" == "1" ]]; then
@@ -41,7 +40,7 @@ cleanup_and_shutdown() {
   fi
   sync
   if [[ "${AUTO_SHUTDOWN}" == "1" ]]; then
-    echo "[$(date '+%F %T')] AUTO_SHUTDOWN=1 -> shutting down cloud instance in 10s..."
+    echo "[$(date '+%F %T')] AUTO_SHUTDOWN=1 -> shutting down AutoDL instance in 10s..."
     sleep 10
     /usr/bin/shutdown || shutdown -h now || true
   else
@@ -50,16 +49,10 @@ cleanup_and_shutdown() {
 }
 trap cleanup_and_shutdown EXIT
 
-if [[ -f "${ROOT_DIR}/activate.sh" ]]; then
-  source "${ROOT_DIR}/activate.sh"
-elif [[ -f "${MANIP_DIR}/source_env.sh" ]]; then
-  source "${MANIP_DIR}/source_env.sh"
-fi
+source "${ROOT_DIR}/activate.sh"
 unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY all_proxy ALL_PROXY || true
-export MUJOCO_GL="${MUJOCO_GL:-egl}"
-export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
 export FPO_MANIP_DIR="${MANIP_DIR}"
-export WANDB_MODE="${WANDB_MODE:-offline}"
+export WANDB_MODE=offline
 cd "${MANIP_DIR}"
 
 if [[ "${SMOKE_ONLY}" == "1" ]]; then

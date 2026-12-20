@@ -1,0 +1,1026 @@
+{
+  "audit_meta": {
+    "n_hand_coll_geoms": 26,
+    "n_obj_coll_geoms": 7
+  },
+  "base_bc": {
+    "label": "Base_BC_EMA_H8",
+    "episodes": 50,
+    "success_rate": 0.68,
+    "success_rate_se": 0.066,
+    "avg_len": 271.9,
+    "signal_scales": {
+      "active_slot_fn_N": {
+        "p50": 13.8724,
+        "p90": 51.1953,
+        "p95": 73.5306,
+        "p99": 114.201,
+        "max": 295.4153
+      },
+      "active_slot_ft_N": {
+        "p50": 9.1699,
+        "p90": 33.5162,
+        "p95": 49.6264,
+        "p99": 80.4521,
+        "max": 205.9496
+      },
+      "active_slot_slip_ratio": {
+        "p50": 0.8312,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "active_local_pos_abs_m": {
+        "p50": 0.0572,
+        "p90": 0.1296,
+        "p95": 0.1344,
+        "p99": 0.1714,
+        "max": 0.1861
+      },
+      "finger_qfrc_abs_Nm": {
+        "p50": 0.0435,
+        "p90": 0.7651,
+        "p95": 1.0465,
+        "p99": 1.8553,
+        "max": 4.3087
+      }
+    },
+    "phases": {
+      "approach": {
+        "n_steps": 4775,
+        "right_total_fn_mean": 11.5439,
+        "left_total_fn_mean": 7.701,
+        "total_fn_mean": 19.2449,
+        "total_ft_mean": 13.1475,
+        "active_slots_mean": 1.135,
+        "right_contact_frac": 0.241,
+        "left_contact_frac": 0.2119,
+        "both_hands_contact_frac": 0.1904,
+        "bimanual_force_symmetry": 0.5378,
+        "bimanual_fn_abs_diff": 18.3383,
+        "mean_slip_ratio_active": 0.7929,
+        "high_slip_gt08_frac": 0.6226,
+        "non_obj_table_contact_frac": 0.1579,
+        "finger_qfrc_abs_mean": 0.12332,
+        "finger_qfrc_abs_p95": 0.78237,
+        "per_slot": {
+          "R_thumb": {
+            "contact_duty_pct": 14.99,
+            "mean_fn_all": 3.1453,
+            "mean_fn_active": 21.0055,
+            "p95_fn_active": 67.414,
+            "mean_ft_active": 15.5463,
+            "mean_slip_active": 0.8678
+          },
+          "R_index": {
+            "contact_duty_pct": 19.2,
+            "mean_fn_all": 3.7487,
+            "mean_fn_active": 19.563,
+            "p95_fn_active": 55.517,
+            "mean_ft_active": 15.1217,
+            "mean_slip_active": 0.8161
+          },
+          "R_middle": {
+            "contact_duty_pct": 10.03,
+            "mean_fn_all": 2.1432,
+            "mean_fn_active": 21.3649,
+            "p95_fn_active": 35.1401,
+            "mean_ft_active": 16.348,
+            "mean_slip_active": 0.7895
+          },
+          "R_ring": {
+            "contact_duty_pct": 11.16,
+            "mean_fn_all": 1.6686,
+            "mean_fn_active": 14.9765,
+            "p95_fn_active": 33.1824,
+            "mean_ft_active": 11.211,
+            "mean_slip_active": 0.7736
+          },
+          "R_pinky": {
+            "contact_duty_pct": 5.74,
+            "mean_fn_all": 0.6153,
+            "mean_fn_active": 10.8021,
+            "p95_fn_active": 28.4015,
+            "mean_ft_active": 9.4074,
+            "mean_slip_active": 0.9015
+          },
+          "R_palm": {
+            "contact_duty_pct": 1.7,
+            "mean_fn_all": 0.2228,
+            "mean_fn_active": 13.1332,
+            "p95_fn_active": 27.7921,
+            "mean_ft_active": 11.9081,
+            "mean_slip_active": 0.9294
+          },
+          "L_thumb": {
+            "contact_duty_pct": 18.51,
+            "mean_fn_all": 2.1528,
+            "mean_fn_active": 11.6415,
+            "p95_fn_active": 33.1616,
+            "mean_ft_active": 9.8506,
+            "mean_slip_active": 0.8813
+          },
+          "L_index": {
+            "contact_duty_pct": 6.16,
+            "mean_fn_all": 0.5932,
+            "mean_fn_active": 9.6344,
+            "p95_fn_active": 22.5563,
+            "mean_ft_active": 6.1689,
+            "mean_slip_active": 0.7484
+          },
+          "L_middle": {
+            "contact_duty_pct": 6.22,
+            "mean_fn_all": 1.0604,
+            "mean_fn_active": 17.0484,
+            "p95_fn_active": 35.338,
+            "mean_ft_active": 12.0616,
+            "mean_slip_active": 0.7671
+          },
+          "L_ring": {
+            "contact_duty_pct": 7.6,
+            "mean_fn_all": 0.8156,
+            "mean_fn_active": 10.7291,
+            "p95_fn_active": 18.7751,
+            "mean_ft_active": 8.2864,
+            "mean_slip_active": 0.7592
+          },
+          "L_pinky": {
+            "contact_duty_pct": 5.42,
+            "mean_fn_all": 0.2832,
+            "mean_fn_active": 5.2626,
+            "p95_fn_active": 15.281,
+            "mean_ft_active": 4.6703,
+            "mean_slip_active": 0.9117
+          },
+          "L_palm": {
+            "contact_duty_pct": 6.76,
+            "mean_fn_all": 2.7957,
+            "mean_fn_active": 41.4586,
+            "p95_fn_active": 76.4891,
+            "mean_ft_active": 6.8528,
+            "mean_slip_active": 0.236
+          }
+        }
+      },
+      "contact_grasp": {
+        "n_steps": 4077,
+        "right_total_fn_mean": 73.3329,
+        "left_total_fn_mean": 41.9884,
+        "total_fn_mean": 115.3214,
+        "total_ft_mean": 75.4175,
+        "active_slots_mean": 5.436,
+        "right_contact_frac": 0.9058,
+        "left_contact_frac": 0.8168,
+        "both_hands_contact_frac": 0.8023,
+        "bimanual_force_symmetry": 0.6296,
+        "bimanual_fn_abs_diff": 35.5101,
+        "mean_slip_ratio_active": 0.753,
+        "high_slip_gt08_frac": 0.5541,
+        "non_obj_table_contact_frac": 0.2463,
+        "finger_qfrc_abs_mean": 0.34189,
+        "finger_qfrc_abs_p95": 1.29157,
+        "per_slot": {
+          "R_thumb": {
+            "contact_duty_pct": 74.12,
+            "mean_fn_all": 23.4851,
+            "mean_fn_active": 31.6944,
+            "p95_fn_active": 96.1071,
+            "mean_ft_active": 22.6747,
+            "mean_slip_active": 0.8103
+          },
+          "R_index": {
+            "contact_duty_pct": 76.7,
+            "mean_fn_all": 13.1842,
+            "mean_fn_active": 17.2281,
+            "p95_fn_active": 42.3725,
+            "mean_ft_active": 12.3499,
+            "mean_slip_active": 0.7779
+          },
+          "R_middle": {
+            "contact_duty_pct": 63.45,
+            "mean_fn_all": 12.9112,
+            "mean_fn_active": 20.3554,
+            "p95_fn_active": 35.7011,
+            "mean_ft_active": 13.0877,
+            "mean_slip_active": 0.6698
+          },
+          "R_ring": {
+            "contact_duty_pct": 62.35,
+            "mean_fn_all": 11.9406,
+            "mean_fn_active": 19.1586,
+            "p95_fn_active": 64.4223,
+            "mean_ft_active": 13.0237,
+            "mean_slip_active": 0.752
+          },
+          "R_pinky": {
+            "contact_duty_pct": 29.21,
+            "mean_fn_all": 9.4985,
+            "mean_fn_active": 32.6246,
+            "p95_fn_active": 121.477,
+            "mean_ft_active": 24.3621,
+            "mean_slip_active": 0.8409
+          },
+          "R_palm": {
+            "contact_duty_pct": 9.47,
+            "mean_fn_all": 2.3133,
+            "mean_fn_active": 24.4968,
+            "p95_fn_active": 47.151,
+            "mean_ft_active": 17.7451,
+            "mean_slip_active": 0.7852
+          },
+          "L_thumb": {
+            "contact_duty_pct": 71.94,
+            "mean_fn_all": 16.5145,
+            "mean_fn_active": 22.9558,
+            "p95_fn_active": 98.5881,
+            "mean_ft_active": 15.3665,
+            "mean_slip_active": 0.7977
+          },
+          "L_index": {
+            "contact_duty_pct": 37.75,
+            "mean_fn_all": 5.5952,
+            "mean_fn_active": 14.8611,
+            "p95_fn_active": 38.542,
+            "mean_ft_active": 9.4691,
+            "mean_slip_active": 0.7645
+          },
+          "L_middle": {
+            "contact_duty_pct": 32.11,
+            "mean_fn_all": 3.8766,
+            "mean_fn_active": 12.1018,
+            "p95_fn_active": 25.5937,
+            "mean_ft_active": 9.8095,
+            "mean_slip_active": 0.8468
+          },
+          "L_ring": {
+            "contact_duty_pct": 29.9,
+            "mean_fn_all": 3.2615,
+            "mean_fn_active": 10.9081,
+            "p95_fn_active": 18.2797,
+            "mean_ft_active": 7.9424,
+            "mean_slip_active": 0.7592
+          },
+          "L_pinky": {
+            "contact_duty_pct": 25.26,
+            "mean_fn_all": 1.646,
+            "mean_fn_active": 6.5279,
+            "p95_fn_active": 19.6742,
+            "mean_ft_active": 5.5406,
+            "mean_slip_active": 0.8752
+          },
+          "L_palm": {
+            "contact_duty_pct": 31.32,
+            "mean_fn_all": 11.0946,
+            "mean_fn_active": 35.449,
+            "p95_fn_active": 62.6761,
+            "mean_ft_active": 7.8088,
+            "mean_slip_active": 0.3192
+          }
+        }
+      },
+      "bimanual_lift": {
+        "n_steps": 4742,
+        "right_total_fn_mean": 76.5425,
+        "left_total_fn_mean": 38.7869,
+        "total_fn_mean": 115.3294,
+        "total_ft_mean": 73.6089,
+        "active_slots_mean": 4.703,
+        "right_contact_frac": 0.7254,
+        "left_contact_frac": 0.562,
+        "both_hands_contact_frac": 0.5607,
+        "bimanual_force_symmetry": 0.5513,
+        "bimanual_fn_abs_diff": 52.4791,
+        "mean_slip_ratio_active": 0.7127,
+        "high_slip_gt08_frac": 0.4755,
+        "non_obj_table_contact_frac": 0.0072,
+        "finger_qfrc_abs_mean": 0.25156,
+        "finger_qfrc_abs_p95": 0.94299,
+        "per_slot": {
+          "R_thumb": {
+            "contact_duty_pct": 56.87,
+            "mean_fn_all": 19.5486,
+            "mean_fn_active": 34.3968,
+            "p95_fn_active": 93.8659,
+            "mean_ft_active": 21.1208,
+            "mean_slip_active": 0.705
+          },
+          "R_index": {
+            "contact_duty_pct": 60.8,
+            "mean_fn_all": 10.4924,
+            "mean_fn_active": 17.276,
+            "p95_fn_active": 41.9415,
+            "mean_ft_active": 11.7305,
+            "mean_slip_active": 0.7592
+          },
+          "R_middle": {
+            "contact_duty_pct": 67.25,
+            "mean_fn_all": 13.121,
+            "mean_fn_active": 19.5107,
+            "p95_fn_active": 48.3168,
+            "mean_ft_active": 12.7037,
+            "mean_slip_active": 0.6507
+          },
+          "R_ring": {
+            "contact_duty_pct": 63.73,
+            "mean_fn_all": 16.6448,
+            "mean_fn_active": 26.127,
+            "p95_fn_active": 85.7357,
+            "mean_ft_active": 18.0595,
+            "mean_slip_active": 0.7234
+          },
+          "R_pinky": {
+            "contact_duty_pct": 27.39,
+            "mean_fn_all": 14.0354,
+            "mean_fn_active": 51.3151,
+            "p95_fn_active": 130.796,
+            "mean_ft_active": 38.554,
+            "mean_slip_active": 0.7991
+          },
+          "R_palm": {
+            "contact_duty_pct": 8.22,
+            "mean_fn_all": 2.7004,
+            "mean_fn_active": 32.8343,
+            "p95_fn_active": 48.2244,
+            "mean_ft_active": 9.0033,
+            "mean_slip_active": 0.3735
+          },
+          "L_thumb": {
+            "contact_duty_pct": 49.39,
+            "mean_fn_all": 15.7497,
+            "mean_fn_active": 31.8895,
+            "p95_fn_active": 115.2981,
+            "mean_ft_active": 18.7381,
+            "mean_slip_active": 0.745
+          },
+          "L_index": {
+            "contact_duty_pct": 34.94,
+            "mean_fn_all": 7.9901,
+            "mean_fn_active": 22.9213,
+            "p95_fn_active": 89.1937,
+            "mean_ft_active": 15.5498,
+            "mean_slip_active": 0.7203
+          },
+          "L_middle": {
+            "contact_duty_pct": 29.69,
+            "mean_fn_all": 4.155,
+            "mean_fn_active": 14.0537,
+            "p95_fn_active": 49.3956,
+            "mean_ft_active": 10.9527,
+            "mean_slip_active": 0.7827
+          },
+          "L_ring": {
+            "contact_duty_pct": 27.06,
+            "mean_fn_all": 3.0055,
+            "mean_fn_active": 11.1084,
+            "p95_fn_active": 16.883,
+            "mean_ft_active": 7.6963,
+            "mean_slip_active": 0.7415
+          },
+          "L_pinky": {
+            "contact_duty_pct": 24.36,
+            "mean_fn_all": 1.6352,
+            "mean_fn_active": 6.7135,
+            "p95_fn_active": 14.3021,
+            "mean_ft_active": 5.2501,
+            "mean_slip_active": 0.8368
+          },
+          "L_palm": {
+            "contact_duty_pct": 20.62,
+            "mean_fn_all": 6.2514,
+            "mean_fn_active": 30.3418,
+            "p95_fn_active": 50.9678,
+            "mean_ft_active": 9.0903,
+            "mean_slip_active": 0.4109
+          }
+        }
+      },
+      "full_episode": {
+        "n_steps": 13594,
+        "right_total_fn_mean": 52.7487,
+        "left_total_fn_mean": 28.8279,
+        "total_fn_mean": 81.5766,
+        "total_ft_mean": 52.9138,
+        "active_slots_mean": 3.67,
+        "right_contact_frac": 0.6094,
+        "left_contact_frac": 0.5154,
+        "both_hands_contact_frac": 0.5031,
+        "bimanual_force_symmetry": 0.5841,
+        "bimanual_fn_abs_diff": 39.8809,
+        "mean_slip_ratio_active": 0.7393,
+        "high_slip_gt08_frac": 0.5264,
+        "non_obj_table_contact_frac": 0.1318,
+        "finger_qfrc_abs_mean": 0.2336,
+        "finger_qfrc_abs_p95": 1.04647,
+        "per_slot": {
+          "R_thumb": {
+            "contact_duty_pct": 47.34,
+            "mean_fn_all": 14.9674,
+            "mean_fn_active": 31.6385,
+            "p95_fn_active": 93.5144,
+            "mean_ft_active": 21.231,
+            "mean_slip_active": 0.7726
+          },
+          "R_index": {
+            "contact_duty_pct": 50.96,
+            "mean_fn_all": 8.9309,
+            "mean_fn_active": 17.557,
+            "p95_fn_active": 43.9962,
+            "mean_ft_active": 12.4587,
+            "mean_slip_active": 0.7752
+          },
+          "R_middle": {
+            "contact_duty_pct": 46.01,
+            "mean_fn_all": 9.2021,
+            "mean_fn_active": 20.002,
+            "p95_fn_active": 39.3316,
+            "mean_ft_active": 13.1416,
+            "mean_slip_active": 0.6692
+          },
+          "R_ring": {
+            "contact_duty_pct": 44.85,
+            "mean_fn_all": 9.9734,
+            "mean_fn_active": 22.248,
+            "p95_fn_active": 75.9246,
+            "mean_ft_active": 15.3618,
+            "mean_slip_active": 0.7397
+          },
+          "R_pinky": {
+            "contact_duty_pct": 20.33,
+            "mean_fn_all": 7.9608,
+            "mean_fn_active": 39.2668,
+            "p95_fn_active": 121.5085,
+            "mean_ft_active": 29.565,
+            "mean_slip_active": 0.8272
+          },
+          "R_palm": {
+            "contact_duty_pct": 6.3,
+            "mean_fn_all": 1.714,
+            "mean_fn_active": 27.2201,
+            "p95_fn_active": 47.8314,
+            "mean_ft_active": 13.21,
+            "mean_slip_active": 0.6113
+          },
+          "L_thumb": {
+            "contact_duty_pct": 45.31,
+            "mean_fn_all": 11.203,
+            "mean_fn_active": 24.7311,
+            "p95_fn_active": 98.3458,
+            "mean_ft_active": 15.8579,
+            "mean_slip_active": 0.7897
+          },
+          "L_index": {
+            "contact_duty_pct": 25.67,
+            "mean_fn_all": 4.6736,
+            "mean_fn_active": 18.2462,
+            "p95_fn_active": 51.0656,
+            "mean_ft_active": 12.0771,
+            "mean_slip_active": 0.7422
+          },
+          "L_middle": {
+            "contact_duty_pct": 22.17,
+            "mean_fn_all": 2.9845,
+            "mean_fn_active": 13.5013,
+            "p95_fn_active": 35.2492,
+            "mean_ft_active": 10.5655,
+            "mean_slip_active": 0.809
+          },
+          "L_ring": {
+            "contact_duty_pct": 21.08,
+            "mean_fn_all": 2.3131,
+            "mean_fn_active": 10.9751,
+            "p95_fn_active": 17.8413,
+            "mean_ft_active": 7.8758,
+            "mean_slip_active": 0.7513
+          },
+          "L_pinky": {
+            "contact_duty_pct": 17.98,
+            "mean_fn_all": 1.1636,
+            "mean_fn_active": 6.4825,
+            "p95_fn_active": 15.996,
+            "mean_ft_active": 5.3114,
+            "mean_slip_active": 0.8608
+          },
+          "L_palm": {
+            "contact_duty_pct": 18.96,
+            "mean_fn_all": 6.4901,
+            "mean_fn_active": 34.2627,
+            "p95_fn_active": 61.3801,
+            "mean_ft_active": 8.1755,
+            "mean_slip_active": 0.3436
+          }
+        }
+      }
+    }
+  },
+  "fpo_960k": {
+    "label": "Nominal_FPO++_960k_H16",
+    "episodes": 50,
+    "success_rate": 1.0,
+    "success_rate_se": 0.0,
+    "avg_len": 187.1,
+    "signal_scales": {
+      "active_slot_fn_N": {
+        "p50": 16.126,
+        "p90": 52.1294,
+        "p95": 70.3455,
+        "p99": 102.9124,
+        "max": 176.5209
+      },
+      "active_slot_ft_N": {
+        "p50": 11.5289,
+        "p90": 39.9516,
+        "p95": 52.3134,
+        "p99": 77.6335,
+        "max": 154.5274
+      },
+      "active_slot_slip_ratio": {
+        "p50": 0.8648,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "active_local_pos_abs_m": {
+        "p50": 0.0611,
+        "p90": 0.1277,
+        "p95": 0.1352,
+        "p99": 0.1502,
+        "max": 0.1816
+      },
+      "finger_qfrc_abs_Nm": {
+        "p50": 0.1713,
+        "p90": 0.945,
+        "p95": 1.1443,
+        "p99": 1.6293,
+        "max": 4.3083
+      }
+    },
+    "phases": {
+      "approach": {
+        "n_steps": 3302,
+        "right_total_fn_mean": 0.5122,
+        "left_total_fn_mean": 0.0448,
+        "total_fn_mean": 0.5571,
+        "total_ft_mean": 0.5323,
+        "active_slots_mean": 0.067,
+        "right_contact_frac": 0.0391,
+        "left_contact_frac": 0.0021,
+        "both_hands_contact_frac": 0.0021,
+        "bimanual_force_symmetry": 0.0455,
+        "bimanual_fn_abs_diff": 12.3033,
+        "mean_slip_ratio_active": 0.9418,
+        "high_slip_gt08_frac": 0.9,
+        "non_obj_table_contact_frac": 0.0136,
+        "finger_qfrc_abs_mean": 0.08237,
+        "finger_qfrc_abs_p95": 0.19853,
+        "per_slot": {
+          "R_thumb": {
+            "contact_duty_pct": 0.09,
+            "mean_fn_all": 0.0086,
+            "mean_fn_active": 9.4589,
+            "p95_fn_active": 12.761,
+            "mean_ft_active": 9.3274,
+            "mean_slip_active": 0.9674
+          },
+          "R_index": {
+            "contact_duty_pct": 3.63,
+            "mean_fn_all": 0.3303,
+            "mean_fn_active": 9.0889,
+            "p95_fn_active": 21.015,
+            "mean_ft_active": 8.8968,
+            "mean_slip_active": 0.9612
+          },
+          "R_middle": {
+            "contact_duty_pct": 1.09,
+            "mean_fn_all": 0.0962,
+            "mean_fn_active": 8.8246,
+            "p95_fn_active": 16.1146,
+            "mean_ft_active": 8.8246,
+            "mean_slip_active": 1.0
+          },
+          "R_ring": {
+            "contact_duty_pct": 1.06,
+            "mean_fn_all": 0.0722,
+            "mean_fn_active": 6.8119,
+            "p95_fn_active": 12.4836,
+            "mean_ft_active": 6.1845,
+            "mean_slip_active": 0.8997
+          },
+          "R_pinky": {
+            "contact_duty_pct": 0.18,
+            "mean_fn_all": 0.0049,
+            "mean_fn_active": 2.7144,
+            "p95_fn_active": 4.0431,
+            "mean_ft_active": 2.7144,
+            "mean_slip_active": 1.0
+          },
+          "R_palm": {
+            "contact_duty_pct": 0.0,
+            "mean_fn_all": 0.0,
+            "mean_fn_active": 0.0,
+            "p95_fn_active": 0.0,
+            "mean_ft_active": 0.0,
+            "mean_slip_active": 0.0
+          },
+          "L_thumb": {
+            "contact_duty_pct": 0.18,
+            "mean_fn_all": 0.0072,
+            "mean_fn_active": 3.9448,
+            "p95_fn_active": 5.5255,
+            "mean_ft_active": 3.2973,
+            "mean_slip_active": 0.7509
+          },
+          "L_index": {
+            "contact_duty_pct": 0.0,
+            "mean_fn_all": 0.0,
+            "mean_fn_active": 0.0,
+            "p95_fn_active": 0.0,
+            "mean_ft_active": 0.0,
+            "mean_slip_active": 0.0
+          },
+          "L_middle": {
+            "contact_duty_pct": 0.12,
+            "mean_fn_all": 0.0108,
+            "mean_fn_active": 8.9149,
+            "p95_fn_active": 11.7079,
+            "mean_ft_active": 4.0542,
+            "mean_slip_active": 0.5207
+          },
+          "L_ring": {
+            "contact_duty_pct": 0.15,
+            "mean_fn_all": 0.0181,
+            "mean_fn_active": 11.9622,
+            "p95_fn_active": 13.7495,
+            "mean_ft_active": 9.3626,
+            "mean_slip_active": 0.7762
+          },
+          "L_pinky": {
+            "contact_duty_pct": 0.15,
+            "mean_fn_all": 0.0088,
+            "mean_fn_active": 5.7873,
+            "p95_fn_active": 10.2574,
+            "mean_ft_active": 5.7873,
+            "mean_slip_active": 1.0
+          },
+          "L_palm": {
+            "contact_duty_pct": 0.0,
+            "mean_fn_all": 0.0,
+            "mean_fn_active": 0.0,
+            "p95_fn_active": 0.0,
+            "mean_ft_active": 0.0,
+            "mean_slip_active": 0.0
+          }
+        }
+      },
+      "contact_grasp": {
+        "n_steps": 2802,
+        "right_total_fn_mean": 58.8068,
+        "left_total_fn_mean": 39.4521,
+        "total_fn_mean": 98.2589,
+        "total_ft_mean": 73.6472,
+        "active_slots_mean": 6.058,
+        "right_contact_frac": 0.8808,
+        "left_contact_frac": 0.7712,
+        "both_hands_contact_frac": 0.7495,
+        "bimanual_force_symmetry": 0.661,
+        "bimanual_fn_abs_diff": 24.303,
+        "mean_slip_ratio_active": 0.7771,
+        "high_slip_gt08_frac": 0.5738,
+        "non_obj_table_contact_frac": 0.2819,
+        "finger_qfrc_abs_mean": 0.47152,
+        "finger_qfrc_abs_p95": 1.24784,
+        "per_slot": {
+          "R_thumb": {
+            "contact_duty_pct": 67.38,
+            "mean_fn_all": 25.2833,
+            "mean_fn_active": 37.5232,
+            "p95_fn_active": 62.8966,
+            "mean_ft_active": 29.313,
+            "mean_slip_active": 0.7923
+          },
+          "R_index": {
+            "contact_duty_pct": 81.08,
+            "mean_fn_all": 16.3538,
+            "mean_fn_active": 20.2043,
+            "p95_fn_active": 43.7987,
+            "mean_ft_active": 15.6765,
+            "mean_slip_active": 0.7845
+          },
+          "R_middle": {
+            "contact_duty_pct": 53.46,
+            "mean_fn_all": 8.87,
+            "mean_fn_active": 16.6356,
+            "p95_fn_active": 26.8338,
+            "mean_ft_active": 11.8955,
+            "mean_slip_active": 0.751
+          },
+          "R_ring": {
+            "contact_duty_pct": 75.52,
+            "mean_fn_all": 8.1245,
+            "mean_fn_active": 10.784,
+            "p95_fn_active": 19.4739,
+            "mean_ft_active": 8.3654,
+            "mean_slip_active": 0.799
+          },
+          "R_pinky": {
+            "contact_duty_pct": 4.85,
+            "mean_fn_all": 0.1711,
+            "mean_fn_active": 3.577,
+            "p95_fn_active": 9.9803,
+            "mean_ft_active": 3.3839,
+            "mean_slip_active": 0.9631
+          },
+          "R_palm": {
+            "contact_duty_pct": 0.07,
+            "mean_fn_all": 0.0041,
+            "mean_fn_active": 5.7915,
+            "p95_fn_active": 7.0274,
+            "mean_ft_active": 5.7915,
+            "mean_slip_active": 1.0
+          },
+          "L_thumb": {
+            "contact_duty_pct": 71.02,
+            "mean_fn_all": 10.9996,
+            "mean_fn_active": 15.4879,
+            "p95_fn_active": 34.3157,
+            "mean_ft_active": 11.3417,
+            "mean_slip_active": 0.7513
+          },
+          "L_index": {
+            "contact_duty_pct": 41.86,
+            "mean_fn_all": 4.3991,
+            "mean_fn_active": 10.5263,
+            "p95_fn_active": 22.147,
+            "mean_ft_active": 6.2709,
+            "mean_slip_active": 0.6967
+          },
+          "L_middle": {
+            "contact_duty_pct": 64.63,
+            "mean_fn_all": 11.6209,
+            "mean_fn_active": 17.9999,
+            "p95_fn_active": 35.2311,
+            "mean_ft_active": 12.4206,
+            "mean_slip_active": 0.7374
+          },
+          "L_ring": {
+            "contact_duty_pct": 75.05,
+            "mean_fn_all": 8.5236,
+            "mean_fn_active": 11.3674,
+            "p95_fn_active": 20.9971,
+            "mean_ft_active": 8.1948,
+            "mean_slip_active": 0.7135
+          },
+          "L_pinky": {
+            "contact_duty_pct": 70.84,
+            "mean_fn_all": 3.9088,
+            "mean_fn_active": 5.5372,
+            "p95_fn_active": 13.9833,
+            "mean_ft_active": 5.0386,
+            "mean_slip_active": 0.9148
+          },
+          "L_palm": {
+            "contact_duty_pct": 0.0,
+            "mean_fn_all": 0.0,
+            "mean_fn_active": 0.0,
+            "p95_fn_active": 0.0,
+            "mean_ft_active": 0.0,
+            "mean_slip_active": 0.0
+          }
+        }
+      },
+      "bimanual_lift": {
+        "n_steps": 3252,
+        "right_total_fn_mean": 144.0474,
+        "left_total_fn_mean": 80.5537,
+        "total_fn_mean": 224.6011,
+        "total_ft_mean": 164.2927,
+        "active_slots_mean": 7.853,
+        "right_contact_frac": 0.9751,
+        "left_contact_frac": 0.9526,
+        "both_hands_contact_frac": 0.9526,
+        "bimanual_force_symmetry": 0.6446,
+        "bimanual_fn_abs_diff": 78.1776,
+        "mean_slip_ratio_active": 0.7729,
+        "high_slip_gt08_frac": 0.5522,
+        "non_obj_table_contact_frac": 0.0,
+        "finger_qfrc_abs_mean": 0.51536,
+        "finger_qfrc_abs_p95": 1.22748,
+        "per_slot": {
+          "R_thumb": {
+            "contact_duty_pct": 97.29,
+            "mean_fn_all": 48.3748,
+            "mean_fn_active": 49.7202,
+            "p95_fn_active": 94.5805,
+            "mean_ft_active": 38.7442,
+            "mean_slip_active": 0.7948
+          },
+          "R_index": {
+            "contact_duty_pct": 89.91,
+            "mean_fn_all": 24.398,
+            "mean_fn_active": 27.1534,
+            "p95_fn_active": 59.1573,
+            "mean_ft_active": 20.4068,
+            "mean_slip_active": 0.7574
+          },
+          "R_middle": {
+            "contact_duty_pct": 94.56,
+            "mean_fn_all": 27.8794,
+            "mean_fn_active": 29.513,
+            "p95_fn_active": 71.9262,
+            "mean_ft_active": 21.5452,
+            "mean_slip_active": 0.7316
+          },
+          "R_ring": {
+            "contact_duty_pct": 94.19,
+            "mean_fn_all": 21.1435,
+            "mean_fn_active": 22.4554,
+            "p95_fn_active": 70.3409,
+            "mean_ft_active": 17.3154,
+            "mean_slip_active": 0.7752
+          },
+          "R_pinky": {
+            "contact_duty_pct": 37.24,
+            "mean_fn_all": 20.5371,
+            "mean_fn_active": 55.15,
+            "p95_fn_active": 103.3245,
+            "mean_ft_active": 38.0918,
+            "mean_slip_active": 0.7518
+          },
+          "R_palm": {
+            "contact_duty_pct": 10.3,
+            "mean_fn_all": 1.7146,
+            "mean_fn_active": 16.6448,
+            "p95_fn_active": 37.3116,
+            "mean_ft_active": 12.9942,
+            "mean_slip_active": 0.8403
+          },
+          "L_thumb": {
+            "contact_duty_pct": 94.86,
+            "mean_fn_all": 34.1755,
+            "mean_fn_active": 36.0255,
+            "p95_fn_active": 81.6892,
+            "mean_ft_active": 24.5327,
+            "mean_slip_active": 0.6944
+          },
+          "L_index": {
+            "contact_duty_pct": 36.69,
+            "mean_fn_all": 16.6743,
+            "mean_fn_active": 45.7209,
+            "p95_fn_active": 123.3492,
+            "mean_ft_active": 29.5688,
+            "mean_slip_active": 0.764
+          },
+          "L_middle": {
+            "contact_duty_pct": 87.82,
+            "mean_fn_all": 18.3674,
+            "mean_fn_active": 20.9214,
+            "p95_fn_active": 86.0603,
+            "mean_ft_active": 14.6567,
+            "mean_slip_active": 0.772
+          },
+          "L_ring": {
+            "contact_duty_pct": 80.66,
+            "mean_fn_all": 8.4658,
+            "mean_fn_active": 10.4999,
+            "p95_fn_active": 20.3226,
+            "mean_ft_active": 8.1633,
+            "mean_slip_active": 0.8001
+          },
+          "L_pinky": {
+            "contact_duty_pct": 61.78,
+            "mean_fn_all": 2.8707,
+            "mean_fn_active": 4.6491,
+            "p95_fn_active": 9.8186,
+            "mean_ft_active": 4.1707,
+            "mean_slip_active": 0.9137
+          },
+          "L_palm": {
+            "contact_duty_pct": 0.0,
+            "mean_fn_all": 0.0,
+            "mean_fn_active": 0.0,
+            "p95_fn_active": 0.0,
+            "mean_ft_active": 0.0,
+            "mean_slip_active": 0.0
+          }
+        }
+      },
+      "full_episode": {
+        "n_steps": 9356,
+        "right_total_fn_mean": 67.8613,
+        "left_total_fn_mean": 39.8304,
+        "total_fn_mean": 107.6917,
+        "total_ft_mean": 79.3498,
+        "active_slots_mean": 4.567,
+        "right_contact_frac": 0.6165,
+        "left_contact_frac": 0.5628,
+        "both_hands_contact_frac": 0.5563,
+        "bimanual_force_symmetry": 0.6385,
+        "bimanual_fn_abs_diff": 53.3455,
+        "mean_slip_ratio_active": 0.7754,
+        "high_slip_gt08_frac": 0.5626,
+        "non_obj_table_contact_frac": 0.0892,
+        "finger_qfrc_abs_mean": 0.34942,
+        "finger_qfrc_abs_p95": 1.14433,
+        "per_slot": {
+          "R_thumb": {
+            "contact_duty_pct": 54.03,
+            "mean_fn_all": 24.3894,
+            "mean_fn_active": 45.1409,
+            "p95_fn_active": 86.4694,
+            "mean_ft_active": 35.2043,
+            "mean_slip_active": 0.794
+          },
+          "R_index": {
+            "contact_duty_pct": 56.82,
+            "mean_fn_all": 13.4947,
+            "mean_fn_active": 23.7771,
+            "p95_fn_active": 50.0147,
+            "mean_ft_active": 18.1263,
+            "mean_slip_active": 0.7736
+          },
+          "R_middle": {
+            "contact_duty_pct": 49.26,
+            "mean_fn_all": 12.3808,
+            "mean_fn_active": 25.1706,
+            "p95_fn_active": 63.5628,
+            "mean_ft_active": 18.313,
+            "mean_slip_active": 0.74
+          },
+          "R_ring": {
+            "contact_duty_pct": 55.73,
+            "mean_fn_all": 9.8078,
+            "mean_fn_active": 17.6194,
+            "p95_fn_active": 62.2544,
+            "mean_ft_active": 13.6128,
+            "mean_slip_active": 0.7857
+          },
+          "R_pinky": {
+            "contact_duty_pct": 14.46,
+            "mean_fn_all": 7.1913,
+            "mean_fn_active": 49.8018,
+            "p95_fn_active": 102.1164,
+            "mean_ft_active": 34.4922,
+            "mean_slip_active": 0.7739
+          },
+          "R_palm": {
+            "contact_duty_pct": 3.6,
+            "mean_fn_all": 0.5972,
+            "mean_fn_active": 16.5804,
+            "p95_fn_active": 37.2907,
+            "mean_ft_active": 12.9514,
+            "mean_slip_active": 0.8412
+          },
+          "L_thumb": {
+            "contact_duty_pct": 54.31,
+            "mean_fn_all": 15.1757,
+            "mean_fn_active": 27.944,
+            "p95_fn_active": 68.7113,
+            "mean_ft_active": 19.3413,
+            "mean_slip_active": 0.7168
+          },
+          "L_index": {
+            "contact_duty_pct": 25.29,
+            "mean_fn_all": 7.1132,
+            "mean_fn_active": 28.2356,
+            "p95_fn_active": 110.2502,
+            "mean_ft_active": 17.994,
+            "mean_slip_active": 0.7306
+          },
+          "L_middle": {
+            "contact_duty_pct": 49.93,
+            "mean_fn_all": 9.8683,
+            "mean_fn_active": 19.7789,
+            "p95_fn_active": 74.7424,
+            "mean_ft_active": 13.7811,
+            "mean_slip_active": 0.7584
+          },
+          "L_ring": {
+            "contact_duty_pct": 50.57,
+            "mean_fn_all": 5.5017,
+            "mean_fn_active": 10.887,
+            "p95_fn_active": 20.5643,
+            "mean_ft_active": 8.1785,
+            "mean_slip_active": 0.7616
+          },
+          "L_pinky": {
+            "contact_duty_pct": 42.74,
+            "mean_fn_all": 2.1715,
+            "mean_fn_active": 5.0907,
+            "p95_fn_active": 12.1491,
+            "mean_ft_active": 4.6029,
+            "mean_slip_active": 0.9144
+          },
+          "L_palm": {
+            "contact_duty_pct": 0.0,
+            "mean_fn_all": 0.0,
+            "mean_fn_active": 0.0,
+            "p95_fn_active": 0.0,
+            "mean_ft_active": 0.0,
+            "mean_slip_active": 0.0
+          }
+        }
+      }
+    }
+  }
+}
