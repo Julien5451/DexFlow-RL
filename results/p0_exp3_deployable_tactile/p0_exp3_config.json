@@ -1,0 +1,34 @@
+{
+  "stage": "all",
+  "teacher_checkpoint": "/root/autodl-tmp/FPO++/storage/runs/track7_visuotactile_audit_clean/armC_visuotactile_dr/checkpoints/best",
+  "student_init_checkpoint": "/root/autodl-tmp/FPO++/saved_policies/boxcleanup_fpo++_960k",
+  "output_dir": "/root/autodl-tmp/FPO++/storage/runs/p0_exp3_deployable_tactile",
+  "tiers": [
+    "T0_vision_prop",
+    "T1_torque_only",
+    "T2_normal_only",
+    "T3_normal_shear",
+    "T4_tactile_array",
+    "T5_oracle_privileged"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "taxel_grid": 2,
+  "target_nominal_eps": 100,
+  "target_dr_zero_eps": 140,
+  "target_dr_sigma_eps": 60,
+  "collect_num_envs": 12,
+  "train_steps": 3000,
+  "batch_size": 256,
+  "lr_base": 5e-05,
+  "lr_adapter": 0.0002,
+  "ema_decay": 0.995,
+  "eval_episodes": 50,
+  "eval_num_envs": 15,
+  "scenarios": null,
+  "resume_existing": true,
+  "device": "cuda"
+}

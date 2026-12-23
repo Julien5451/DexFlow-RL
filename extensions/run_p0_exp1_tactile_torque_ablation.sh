@@ -26,7 +26,7 @@ STAGE="${STAGE:-seed0}"
 RL_STEPS="${RL_STEPS:-720000}"  # 15 iters = 2 critic warmup + 13 actor iters
 EVAL_EPS="${EVAL_EPS:-50}"
 AUTO_SHUTDOWN="${AUTO_SHUTDOWN:-1}"
-TIMEOUT_PER_ARM="${TIMEOUT_PER_ARM:-12600}"
+TIMEOUT_PER_ARM="${TIMEOUT_PER_ARM:-14400}"
 
 ROOT_DIR="/root/autodl-tmp/FPO++"
 MANIP_DIR="${ROOT_DIR}/fpo-control/manipulation_experiments"
@@ -42,6 +42,9 @@ cleanup_and_shutdown() {
   [[ -n "${GPU_MON_PID}" ]] && kill "${GPU_MON_PID}" 2>/dev/null || true
   echo "============================================================"
   echo "[$(date '+%F %T')] P0 Exp 1 (STAGE=${STAGE}) exiting with code ${rc}"
+  if [[ -f "${GPU_CSV}" ]]; then
+    awk -F',' 'NR>1 {if($1+0>maxm) maxm=$1+0; if($2+0>maxu) maxu=$2+0} END {printf "Peak GPU VRAM: %d MiB | Peak GPU Util: %d%%\n", maxm, maxu}' "${GPU_CSV}" || true
+  fi
   if [[ -f "${RUN_ROOT}/eval_merged/tactile_ablation_summary.md" ]]; then
     cat "${RUN_ROOT}/eval_merged/tactile_ablation_summary.md"
   fi

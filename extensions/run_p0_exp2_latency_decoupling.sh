@@ -16,6 +16,7 @@ MODE="${MODE:-full}"
 NUM_EPISODES="${NUM_EPISODES:-100}"
 NUM_ENVS="${NUM_ENVS:-15}"
 SEED="${SEED:-0}"
+TIMEOUT_SEC="${TIMEOUT_SEC:-18000}"
 AUTO_SHUTDOWN="${AUTO_SHUTDOWN:-1}"
 
 ROOT_DIR="/root/autodl-tmp/FPO++"
@@ -31,7 +32,12 @@ cleanup_and_shutdown() {
   [[ -n "${GPU_MON_PID}" ]] && kill "${GPU_MON_PID}" 2>/dev/null || true
   echo "============================================================"
   echo "[$(date '+%F %T')] P0 Exp 2 (MODE=${MODE}) exiting with code ${rc}"
-  if [[ -f "${OUT_DIR}/latency_decoupling_summary.md" ]]; then
+  if [[ -f "${GPU_CSV}" ]]; then
+    awk -F',' 'NR>1 {if($1+0>maxm) maxm=$1+0; if($2+0>maxu) maxu=$2+0} END {printf "Peak GPU VRAM: %d MiB | Peak GPU Util: %d%%\n", maxm, maxu}' "${GPU_CSV}" || true
+  fi
+  if [[ "${MODE}" == "smoke" && -f "${OUT_DIR}_smoke/latency_decoupling_summary.md" ]]; then
+    cat "${OUT_DIR}_smoke/latency_decoupling_summary.md"
+  elif [[ -f "${OUT_DIR}/latency_decoupling_summary.md" ]]; then
     cat "${OUT_DIR}/latency_decoupling_summary.md"
   fi
   sync
@@ -74,7 +80,7 @@ if [[ "${MODE}" == "smoke" ]]; then
   exit 0
 fi
 
-timeout 7200 python "${EXT_DIR}/eval_latency_decoupling.py" \
+timeout "${TIMEOUT_SEC}" python "${EXT_DIR}/eval_latency_decoupling.py" \
   --policies "${POL_960K}" "${POL_168M}" \
   --strategies orig_0_16 freq_0_14 align_2_16 freq_0_15 align_1_16 \
   --num_episodes "${NUM_EPISODES}" \

@@ -68,7 +68,7 @@ from deployable_tactile_env import (
     create_deployable_tactile_vectorized_env,
     get_tier_dim,
 )
-from distill_visuotactile_to_student import apply_batch_geo_aug
+from distill_visuotactile_to_student import apply_batch_geo_aug, predict_chunk_with_temp
 from eval_checkpoint import load_policy
 from tactile_policy import load_visuotactile_policy
 
@@ -306,8 +306,7 @@ def collect_shared_6tier_dataset(
                         if k.startswith("observation.images.")
                         or k in ("observation.state", "observation.tactile", "observation.torque")
                     }
-                    teacher.exploration_noise_std = sigma
-                    chunks, _ = teacher.predict_action_chunk(sub, zero_sampling=zero_s, sde_sampling=False)
+                    chunks = predict_chunk_with_temp(teacher, sub, zero_sampling=zero_s, noise_std=sigma)
                     for li, eid in enumerate(need):
                         queues[eid].extend(chunks[li, :16, :])
 
@@ -387,26 +386,31 @@ def train_single_tier_student(
 
     policy = load_policy(init_ckpt, device=device, load_ema=False)
     policy.config.n_action_steps = H
+    policy.config.cfm_loss_use_huber = False  # Clean supervised L2 CFM for sharp distillation
     if aux_dim > 0:
         policy.model = TieredFlowMatchingWrapper(policy.model, tier=tier, aux_dim=aux_dim, latent_dim=128).to(device)
         policy.ema_model = None
 
-    # Freeze vision encoder? Keep UNFROZEN with small LR (or frozen per Track 7 Arm D — Track 7 Arm D kept ViT trainable
-    # with cosine decay; let's freeze ViT=False to match Track 7 Arm D1/D2 exactly for high occlusion recovery!)
-    base_params, ad_params = [], []
+    # Keep ViT backbone unfrozen at gentle 1e-5 LR (matching Track 7 Arm D1/D2), MLP at lr_base, adapter at lr_adapter
+    vit_params, base_params, ad_params = [], [], []
     for n, p in policy.model.named_parameters():
         p.requires_grad = True
         if "aux_adapter" in n:
             ad_params.append(p)
+        elif "vision_encoder" in n:
+            vit_params.append(p)
         else:
             base_params.append(p)
 
     groups = [{"params": base_params, "lr": lr_base}]
+    if vit_params:
+        groups.append({"params": vit_params, "lr": min(lr_base, 1e-5)})
     if ad_params:
         groups.append({"params": ad_params, "lr": lr_adapter})
     optimizer = torch.optim.AdamW(groups, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=train_steps, eta_min=1e-6)
     ema = EMAModel(policy.model.parameters(), decay=ema_decay, use_ema_warmup=False)
+    ema.to(device)
 
     policy.train()
     losses = []
@@ -445,19 +449,10 @@ def train_single_tier_student(
         if aux_arr is not None:
             batch["observation.tier_aux"] = torch.from_numpy(aux_arr).to(device)
 
-        # Compute standard CFM loss with action_is_pad masking
-        norm_b = policy.normalize_inputs(batch)
-        norm_b = policy.normalize_targets(norm_b)
-        act_norm = norm_b["action"]
-        obs_cond = policy.model.encode_observations(norm_b)
-        t_samp = torch.rand((batch_size, 1, 1), device=device)
-        noise = torch.randn_like(act_norm)
-        x_t = (1.0 - t_samp) * noise + t_samp * act_norm
-        u_target = act_norm - noise
-        t_emb = policy.model.diffusion_step_encoder(t_samp.squeeze(-1).squeeze(-1))
-        v_pred = policy.model(x_t, t_emb, obs_cond)
-        valid = (~batch["action_is_pad"]).float().unsqueeze(-1)
-        loss = (((v_pred - u_target) ** 2) * valid).sum() / (valid.sum() * act_norm.shape[-1] + 1e-8)
+        # Compute upstream-exact CFM loss (x_t = (1-t)*x0 + t*noise, u = noise - x0) + /D pad fix
+        loss, _ = policy.get_cfm_loss(batch)
+        if "action_is_pad" in batch:
+            loss = loss / float(batch["action"].shape[-1])
 
         optimizer.zero_grad(set_to_none=True)
         loss.backward()

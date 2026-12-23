@@ -1,0 +1,128 @@
+[
+  {
+    "tier": "T0_vision_prop",
+    "seed": 0,
+    "aux_dim": 0,
+    "final_loss": 0.49738,
+    "train_sec": 141.2
+  },
+  {
+    "tier": "T0_vision_prop",
+    "seed": 1,
+    "aux_dim": 0,
+    "final_loss": 0.49907,
+    "train_sec": 139.1
+  },
+  {
+    "tier": "T0_vision_prop",
+    "seed": 2,
+    "aux_dim": 0,
+    "final_loss": 0.50166,
+    "train_sec": 139.7
+  },
+  {
+    "tier": "T1_torque_only",
+    "seed": 0,
+    "aux_dim": 48,
+    "final_loss": 0.46304,
+    "train_sec": 147.8
+  },
+  {
+    "tier": "T1_torque_only",
+    "seed": 1,
+    "aux_dim": 48,
+    "final_loss": 0.46401,
+    "train_sec": 148.5
+  },
+  {
+    "tier": "T1_torque_only",
+    "seed": 2,
+    "aux_dim": 48,
+    "final_loss": 0.46655,
+    "train_sec": 149.0
+  },
+  {
+    "tier": "T2_normal_only",
+    "seed": 0,
+    "aux_dim": 36,
+    "final_loss": 0.49189,
+    "train_sec": 149.1
+  },
+  {
+    "tier": "T2_normal_only",
+    "seed": 1,
+    "aux_dim": 36,
+    "final_loss": 0.49373,
+    "train_sec": 146.6
+  },
+  {
+    "tier": "T2_normal_only",
+    "seed": 2,
+    "aux_dim": 36,
+    "final_loss": 0.49626,
+    "train_sec": 147.2
+  },
+  {
+    "tier": "T3_normal_shear",
+    "seed": 0,
+    "aux_dim": 72,
+    "final_loss": 0.49094,
+    "train_sec": 147.1
+  },
+  {
+    "tier": "T3_normal_shear",
+    "seed": 1,
+    "aux_dim": 72,
+    "final_loss": 0.49264,
+    "train_sec": 148.9
+  },
+  {
+    "tier": "T3_normal_shear",
+    "seed": 2,
+    "aux_dim": 72,
+    "final_loss": 0.49527,
+    "train_sec": 150.4
+  },
+  {
+    "tier": "T4_tactile_array",
+    "seed": 0,
+    "aux_dim": 96,
+    "final_loss": 0.49223,
+    "train_sec": 147.3
+  },
+  {
+    "tier": "T4_tactile_array",
+    "seed": 1,
+    "aux_dim": 96,
+    "final_loss": 0.49395,
+    "train_sec": 147.0
+  },
+  {
+    "tier": "T4_tactile_array",
+    "seed": 2,
+    "aux_dim": 96,
+    "final_loss": 0.4964,
+    "train_sec": 148.3
+  },
+  {
+    "tier": "T5_oracle_privileged",
+    "seed": 0,
+    "aux_dim": 156,
+    "final_loss": 0.46665,
+    "train_sec": 148.9
+  },
+  {
+    "tier": "T5_oracle_privileged",
+    "seed": 1,
+    "aux_dim": 156,
+    "final_loss": 0.46798,
+    "train_sec": 149.9
+  },
+  {
+    "tier": "T5_oracle_privileged",
+    "seed": 2,
+    "aux_dim": 156,
+    "final_loss": 0.47072,
+    "train_sec": 150.9
+  }
+]

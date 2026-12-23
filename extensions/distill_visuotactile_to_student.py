@@ -245,6 +245,28 @@ class FlatTorqueChunkStore:
         return b
 
 
+def apply_batch_geo_aug(x: torch.Tensor) -> torch.Tensor:
+    """Per-sample independent GPU affine augmentation (handles 4D and 5D tensors)."""
+    orig_5d = x.ndim == 5
+    if orig_5d:
+        b0, t0, ch, hh, ww = x.shape
+        x = x.reshape(b0 * t0, ch, hh, ww)
+    bsz, ch, hh, ww = x.shape
+    dev, dt = x.device, x.dtype
+    apply_geo = (torch.rand(bsz, device=dev) < 0.5).to(dt)
+    angle = (torch.rand(bsz, device=dev, dtype=dt) * 2.0 - 1.0) * (8.0 * math.pi / 180.0) * apply_geo
+    scale = 1.0 + ((torch.rand(bsz, device=dev, dtype=dt) * 2.0 - 1.0) * 0.04) * apply_geo
+    tx = (torch.rand(bsz, device=dev, dtype=dt) * 2.0 - 1.0) * 0.08 * apply_geo
+    ty = (torch.rand(bsz, device=dev, dtype=dt) * 2.0 - 1.0) * 0.08 * apply_geo
+    ca, sa = torch.cos(angle) / scale, torch.sin(angle) / scale
+    theta = torch.zeros((bsz, 2, 3), device=dev, dtype=dt)
+    theta[:, 0, 0], theta[:, 0, 1], theta[:, 0, 2] = ca, -sa, tx
+    theta[:, 1, 0], theta[:, 1, 1], theta[:, 1, 2] = sa, ca, ty
+    grid = torch.nn.functional.affine_grid(theta, x.size(), align_corners=False)
+    out = torch.nn.functional.grid_sample(x, grid, mode="bilinear", padding_mode="border", align_corners=False).clamp(0.0, 1.0)
+    return out.reshape(b0, t0, ch, hh, ww) if orig_5d else out
+
+
 def train_student(
     name: str,
     store: FlatTorqueChunkStore,
@@ -292,27 +314,7 @@ def train_student(
     ema.to(device)
 
     # [Audit Fix 5] Per-sample independent GPU affine augmentation (not batch-shared!)
-    def _per_sample_gpu_aug(x: torch.Tensor) -> torch.Tensor:
-        orig_5d = x.ndim == 5
-        if orig_5d:
-            b0, t0, ch, hh, ww = x.shape
-            x = x.reshape(b0 * t0, ch, hh, ww)
-        bsz, ch, hh, ww = x.shape
-        dev, dt = x.device, x.dtype
-        apply_geo = (torch.rand(bsz, device=dev) < 0.5).to(dt)
-        angle = (torch.rand(bsz, device=dev, dtype=dt) * 2.0 - 1.0) * (8.0 * math.pi / 180.0) * apply_geo
-        scale = 1.0 + ((torch.rand(bsz, device=dev, dtype=dt) * 2.0 - 1.0) * 0.04) * apply_geo
-        tx = (torch.rand(bsz, device=dev, dtype=dt) * 2.0 - 1.0) * 0.08 * apply_geo
-        ty = (torch.rand(bsz, device=dev, dtype=dt) * 2.0 - 1.0) * 0.08 * apply_geo
-        ca, sa = torch.cos(angle) / scale, torch.sin(angle) / scale
-        theta = torch.zeros((bsz, 2, 3), device=dev, dtype=dt)
-        theta[:, 0, 0], theta[:, 0, 1], theta[:, 0, 2] = ca, -sa, tx
-        theta[:, 1, 0], theta[:, 1, 1], theta[:, 1, 2] = sa, ca, ty
-        grid = torch.nn.functional.affine_grid(theta, x.size(), align_corners=False)
-        out = torch.nn.functional.grid_sample(x, grid, mode="bilinear", padding_mode="border", align_corners=False).clamp(0.0, 1.0)
-        return out.reshape(b0, t0, ch, hh, ww) if orig_5d else out
-
-    gpu_aug = _per_sample_gpu_aug
+    gpu_aug = apply_batch_geo_aug
 
     perm = torch.randperm(store.n)
     cursor = 0

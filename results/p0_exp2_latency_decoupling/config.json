@@ -1,0 +1,22 @@
+{
+  "env_name": "TwoArmBoxCleanup",
+  "policies": [
+    "FPO++_960k::/root/autodl-tmp/FPO++/saved_policies/boxcleanup_fpo++_960k::False",
+    "Sim2Real_DR_1.68M::/root/autodl-tmp/FPO++/saved_policies/boxcleanup_sim2real_fpo++_1.68M::False"
+  ],
+  "strategies": [
+    "orig_0_16",
+    "freq_0_14",
+    "align_2_16",
+    "freq_0_15",
+    "align_1_16"
+  ],
+  "conditions": null,
+  "num_episodes": 100,
+  "num_envs": 15,
+  "output_dir": "/root/autodl-tmp/FPO++/storage/runs/p0_exp2_latency_decoupling",
+  "resume_existing": true,
+  "seed": 0,
+  "device": "cuda",
+  "debug": false
+}

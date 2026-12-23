@@ -22,6 +22,8 @@ set -euo pipefail
 
 MODE="${MODE:-seed0}"
 EVAL_EPS="${EVAL_EPS:-50}"
+EVAL_NUM_ENVS="${EVAL_NUM_ENVS:-12}"
+TIMEOUT_SEC="${TIMEOUT_SEC:-43200}"
 AUTO_SHUTDOWN="${AUTO_SHUTDOWN:-1}"
 
 ROOT_DIR="/root/autodl-tmp/FPO++"
@@ -43,7 +45,12 @@ cleanup_and_shutdown() {
   [[ -n "${GPU_MON_PID}" ]] && kill "${GPU_MON_PID}" 2>/dev/null || true
   echo "============================================================"
   echo "[$(date '+%F %T')] P0 Exp 3 (MODE=${MODE}) exiting with code ${rc}"
-  if [[ -f "${OUT_DIR}/eval/deployable_tactile_summary.md" ]]; then
+  if [[ -f "${GPU_CSV}" ]]; then
+    awk -F',' 'NR>1 {if($1+0>maxm) maxm=$1+0; if($2+0>maxu) maxu=$2+0} END {printf "Peak GPU VRAM: %d MiB | Peak GPU Util: %d%%\n", maxm, maxu}' "${GPU_CSV}" || true
+  fi
+  if [[ "${MODE}" == "smoke" && -f "${OUT_DIR}_smoke/eval/deployable_tactile_summary.md" ]]; then
+    cat "${OUT_DIR}_smoke/eval/deployable_tactile_summary.md"
+  elif [[ -f "${OUT_DIR}/eval/deployable_tactile_summary.md" ]]; then
     cat "${OUT_DIR}/eval/deployable_tactile_summary.md"
   fi
   df -h / /root/autodl-tmp || true
@@ -95,7 +102,7 @@ if [[ "${MODE}" == "full3seeds" ]]; then
   SEEDS_ARGS=(0 1 2)
 fi
 
-timeout 21600 python "${EXT_DIR}/train_eval_deployable_tactile.py" \
+timeout "${TIMEOUT_SEC}" python "${EXT_DIR}/train_eval_deployable_tactile.py" \
   --stage all \
   --teacher_checkpoint "${TEACHER_CKPT}" \
   --student_init_checkpoint "${INIT_CKPT}" \
@@ -107,7 +114,7 @@ timeout 21600 python "${EXT_DIR}/train_eval_deployable_tactile.py" \
   --train_steps 3000 \
   --batch_size 256 \
   --eval_episodes "${EVAL_EPS}" \
-  --eval_num_envs 10 \
+  --eval_num_envs "${EVAL_NUM_ENVS}" \
   --resume_existing True
 
 python "${EXT_DIR}/plot_p0_deployable_tactile.py" \

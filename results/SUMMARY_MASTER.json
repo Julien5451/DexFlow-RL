@@ -50,7 +50,7 @@
     "method": "Zero-Train Latency Align [2:16]",
     "metric_name": "100ms Delay SR",
     "value": "98.0%",
-    "baseline": "58.0% raw (+40.0%; P0 Exp 2 decouples freq)",
+    "baseline": "58.0% raw (+40.0%; verified in P0 Exp 2)",
     "audit_status": "verified",
     "source": "results/track2b_sim2real_after_ft/sim2real_results.csv"
   },
@@ -149,7 +149,7 @@
     "method": "Arm B Asym Tactile Critic (Clean)",
     "metric_name": "All-7 Stress / Occ+Slip / Nominal",
     "value": "67.1% / 84.0% / 74.0%",
-    "baseline": "Arm A VisionDR: 61.1% / 30.0% / 100.0% (P0 Exp 1 isolates)",
+    "baseline": "Arm A VisionDR: 61.1% / 30.0% / 100.0% (expanded in P0 Exp 1)",
     "audit_status": "audit_clean",
     "source": "results/track7_visuotactile_audit_clean/eval_unified/track7_eval_results.csv"
   },
@@ -185,5 +185,38 @@
     "baseline": "Gauss BC->PPO 7.64 / 2.77 (2.72x); Flow BC 14.52 / 6.62",
     "audit_status": "verified",
     "source": "results/track8_shadow_hand/partC_robustness/track8_robustness_results.csv"
+  },
+  {
+    "track": "P0_Exp2",
+    "task": "TwoArmBoxCleanup",
+    "embodiment": "24-DoF Bimanual Inspire",
+    "method": "Phase Align [2:16] vs Freq [0:14] (6000 eps)",
+    "metric_name": "5-Delay Mean Phase Gain / 100ms / Jitter+Drop",
+    "value": "+27.4% / +29.0% (10/10 wins); 95%/97%; 86%/89%",
+    "baseline": "Pure freq [0:14]-[0:16] hurts 9/10 (-2.6% / -9.6%); 0ms counterfactual -6% / -9%",
+    "audit_status": "verified",
+    "source": "results/p0_exp2_latency_decoupling/latency_decoupling_results.csv"
+  },
+  {
+    "track": "P0_Exp3",
+    "task": "TwoArmBoxCleanup",
+    "embodiment": "24-DoF Bimanual Inspire",
+    "method": "Deployable 6-Tier Ladder (3-seed 8100 eps)",
+    "metric_name": "Core Stress / Sensor Stress / Occ+Slip",
+    "value": "T3_normal_shear 70.4% / 76.3% / 82.7% (#1); T4 71.3% Core / 73.9% Sensor",
+    "baseline": "T0 65.1% Core; T5 Oracle 69.8% Core; T4 drops to 64.0% at 30N sat+drift",
+    "audit_status": "verified_3seed",
+    "source": "results/p0_exp3_deployable_tactile/eval/deployable_tactile_eval.csv"
+  },
+  {
+    "track": "P0_Exp1_Stage1",
+    "task": "TwoArmBoxCleanup",
+    "embodiment": "24-DoF Bimanual Inspire",
+    "method": "Fixed-Width TwoStreamTactileCritic (seed=0 4800 eps)",
+    "metric_name": "All-7 / 4-Occ / Nominal (latest & best_balanced)",
+    "value": "BTQ 80.0% / 66.0% (latest); BTQ_clean30 100.0% nom (#1 occ_agentview 58.0%)",
+    "baseline": "B_shuffle 66.6% ~ B0 63.7% (zero-MI passes); BT/BQ trail B0 at seed=0",
+    "audit_status": "stage1_seed0_stage2_pending",
+    "source": "results/p0_exp1_tactile_ablation/eval_merged/tactile_ablation_eval.csv"
   }
 ]

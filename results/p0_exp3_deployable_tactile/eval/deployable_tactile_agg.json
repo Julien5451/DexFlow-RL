@@ -1,0 +1,104 @@
+[
+  {
+    "tier": "T0_vision_prop",
+    "nominal_mean": 0.7867,
+    "core_stress_mean": 0.6511,
+    "sensor_stress_mean": 0.7733,
+    "per_scenario": {
+      "nominal": 0.7867,
+      "compound_occlude_slip": 0.6267,
+      "unseen_material_ultraslip": 0.7267,
+      "unseen_heavy_5.0x": 0.6,
+      "sensor_async_50ms": 0.7733,
+      "sensor_async_100ms": 0.8267,
+      "sensor_sat30N_drift": 0.7933,
+      "sensor_dropout_25pct": 0.72,
+      "sensor_res_degrade_1x1": 0.7533
+    }
+  },
+  {
+    "tier": "T1_torque_only",
+    "nominal_mean": 0.7333,
+    "core_stress_mean": 0.6889,
+    "sensor_stress_mean": 0.752,
+    "per_scenario": {
+      "nominal": 0.7333,
+      "compound_occlude_slip": 0.7,
+      "unseen_material_ultraslip": 0.68,
+      "unseen_heavy_5.0x": 0.6867,
+      "sensor_async_50ms": 0.7467,
+      "sensor_async_100ms": 0.7867,
+      "sensor_sat30N_drift": 0.74,
+      "sensor_dropout_25pct": 0.76,
+      "sensor_res_degrade_1x1": 0.7267
+    }
+  },
+  {
+    "tier": "T2_normal_only",
+    "nominal_mean": 0.7533,
+    "core_stress_mean": 0.6844,
+    "sensor_stress_mean": 0.7733,
+    "per_scenario": {
+      "nominal": 0.7533,
+      "compound_occlude_slip": 0.8067,
+      "unseen_material_ultraslip": 0.6667,
+      "unseen_heavy_5.0x": 0.58,
+      "sensor_async_50ms": 0.7933,
+      "sensor_async_100ms": 0.76,
+      "sensor_sat30N_drift": 0.8067,
+      "sensor_dropout_25pct": 0.7667,
+      "sensor_res_degrade_1x1": 0.74
+    }
+  },
+  {
+    "tier": "T3_normal_shear",
+    "nominal_mean": 0.7333,
+    "core_stress_mean": 0.7044,
+    "sensor_stress_mean": 0.7627,
+    "per_scenario": {
+      "nominal": 0.7333,
+      "compound_occlude_slip": 0.8267,
+      "unseen_material_ultraslip": 0.72,
+      "unseen_heavy_5.0x": 0.5667,
+      "sensor_async_50ms": 0.74,
+      "sensor_async_100ms": 0.76,
+      "sensor_sat30N_drift": 0.8067,
+      "sensor_dropout_25pct": 0.8,
+      "sensor_res_degrade_1x1": 0.7067
+    }
+  },
+  {
+    "tier": "T4_tactile_array",
+    "nominal_mean": 0.7533,
+    "core_stress_mean": 0.7133,
+    "sensor_stress_mean": 0.7387,
+    "per_scenario": {
+      "nominal": 0.7533,
+      "compound_occlude_slip": 0.74,
+      "unseen_material_ultraslip": 0.72,
+      "unseen_heavy_5.0x": 0.68,
+      "sensor_async_50ms": 0.7867,
+      "sensor_async_100ms": 0.76,
+      "sensor_sat30N_drift": 0.64,
+      "sensor_dropout_25pct": 0.8,
+      "sensor_res_degrade_1x1": 0.7067
+    }
+  },
+  {
+    "tier": "T5_oracle_privileged",
+    "nominal_mean": 0.72,
+    "core_stress_mean": 0.6978,
+    "sensor_stress_mean": 0.744,
+    "per_scenario": {
+      "nominal": 0.72,
+      "compound_occlude_slip": 0.72,
+      "unseen_material_ultraslip": 0.66,
+      "unseen_heavy_5.0x": 0.7133,
+      "sensor_async_50ms": 0.6867,
+      "sensor_async_100ms": 0.82,
+      "sensor_sat30N_drift": 0.76,
+      "sensor_dropout_25pct": 0.7533,
+      "sensor_res_degrade_1x1": 0.7
+    }
+  }
+]
