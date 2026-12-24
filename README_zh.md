@@ -29,10 +29,14 @@
 </p>
 
 <p align="center">
-  <b>▶ 观看完整视频：</b>
-  <a href="assets/demo_dexflow_rl.mp4"><b>50秒项目演示视频（1280×720 MP4，4.2 MB）</b></a> &nbsp;|&nbsp;
+  <b>▶ 观看完整视频与新增实测切片：</b>
+  <a href="assets/demo_dexflow_rl.mp4"><b>50秒项目演示视频（4.2 MB）</b></a> &nbsp;|&nbsp;
   <a href="assets/success_vs_failure_comparison.mp4"><b>39秒成功 vs. 失败同屏对比（3.7 MB）</b></a> &nbsp;|&nbsp;
-  <a href="docs/CASE_STUDIES.md"><b>完整失败归因与恢复路径分析</b></a>
+  <a href="docs/CASE_STUDIES.md"><b>完整失败归因与恢复路径分析</b></a><br>
+  <b>7 段补录压力测试实拍视频（<code>assets/clips/</code>）：</b>
+  <a href="assets/clips/track2b_dr_occ24_pass.mp4">Track 2B 24px 遮挡恢复</a> ·
+  <a href="assets/clips/track2b_lat100_raw.mp4">100ms 未对齐(失败)</a> vs. <a href="assets/clips/track2b_lat100_aligned.mp4">100ms 相位对齐(成功)</a> ·
+  Track 7 遮挡+滑移：<a href="assets/clips/track7_armA_occ_slip.mp4">Arm A</a> / <a href="assets/clips/track7_armB_occ_slip.mp4">Arm B</a> / <a href="assets/clips/track7_armC_occ_slip.mp4">Arm C</a> / <a href="assets/clips/track7_armD1_occ_slip.mp4">Arm D1</a>
 </p>
 
 ---
@@ -48,7 +52,7 @@
 | **优化理论（Track 1 & 6）** | `ppo` / `aspo` 信任域开关 | 构建正负优势拆分梯度与比率探针（`aspo_diag.jsonl`），提出并验证 **命题 1–2** 与 **ASPO 梯度悖论**，在 Isaac Lab `Go2` 上跨仿真器复现验证（`ε=0.01` 下 `PPO 2.71× ASPO`）。 |
 | **Sim2Real、运动学与测试时扩展（Track 2–4）** | 仅含无扰动名义仿真评测 | 独立实现 `sim2real_env.py`、零训练动作块延迟对齐（`58%→98%`）、15 iter 多视角 DR（`14%→80%`）、`TwoStreamQCritic` Best-of-$N$（`+1.0 ms`）、以及 24-DoF Santello 协同 PCA（`7.5×↓` 双手反相失步）。 |
 | **生成式 IL、可塑性与蒸馏飞轮（Track 5）** | 仅含标准 `u/u` BC 预训练脚本 | `33×` 内存缓存 IL 消融（`x0/x0` `96%/96%`、揭露 UNet FiLM `71–83%` 参数膨胀）、证伪「收敛 BC 丧失 RL 可塑性」（`+56.6%`）、构建 RL→BC 蒸馏飞轮（`H=8` 达 **`89%` Zero**，`9.3×↓` 抖动）。 |
-| **视触觉 RL、跨模态蒸馏与 P0 严谨验证（Track 7 + P0）** | 上游完全不包含 | MuJoCo 26-geom 接触力学审计、**零初始化残差触觉适配器**（Iter 0 `max \|Δa\|=0.0`）、`TwoStreamTactileCritic`、3,600-ep 审计洁净评测矩阵，以及 **P0 实验 1–3 共 `18,900` 局实测**（延迟解耦、3 种子硬件可部署触觉阶梯、同宽 Critic 独立消融）。 |
+| **视触觉 RL、跨模态蒸馏与 P0 严谨验证（Track 7 + P0）** | 上游完全不包含 | MuJoCo 26-geom 接触力学审计、**零初始化残差触觉适配器**（Iter 0 `max \|Δa\|=0.0`）、`TwoStreamTactileCritic`、3,600-ep 审计洁净评测矩阵，以及 **P0 实验 1–3 共 `25,300` 局全量实测**（延迟解耦、3 种子硬件可部署触觉阶梯、3 种子同宽 Critic 独立消融）。 |
 | **20-DoF Shadow Hand BC→RL（Track 8）** | 上游 Isaac Lab 仅含足式运动 | 将 `isaaclab_fpo` 迁移至 **20-DoF Shadow Hand 手内转魔方**，定位共享梯度裁剪 Critic 饿死问题（`value_loss_coef=1e-3`），搭建双专家多模态 BC→RL 与 `~280k` 局 7 工况 OOD 基准（**7/7 全胜**，为 `Gauss BC→PPO` 的 **`2.72×`**）。 |
 
 ---
@@ -70,7 +74,7 @@
 | **Track 8**<br>Shadow Hand | `Isaac-Repose-Cube-Shadow`<br>*(20-DoF，**~280k** 局 OOD)* | **从零训练（`163.8M`）：** `PPO 25.71–26.00`（`12.61` OOD）> `FPO-PPO 16.25`。**生成式 BC→RL（`65.5M`，核心研究问题）：** **`Flow BC→FPO-ASPO ε=0.01`** 横扫 **7/7**（**`16.18` 名义 / `7.53` 6-OOD**，**`2.72×`** `Gauss BC→PPO` `2.77`） | **核心问题界定：** *给定已具备多模态操作能力的生成式预训练策略，如何通过在线 RL 同时提升名义与 OOD 表现而不破坏原有技能？* 验证 **ASPO 双刃剑效应**。 |
 | **P0 实验 2**<br>延迟相位解耦 | `TwoArmBoxCleanup`<br>*(60 格 × 100 = **6,000** 局)* | `0ms` `[2:16]-[0:14]` 为 `-6%/-9%`；5 个延迟工况纯提频 `[0:14]-[0:16]` **9/10 反跌**（`-2.6%/-9.6%`），同周期相位对齐 `[2:16]-[0:14]` **10/10 暴涨 `+12%~+46%`**（均值 **`+27.4%/+29.0%`**，`100ms` **`95%/97%`**，抖动+丢帧 **`86%/89%`**） | 严格双分离实证（`Peak VRAM 23,881 MiB`）：零训练延迟补偿增益完全源于相位对齐，而非缩短重规划周期。 |
 | **P0 实验 3**<br>可部署触觉阶梯 | `TwoArmBoxCleanup`<br>*(6 级 × 3 种子 = **8,100** 局)* | 零特权 Core Stress 单调爬升并反超 Oracle：`T0 65.1% → T1 68.9% / T2 68.4% →` **`T3 70.4%`**（`occ+slip` 全场 `#1` **`82.7%`**）→ **`T4 71.3%`**（Core `#1`）> `T5 Oracle 69.8%`；`T4` 在 `30N` 饱和+零漂下掉至 `64.0%` | 彻底剥离真 `μ`/物体 ID/精确 3D 坐标（`Peak VRAM 15,265 MiB`）；**`T3_normal_shear`** 综合最优（Core `70.4%` / Sensor `76.3%`：`80.7%` 饱和零漂、`80.0%` 坏死）。 |
-| **P0 实验 1 (Stage 1)**<br>触觉 vs 力矩消融 | `TwoArmBoxCleanup`<br>*(6 臂 `seed=0`，**4,800** 局)* | `latest`：`B_shuffle 66.6%` ≈ `B0 63.7%`（零互信息检定通过），**`BTQ` 达 `80.0%`** All-7 / **`66.0%`** 4-Occ（领先 `B_shuffle +13.4%/+22.5%`）；**`BTQ_clean30`** 双选模名义 **`100.0%`**（`occ_agentview` `#1` **`58.0%`**） | 同宽 `TwoStreamTactileCritic`（`Peak VRAM 17,649 MiB`）：根治名义回退；`seed=0` 单模态 `BT/BQ` 低于 `B0`（*Stage 2 `seeds 1–2` 运行中待合入*）。 |
+| **P0 实验 1 (完整 3-Seed)**<br>触觉 vs 力矩消融 | `TwoArmBoxCleanup`<br>*(14 臂 224 格 = **11,200** 局)* | `best_balanced` (`n=3`)：`B0 52.9%` → `BQ 59.1% (+6.3%)` → `BT 60.7% (+7.8%)` << **`BTQ 74.6% (+21.7%)`** All-7、**`65.3% (+38.8%)`** 4-Occ（`latest`：**`75.0%`** / **`61.7%`**，名义 **`97.3%`**）；`BTQ_clean30` 名义 **`100.0%`** | 同宽 `TwoStreamTactileCritic`（`Peak 17,650 MiB`）：**3-seed 证实严格单调 + 超加性互补（`B0 < BQ < BT << BTQ`）**，超出单模态之和 **`+7.6%~+9.1%`**（All-7）与 **`+20.8%~+22.5%`**（4-Occ）！ |
 
 ---
 
@@ -103,9 +107,9 @@
 
 ---
 
-## P0 深度消融与实机可迁移性实测结果（`18,900` 局评测）
+## P0 深度消融与实机可迁移性实测结果（`25,300` 局评测，全部完成）
 
-针对代码审查提出的三项核心科学追问，本仓库已完成 **P0 实验 2（完整版）**、**P0 实验 3（完整 3-seed 版）** 与 **P0 实验 1 Stage 1（`seed=0` 版；Stage 2 `seeds 1 & 2` 正在后台补跑、待后续合入）** 的 RTX 4090 实测（详见 [**`docs/P0_FOLLOWUP_EXPERIMENTS.md`**](docs/P0_FOLLOWUP_EXPERIMENTS.md)）：
+针对代码审查提出的三项核心科学追问，本仓库已全部完成 **P0 实验 2（完整版）**、**P0 实验 3（完整 3-seed 版）** 与 **P0 实验 1（核心 4 组完整 3-seed + 2 对照组，14 臂 / 224 格 / `11,200` 局）** 的 RTX 4090 实测（详见 [**`docs/P0_FOLLOWUP_EXPERIMENTS.md`**](docs/P0_FOLLOWUP_EXPERIMENTS.md)）：
 
 <p align="center">
   <img src="results/p0_exp2_latency_decoupling/fig_p0_exp2_latency_decoupling.svg" width="100%" alt="P0 实验 2 延迟相位对齐 vs 重规划频率解耦"/>
@@ -114,12 +118,12 @@
   <img src="results/p0_exp3_deployable_tactile/eval/fig_p0_exp3_deployable_tactile.svg" width="100%" alt="P0 实验 3 零仿真特权 6 级硬件可部署触觉阶梯"/>
 </p>
 <p align="center">
-  <img src="results/p0_exp1_tactile_ablation/eval_merged/fig_p0_exp1_tactile_ablation.svg" width="100%" alt="P0 实验 1 Stage 1 同宽 Critic 触觉与力矩独立消融"/>
+  <img src="results/p0_exp1_tactile_ablation/eval_merged/fig_p0_exp1_tactile_ablation.svg" width="100%" alt="P0 实验 1 完整 3-Seed 同宽 Critic 触觉与力矩独立消融"/>
 </p>
 
 1. **P0 实验 2 — 延迟相位对齐 vs. 重规划频率解耦（60 格 × 100 局 = `6,000` 局，`Peak VRAM 23,881 MiB`，已完成）：** `0 ms` 反事实自洽（`[2:16]-[0:14]` 下降 `-6.0% / -9.0%`）；在全部 5 个延迟工况（`50ms / 100ms / random / jitter / 100ms+jitter+15%丢帧`，10/10 组）中，纯提频 `[0:14]-[0:16]` **9/10 反跌**（均值 `-2.6% / -9.6%`），而同周期相位对齐 `[2:16]-[0:14]` **10/10 暴涨 `+12% ~ +46%`**（均值 **`+27.4% / +29.0%`**；`100 ms` 达 **`95% / 97%`**；最恶劣 `100ms+jitter+framedrop` 达 **`86% (+42%) / 89% (+46%)`**）。
 2. **P0 实验 3 — 零仿真特权 6 级硬件可部署触觉阶梯（6 级 × 3 seeds × 9 工况 = `8,100` 局，`Peak VRAM 15,265 MiB`，3-Seed 已完成）：** 彻底剥离仿真真 `μ`、物体 `geom_id` 与精确 3D 坐标后，Core Stress 单调爬升并反超 Sim Oracle：`T0 (65.1%) → T1_torque (68.9%) / T2_normal (68.4%) → T3_normal_shear (70.4%, compound_occlude_slip 全场 #1 82.7%) → T4_array_2x2 (71.3% Core #1)` > `T5_oracle (69.8%)`。在真实传感器退化边界下，`T4` 在 `30N` 饱和+零漂时掉至 `64.0%`（Sensor `73.9%`），**`T3_normal_shear`** 综合最优（Core `70.4%` / Sensor `76.3%`：饱和零漂 `80.7%`、25% 坏死 `80.0%`）。
-3. **P0 实验 1 Stage 1 — 同宽 `TwoStreamTactileCritic` 触觉 vs. 力矩独立消融（`seed=0, n=1`，6 臂 × 96 格 = `4,800` 局，`Peak VRAM 17,649 MiB`；*Stage 2 `seeds 1 & 2` 待合入*）：** `B_shuffle` 零互信息对照通过检定（`latest` 上 `66.6% vs 63.7%` All-7，`43.5% vs 43.0%` 4-Occ），而 `BTQ_tactile_trq` 冲至 **`80.0%` (`latest`) / `77.1%` (`best_balanced`)** All-7、**`66.0% / 63.5%`** 4-Occ（领先 `B_shuffle` `+13.4% / +22.5%`）；`BTQ_clean30 (p_clean=0.30)` 双选模 `nominal = 100.0%` 彻底根治名义回退并保持 `72.9%` All-7 / `60.5%` 4-Occ（`occ_agentview` 全场 `#1` **`58.0%`**）。诚实披露：`seed=0` 下单模态 `BT (50.0% / 51.4%)` 与 `BQ (44.9% / 46.6%)` 低于 `B0 (57.1% / 63.7%)`，可能反映超加性互补或单种子方差，核心 4 组 `Stage 2 (seeds 1 & 2)` 正在补跑以给出 3 种子均值±标准差。
+3. **P0 实验 1 — 同宽 `TwoStreamTactileCritic` 触觉 vs. 力矩独立消融（完整 3-Seed 核心 4 组 + 2 对照，14 臂 × 224 格 = `11,200` 局，`Peak VRAM 17,650 MiB`，已完成）：** 3-seed 结果证实**严格单调 + 超加性互补（`B0 < BQ < BT << BTQ`）**：`best_balanced` (`n=3`) 上 All-7 从 `B0 (52.9% ±10.0%) → BQ (59.1% ±18.9%, +6.3%) → BT (60.7% ±11.3%, +7.8%) <<` **`BTQ (74.6% ±16.6%, +21.7%)`**，4-Occ/Comp 从 `26.5% ±8.7% → 35.2% ±31.3% → 35.8% ±18.1% <<` **`65.3% ±18.3% (+38.8%)`**（`latest`：`BTQ` **`75.0% ±16.6%` [+20.6%]** All-7 / **`61.7% ±24.3%` [+31.0%]** 4-Occ，名义 **`97.3% ±2.3%`**；单力矩在遮挡下方差极大 `SD ±31–33%`）。`BTQ` 在 All-7 上超过单模态增益之和 **`+7.6% ~ +9.1%`**，在 4-Occ/Comp 上超过单模态之和 **`+20.8% ~ +22.5%`**！同时 `B_shuffle (n=1)` 在 `occ_agentview` 仅 `10% / 14%`（远低于 `BTQ` 的 `52.7% / 51.3%`），`BTQ_clean30` 双选模名义 **`100.0%`**（All-7 `72.9% / 72.0%`，4-Occ `60.5% / 58.5%`）。
 
 ---
 

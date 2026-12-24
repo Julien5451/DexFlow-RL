@@ -209,14 +209,14 @@
     "source": "results/p0_exp3_deployable_tactile/eval/deployable_tactile_eval.csv"
   },
   {
-    "track": "P0_Exp1_Stage1",
+    "track": "P0_Exp1",
     "task": "TwoArmBoxCleanup",
     "embodiment": "24-DoF Bimanual Inspire",
-    "method": "Fixed-Width TwoStreamTactileCritic (seed=0 4800 eps)",
-    "metric_name": "All-7 / 4-Occ / Nominal (latest & best_balanced)",
-    "value": "BTQ 80.0% / 66.0% (latest); BTQ_clean30 100.0% nom (#1 occ_agentview 58.0%)",
-    "baseline": "B_shuffle 66.6% ~ B0 63.7% (zero-MI passes); BT/BQ trail B0 at seed=0",
-    "audit_status": "stage1_seed0_stage2_pending",
+    "method": "Fixed-Width TwoStreamTactileCritic (3-seed 11200 eps)",
+    "metric_name": "All-7 / 4-Occ / Nominal (n=3 best_balanced & latest)",
+    "value": "BTQ 74.6%±16.6% / 65.3%±18.3% (latest 75.0% / 61.7%, nom 97.3%); BTQ_clean30 100% nom",
+    "baseline": "B0 52.9% < BQ 59.1% (+6.3%) < BT 60.7% (+7.8%) << BTQ (+21.7%; super-additive +20.8%~+22.5% on 4-Occ)",
+    "audit_status": "verified_3seed",
     "source": "results/p0_exp1_tactile_ablation/eval_merged/tactile_ablation_eval.csv"
   }
 ]

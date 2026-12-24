@@ -18,6 +18,7 @@
 videos/
 *.mp4
 !/assets/*.mp4
+!/assets/clips/*.mp4
 *.log
 *_gpu.csv
 profile_gpu_*.csv

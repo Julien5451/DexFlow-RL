@@ -156,13 +156,15 @@
     },
     "p0_followup_ablations": {
       "exp1_tactile_vs_torque": {
-        "status": "stage1_seed0_completed_stage2_pending",
+        "status": "completed_3seeds_core",
         "script": "extensions/finetune_tactile_ablation.py",
         "eval_script": "extensions/eval_tactile_ablation.py",
         "launcher": "extensions/run_p0_exp1_tactile_torque_ablation.sh",
-        "fixed_critic": "TwoStreamTactileCritic(31142, 156) identical across B0 / BT / BQ / BTQ / B_shuffle + BTQ_clean30",
-        "stage1_completed": "seed=0 all 6 arms x 720k steps + 96 cells x 50 eps = 4,800 eval eps (Peak VRAM 17,649 MiB)",
-        "stage2_pending": "seeds 1-2 on core 4 arms B0/BT/BQ/BTQ for 3-seed mean +/- SD",
+        "fixed_critic": "TwoStreamTactileCritic(31142, 156) identical across B0 / BT / BQ / BTQ (n=3 seeds) + B_shuffle (n=1) + BTQ_clean30 (n=1)",
+        "total_runs": 14,
+        "total_eval_cells": 224,
+        "total_eval_episodes": 11200,
+        "peak_vram_mib": 17650,
         "results_dir": "results/p0_exp1_tactile_ablation/"
       },
       "exp2_latency_decoupling": {

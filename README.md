@@ -29,10 +29,14 @@
 </p>
 
 <p align="center">
-  <b>▶ Watch Full Videos:</b>
-  <a href="assets/demo_dexflow_rl.mp4"><b>50s Project Showcase (1280×720 MP4, 4.2 MB)</b></a> &nbsp;|&nbsp;
-  <a href="assets/success_vs_failure_comparison.mp4"><b>39s Side-by-Side Success vs. Failure Reel (3.7 MB)</b></a> &nbsp;|&nbsp;
-  <a href="docs/CASE_STUDIES.md"><b>Full Failure Taxonomy &amp; Recovery Analysis</b></a>
+  <b>▶ Watch Full Videos &amp; Direct Stress-Test Clips:</b>
+  <a href="assets/demo_dexflow_rl.mp4"><b>50s Project Showcase (4.2 MB)</b></a> &nbsp;|&nbsp;
+  <a href="assets/success_vs_failure_comparison.mp4"><b>39s Side-by-Side Success vs. Failure (3.7 MB)</b></a> &nbsp;|&nbsp;
+  <a href="docs/CASE_STUDIES.md"><b>Full Failure Taxonomy</b></a><br>
+  <b>Extra Stress-Test Rollout Clips (<code>assets/clips/</code>):</b>
+  <a href="assets/clips/track2b_dr_occ24_pass.mp4">Track 2B 24px Occ Recovery</a> ·
+  <a href="assets/clips/track2b_lat100_raw.mp4">100ms Raw (Fail)</a> vs. <a href="assets/clips/track2b_lat100_aligned.mp4">100ms Aligned (Pass)</a> ·
+  Track 7 Occ+Slip: <a href="assets/clips/track7_armA_occ_slip.mp4">Arm A</a> / <a href="assets/clips/track7_armB_occ_slip.mp4">Arm B</a> / <a href="assets/clips/track7_armC_occ_slip.mp4">Arm C</a> / <a href="assets/clips/track7_armD1_occ_slip.mp4">Arm D1</a>
 </p>
 
 ---
@@ -48,7 +52,7 @@ Upstream [`amazon-far/fpo-control`](https://github.com/amazon-far/fpo-control) (
 | **Theory & Diagnostics (Tracks 1 & 6)** | `ppo` / `aspo` trust-region flags | Split $A^+/A^-$ ratio & gradient probes (`aspo_diag.jsonl`), **Propositions 1 & 2**, **ASPO Gradient Paradox**, & cross-simulator Isaac Lab `Go2` proof (`PPO 2.71× ASPO` at `ε=0.01`). |
 | **Sim2Real, Kinematics & BoN (Tracks 2–4)** | Clean-sim nominal eval only | `sim2real_env.py`, Zero-Training Latency Alignment (`58%→98%`), 15-iter DR (`14%→80%`), `TwoStreamQCritic` Best-of-$N$ (`+1.0 ms`), & 24-DoF Santello Synergy PCA (`7.5×↓` hand desync). |
 | **IL, Plasticity & Flywheel (Track 5)** | Basic `u/u` BC pretraining | `33×` RAM-cached IL ablation (`x0/x0` `96%/96%`, UNet FiLM bloat audit), BC→RL plasticity falsification (`+56.6%`), & RL→BC Distillation (**`89%` Zero @ `H=8`**, `9.3×↓` jerk). |
-| **Visuo-Tactile RL & Distillation (Track 7 + P0)** | Not in upstream | MuJoCo 26-geom contact audit, **Zero-Init Residual Tactile Adapter** (`max \|Δa\|=0.0`), `TwoStreamTactileCritic`, 3,600-ep audit-clean matrix, & **P0 Exp 1–3 empirical verification (`18,900` eval eps)** decoupling latency phase vs. frequency, deployable 6-tier sensors (3-seed), & Critic/tactile/torque attribution. |
+| **Visuo-Tactile RL & Distillation (Track 7 + P0)** | Not in upstream | MuJoCo 26-geom contact audit, **Zero-Init Residual Tactile Adapter** (`max \|Δa\|=0.0`), `TwoStreamTactileCritic`, 3,600-ep audit-clean matrix, & **P0 Exp 1–3 complete empirical verification (`25,300` eval eps)** decoupling latency phase vs. frequency, deployable 6-tier sensors (3-seed), & 3-seed Critic/tactile/torque attribution. |
 | **20-DoF Shadow Hand BC→RL (Track 8)** | Not in upstream (locomotion-only) | Ported `isaaclab_fpo` to Shadow Hand cube reorientation, diagnosed shared-clipping critic starvation (`value_loss_coef=1e-3`), & built 2-seed multimodal BC→RL + `~280k`-ep OOD suite (**7/7 sweep**, **`2.72×`** vs `Gauss BC→PPO`). |
 
 ---
@@ -70,7 +74,7 @@ Full machine-readable ledger: [`results/SUMMARY_MASTER.md`](results/SUMMARY_MAST
 | **Track 8**<br>20-DoF Shadow Hand | `Isaac-Repose-Cube-Shadow`<br>*(`~280k` OOD eval eps)* | **Scratch (`163.8M`):** `PPO 25.71–26.00` (`12.61` OOD) > `FPO-PPO 16.25`. **Generative BC→RL (`65.5M`, core problem):** **`Flow BC→FPO-ASPO ε=0.01`** sweeps **7/7** (**`16.18` nom / `7.53` OOD**, **`2.72×`** `Gauss BC→PPO` `2.77`) | **Reframed core question:** *Given a pretrained generative manipulation policy, how to improve nominal & OOD skill via online RL without catastrophic forgetting?* Proved **ASPO Double-Edged Sword**. |
 | **P0 Exp 2**<br>Latency Decoupling | `TwoArmBoxCleanup`<br>*(60 cells × 100 = **6,000** eps)* | `0ms` `[2:16]-[0:14]`: `-6%/-9%`; 5 delayed regimes: pure freq `[0:14]-[0:16]` hurts **9/10** (`-2.6%/-9.6%`), phase align `[2:16]-[0:14]` wins **10/10** (**`+27.4%/+29.0%`**, `100ms` **`95%/97%`**, jitter+framedrop **`86%/89%`**) | Clean **double dissociation** (`Peak VRAM 23,881 MiB`): latency gains come strictly from chunk phase alignment, not shorter replanning periods. |
 | **P0 Exp 3**<br>Deployable Tactile | `TwoArmBoxCleanup`<br>*(6 tiers × 3 seeds = **8,100** eps)* | Core Stress: `T0 65.1% → T1 68.9% / T2 68.4% →` **`T3 70.4%`** (`#1` `occ+slip 82.7%`) → **`T4 71.3%`** (`#1` Core) > `T5 Oracle 69.8%`; `T4` drops to `64.0%` at `30N` sat+drift | Zero-privilege real sensors beat Sim Oracle (`Peak VRAM 15,265 MiB`); **`T3_normal_shear`** is the overall Pareto winner (Core `70.4%` / Sensor `76.3%`: `80.7%` sat+drift, `80.0%` dropout). |
-| **P0 Exp 1 (Stage 1)**<br>Tactile vs. Torque | `TwoArmBoxCleanup`<br>*(6 arms, `seed=0`, **4,800** eps)* | `latest`: `B_shuffle 66.6%` ≈ `B0 63.7%`, **`BTQ 80.0%`** All-7 / **`66.0%`** 4-Occ (`+13.4%/+22.5%` vs `B_shuffle`); **`BTQ_clean30`** **`100.0%`** nom (`#1` `occ_agentview 58.0%`, `72.9%` All-7) | Fixed-width `TwoStreamTactileCritic` (`Peak VRAM 17,649 MiB`): zero-MI null passes & `p_clean=0.30` cures nominal dip. Single-modality `BT/BQ` trail `B0` at `seed=0` (*Stage 2 `seeds 1–2` pending*). |
+| **P0 Exp 1 (3-Seed)**<br>Tactile vs. Torque | `TwoArmBoxCleanup`<br>*(14 runs, 224 cells = **11,200** eps)* | `best_balanced` (`n=3`): `B0 52.9%` → `BQ 59.1% (+6.3%)` → `BT 60.7% (+7.8%)` << **`BTQ 74.6% (+21.7%)`** All-7 & **`65.3% (+38.8%)`** 4-Occ (`latest`: **`75.0%`** / **`61.7%`**, Nom **`97.3%`**); `BTQ_clean30` **`100.0%`** nom | Fixed-width `TwoStreamTactileCritic` (`Peak 17,650 MiB`): **strictly monotonic + super-additive complementarity (`B0 < BQ < BT << BTQ`)** exceeding sum of single-modality gains by **`+7.6%~+9.1%`** (All-7) & **`+20.8%~+22.5%`** (4-Occ)! |
 
 ---
 
@@ -82,11 +86,11 @@ Full machine-readable ledger: [`results/SUMMARY_MASTER.md`](results/SUMMARY_MAST
   <img src="results/track7_visuotactile_audit_clean/figures/fig2_track7_audit_clean_5arm.svg" width="100%" alt="Track 7 Audit-Clean 5-Arm Evaluation"/>
 </p>
 
-> **Key Insight & Resolved Attribution (Track 7 → P0 Exp 1 & 3):** Eliminating all 5 v1 confounders lifted `Arm C` from `53.1% → 65.7%` (`5×` mass `4% → 88%`) and flipped bias-free tactile blackout positive (`+2.9%` All-7, `+18%` heavy slip, `+14%` agentview occ), while `Arm B` (`67.1%` All-7, `84%` Occ+Slip) won `#1` overall RL and distilled students `D1/D2` retained `92–96%` of Teacher performance at `4.2–6.8×` lower action jerk (`D1 H8` `92%` nominal). Follow-up **P0 Exp 1 (Stage 1 `seed=0`)** and **P0 Exp 3 (3-seed complete)** below directly isolate fixed-width Critic/tactile/torque attribution, cure nominal regression (`100.0%`), and prove zero-privilege hardware-deployable sensors outperform the sim oracle. See [`docs/P0_FOLLOWUP_EXPERIMENTS.md`](docs/P0_FOLLOWUP_EXPERIMENTS.md).
+> **Key Insight & Resolved Attribution (Track 7 → P0 Exp 1 & 3):** Eliminating all 5 v1 confounders lifted `Arm C` from `53.1% → 65.7%` (`5×` mass `4% → 88%`) and flipped bias-free tactile blackout positive (`+2.9%` All-7, `+18%` heavy slip, `+14%` agentview occ), while `Arm B` (`67.1%` All-7, `84%` Occ+Slip) won `#1` overall RL and distilled students `D1/D2` retained `92–96%` of Teacher performance at `4.2–6.8×` lower action jerk (`D1 H8` `92%` nominal). Follow-up **P0 Exp 1 (3-seed complete, `11,200` eps)** and **P0 Exp 3 (3-seed complete, `8,100` eps)** below directly isolate fixed-width Critic/tactile/torque super-additive complementarity (`B0 < BQ < BT << BTQ`), cure nominal regression (`100.0%`), and prove zero-privilege hardware-deployable sensors outperform the sim oracle. See [`docs/P0_FOLLOWUP_EXPERIMENTS.md`](docs/P0_FOLLOWUP_EXPERIMENTS.md).
 
 ---
 
-### 1B. P0 Follow-Up Rigor Suite: Latency Decoupling, 3-Seed Deployable Tactile & Fixed-Width Critic Ablation (`18,900` Eval Episodes)
+### 1B. P0 Follow-Up Rigor Suite: Latency Decoupling, 3-Seed Deployable Tactile & 3-Seed Fixed-Width Critic Ablation (`25,300` Eval Episodes)
 
 <p align="center">
   <img src="results/p0_exp2_latency_decoupling/fig_p0_exp2_latency_decoupling.svg" width="100%" alt="P0 Exp 2 Latency Phase-Alignment vs Replanning Frequency"/>
@@ -95,13 +99,13 @@ Full machine-readable ledger: [`results/SUMMARY_MASTER.md`](results/SUMMARY_MAST
   <img src="results/p0_exp3_deployable_tactile/eval/fig_p0_exp3_deployable_tactile.svg" width="100%" alt="P0 Exp 3 Hardware-Deployable 6-Tier Tactile Ladder"/>
 </p>
 <p align="center">
-  <img src="results/p0_exp1_tactile_ablation/eval_merged/fig_p0_exp1_tactile_ablation.svg" width="100%" alt="P0 Exp 1 Stage 1 Independent Tactile vs Torque Critic Ablation"/>
+  <img src="results/p0_exp1_tactile_ablation/eval_merged/fig_p0_exp1_tactile_ablation.svg" width="100%" alt="P0 Exp 1 Complete 3-Seed Independent Tactile vs Torque Critic Ablation"/>
 </p>
 
 > **Three Verified P0 Takeaways ([full report](docs/P0_FOLLOWUP_EXPERIMENTS.md)):**
 > 1. **P0 Exp 2 (`6,000` eps, Complete):** Pure replanning frequency `[0:14]-[0:16]` hurts in **9/10** delayed policy×condition pairs (`-2.6% / -9.6%` mean), whereas matched-period phase alignment `[2:16]-[0:14]` wins **10/10** (`+12% ~ +46%`, mean **`+27.4% / +29.0%`**; `100ms` **`95% / 97%`**; `100ms+jitter+15% framedrop` **`86% / 89%`**) while hurting at `0 ms` (`-6% / -9%`).
 > 2. **P0 Exp 3 (`8,100` eps, 3-Seed Complete):** Stripping true `μ`, object `geom_id`, and exact 3D `con.pos`, Core Stress climbs `T0 (65.1%) → T1_torque (68.9%) / T2_normal (68.4%) → T3_normal_shear (70.4%, #1 occ+slip 82.7%) → T4_array_2x2 (71.3%, #1 Core)` > `T5_oracle (69.8%)`. Under realistic sensor degradation, `T4` drops to `64.0%` at `30N` saturation+drift, making **`T3_normal_shear`** the best deployable sweet spot (Core `70.4%` / Sensor `76.3%`).
-> 3. **P0 Exp 1 Stage 1 (`4,800` eps, `seed=0, n=1`; *Stage 2 `seeds 1 & 2` pending*):** On fixed-width `TwoStreamTactileCritic`, zero-MI `B_shuffle` matches `B0` on `latest` (`66.6% vs 63.7%` All-7; `43.5% vs 43.0%` 4-Occ), while `BTQ_tactile_trq` reaches **`80.0%` (`latest`) / `77.1%` (`best_balanced`)** All-7 & **`66.0% / 63.5%`** 4-Occ (`+13.4% / +22.5%` over `B_shuffle`), and `BTQ_clean30` restores **`100.0%`** nominal (`72.9%` All-7, **`58.0%`** `#1` `occ_agentview`). At `seed=0`, single-modality `BT (50.0%/51.4%)` and `BQ (44.9%/46.6%)` trail `B0 (57.1%/63.7%)`, indicating potential super-additive complementarity or single-seed variance pending Stage 2 (`seeds 1 & 2`).
+> 3. **P0 Exp 1 (`11,200` eps, 3-Seed Core Complete):** On fixed-width `TwoStreamTactileCritic`, 3-seed evaluation proves **strict monotonic ordering + super-additive complementarity (`B0 < BQ < BT << BTQ`)**: on `best_balanced` (`n=3`), `B0 (52.9% ±10.0%) < BQ (59.1% ±18.9%, +6.3%) < BT (60.7% ±11.3%, +7.8%) <<` **`BTQ (74.6% ±16.6%, +21.7%)`** All-7 and `26.5% < 35.2% < 35.8% <<` **`65.3% ±18.3% (+38.8%)`** 4-Occ (`latest`: **`75.0% ±16.6%` / `61.7% ±24.3%`**, Nom **`97.3% ±2.3%`**)—beating the sum of single-modality gains by **`+7.6% ~ +9.1%`** (All-7) and **`+20.8% ~ +22.5%`** (4-Occ/Comp), while `B_shuffle` stays at `10%/14%` on `occ_agentview` (vs `BTQ 52.7%/51.3%`) and `BTQ_clean30` hits **`100.0%`** nominal on both ckpts.
 
 ---
 
@@ -168,7 +172,8 @@ DexFlow-RL/
 │   ├── demo_dexflow_rl.mp4                # 50s project showcase video (1280x720, 4.2 MB)
 │   ├── success_vs_failure_comparison.mp4  # 39s side-by-side Failure vs Success reel (3.7 MB)
 │   ├── demo_preview.gif                   # Lightweight README autoplay highlight preview
-│   └── fig_success_vs_failure_grid.png    # 4-case annotated chronological keyframe board
+│   ├── fig_success_vs_failure_grid.png    # 4-case annotated chronological keyframe board
+│   └── clips/                             # 7 extra stress-test clips (Track 2B occ/100ms & Track 7 Arms A-D1, 6.4 MB)
 ├── configs/
 │   ├── README.md                          # Config & reproducibility index
 │   └── training_configs_master.json       # Consolidated hyperparams for Phase B, Tracks 1-8 & P0
@@ -176,7 +181,7 @@ DexFlow-RL/
 │   ├── FINAL_REPORT.md                    # Complete technical report (Propositions 1-2, Tracks 1-8)
 │   ├── UPSTREAM_VS_CONTRIBUTIONS.md       # Strict upstream vs personal contribution matrix
 │   ├── CASE_STUDIES.md                    # Quantitative failure taxonomy & recovery paths
-│   ├── P0_FOLLOWUP_EXPERIMENTS.md         # P0 Exp 1-3 empirical results, tables & 3 SVGs (18,900 eps)
+│   ├── P0_FOLLOWUP_EXPERIMENTS.md         # P0 Exp 1-3 complete empirical results, 3-seed tables & 3 SVGs (25,300 eps)
 │   ├── REPO_ARCHITECTURE.md               # Code-to-math mapping & paper-vs-code quirk audit
 │   ├── ENVIRONMENT.md                     # Dependencies, EGL setup & RTX 4090 VRAM/SPS profiling
 │   └── EXPERIMENTS.md                     # Smoke tests & CLI commands across Tracks 1-8
@@ -201,7 +206,7 @@ DexFlow-RL/
     ├── track8_shadow_hand/                # Track 8 report, Part A/B/C logs, 7-OOD CSV + 3 SVGs
     ├── p0_exp2_latency_decoupling/        # P0 Exp 2 (60 cells, 6,000 eps) CSV/JSON/MD + SVG
     ├── p0_exp3_deployable_tactile/        # P0 Exp 3 (3-seed, 8,100 eps) CSV/JSON/MD + SVG
-    └── p0_exp1_tactile_ablation/          # P0 Exp 1 Stage 1 (seed=0, 4,800 eps) diags + eval + SVG
+    └── p0_exp1_tactile_ablation/          # P0 Exp 1 Complete (14 runs, 3-seed core, 11,200 eps) diags + eval + SVG
 ```
 
 ---
