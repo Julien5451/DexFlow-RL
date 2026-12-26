@@ -10,7 +10,7 @@ import json
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-ROOT = Path("/home/julien04/projects/FPO++/results/track7_visuotactile_rl")
+ROOT = Path(__file__).resolve().parents[1] / "results" / "track7_visuotactile_rl"
 FIG_DIR = ROOT / "figures"
 MERGED_JSON = ROOT / "eval_unified/track7_eval_merged_72cells.json"
 AGG_JSON = ROOT / "eval_unified/track7_eval_aggregates.json"

@@ -316,8 +316,9 @@ def build_keyframe_grid(th: TextHelper, root: Path, out_png: Path, tmp_dir: Path
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build DexFlow-RL <60s demo video & case-study comparisons")
-    parser.add_argument("--root", type=str, default="/home/julien04/projects/FPO++")
-    parser.add_argument("--out_dir", type=str, default="/home/julien04/projects/FPO++/github_repo/assets")
+    repo_root = Path(__file__).resolve().parents[1]
+    parser.add_argument("--root", type=str, default=str(repo_root))
+    parser.add_argument("--out_dir", type=str, default=str(repo_root / "assets"))
     args = parser.parse_args()
 
     root = Path(args.root).resolve()

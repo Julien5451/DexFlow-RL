@@ -4,14 +4,15 @@
 
 **English** | **[简体中文](README_zh.md)**
 
+[![Project Page](https://img.shields.io/badge/Project_Page-GitHub_Pages-D9381E)](https://julien5451.github.io/DexFlow-RL/)
 [![Flow Matching](https://img.shields.io/badge/Policy-Flow_Matching_ODE-18181B)](#)
-[![Online RL](https://img.shields.io/badge/Post--Training-Online_RL_%26_Distillation-D9381E)](#)
-[![Dexterous Hands](https://img.shields.io/badge/Control-24--DoF_Inspire_%2B_20--DoF_Shadow_Hand-3F3F46)](#)
-[![Simulators](https://img.shields.io/badge/Platform-MuJoCo_%2B_IsaacLab_(4096_Envs)-52525B)](#)
+[![Online RL](https://img.shields.io/badge/Post--Training-Online_RL_%26_Distillation-3F3F46)](#)
+[![Dexterous Hands](https://img.shields.io/badge/Control-24--DoF_Inspire_%2B_20--DoF_Shadow_Hand-52525B)](#)
+[![Simulators](https://img.shields.io/badge/Platform-MuJoCo_%2B_IsaacLab_(4096_Envs)-71717A)](#)
 [![Hardware](https://img.shields.io/badge/GPU-Single_RTX_4090_(24GB)-71717A)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-18181B.svg)](LICENSE)
 
-[**50s Demo Video**](assets/demo_dexflow_rl.mp4) · [**Failure vs. Recovery Cases**](docs/CASE_STUDIES.md) · [**Master Results Ledger**](results/SUMMARY_MASTER.md) · [**Technical Report**](docs/FINAL_REPORT.md) · [**Reproduction Guide**](docs/EXPERIMENTS.md)
+[**Project Page**](https://julien5451.github.io/DexFlow-RL/) · [**50s Demo Video**](assets/demo_dexflow_rl.mp4) · [**Failure vs. Recovery Cases**](docs/CASE_STUDIES.md) · [**Master Results Ledger**](results/SUMMARY_MASTER.md) · [**Technical Report**](docs/FINAL_REPORT.md) · [**Reproduction Guide**](docs/EXPERIMENTS.md)
 
 </div>
 
@@ -53,7 +54,7 @@
 - **24 GB Single-GPU Equivalence (`16.7 GB` Peak VRAM):** Official `TwoArmBoxCleanup` training targets 48 GB L40S GPUs (`30 envs × 1600 steps, grad_accum=1`), where 30 headless EGL workers alone allocate `21.1 GB`. Rebalancing to **`15 envs × 3200 steps, num_minibatches=24, grad_accum=3`** preserves the exact `48,000` steps/iteration and `375`-chunk effective minibatch within **`16.7 GB` VRAM**, lifting `TwoArmBoxCleanup` from **`76.5%` (`153/200` pretrained BC) to `99.5%` (`199/200`)**.
 - **Clipped Ratio & Split-Gradient Diagnostics (`TwoArmThreading`, `200` Episodes/Model):** Fine-tuning from `16.0%` (`32/200`) pretrained BC to `7.2M` steps reaches **`92.5%` with `FPO++`**, outperforming **`Vanilla FPO` (`68.0%`)** and **`ASPO` (`45.0%` @ `2.4M`)**:
   - **Why `FPO++` prevents `Vanilla FPO`'s mid-training collapse:** Per-action MSE averaging in `Vanilla FPO` produces heavy-tailed likelihood-ratio spikes (max `10.46`, `90.6%` clip saturation) and **`4.4–5.5×` larger pre-clip actor gradients** (`1.70` vs. `0.31`), causing oscillation and regression after `3.1M` steps. `FPO++`'s per-sample Modified Huber loss bounds surrogate ratios tightly within **`[0.88, 1.30]`** for monotonic improvement.
-  - **Why `ASPO` stalls on weak priors:** Recording positive-advantage ($A_t > 0$) and negative-advantage ($A_t \le 0$) gradients separately reveals that under $\epsilon = 0.01$, `ASPO`'s quadratic SPO penalty amplifies negative-advantage pullback gradients to **`3.06×` (median; `3.89×` mean)** the positive gradient norm—pulling the policy back toward failed BC prefixes and reducing parameter exploration by `30%`.
+  - **Why `ASPO` stalls on weak priors:** Recording positive-advantage ($A_t > 0$) and negative-advantage ($A_t \le 0$) gradients separately reveals that under $\epsilon = 0.01$, `ASPO`'s quadratic SPO penalty amplifies negative-advantage pullback gradients to **`3.06×` (median; `3.89×` mean)** the positive gradient norm—pulling the policy back toward failed BC prefixes and reducing parameter exploration by `30%` (intentionally early-stopped at `2.4M` steps once stagnation was diagnosed to conserve single-GPU budget).
 
 <p align="center">
   <img src="assets/figures/fig01_threading_rl_and_trust_region.svg" width="100%" alt="TwoArmThreading Online RL and Trust-Region Gradient Diagnostics"/>
@@ -145,6 +146,7 @@ Comparing `50` rollouts each of `Pretrained BC` (`86%` SR, `242.9` steps) and `F
 
 ```text
 DexFlow-RL/
+├── index.html                             # Bilingual academic project page (GitHub Pages)
 ├── README.md                              # English overview (this file)
 ├── README_zh.md                           # Simplified Chinese overview (中文版)
 ├── assets/

@@ -4,14 +4,15 @@
 
 **[English](README.md)** | **简体中文**
 
+[![Project Page](https://img.shields.io/badge/项目主页-GitHub_Pages-D9381E)](https://julien5451.github.io/DexFlow-RL/?lang=zh)
 [![Flow Matching](https://img.shields.io/badge/策略-Flow_Matching_ODE-18181B)](#)
-[![Online RL](https://img.shields.io/badge/后训练-在线强化学习与策略蒸馏-D9381E)](#)
-[![Dexterous Hands](https://img.shields.io/badge/控制-24自由度因时灵巧手_%2B_Shadow_Hand-3F3F46)](#)
-[![Simulators](https://img.shields.io/badge/平台-MuJoCo_%2B_IsaacLab_(4096并行)-52525B)](#)
+[![Online RL](https://img.shields.io/badge/后训练-在线强化学习与策略蒸馏-3F3F46)](#)
+[![Dexterous Hands](https://img.shields.io/badge/控制-24自由度因时灵巧手_%2B_Shadow_Hand-52525B)](#)
+[![Simulators](https://img.shields.io/badge/平台-MuJoCo_%2B_IsaacLab_(4096并行)-71717A)](#)
 [![Hardware](https://img.shields.io/badge/算力-单卡_RTX_4090_(24GB)-71717A)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-18181B.svg)](LICENSE)
 
-[**50秒演示视频**](assets/demo_dexflow_rl.mp4) · [**失败与恢复案例分析**](docs/CASE_STUDIES.md) · [**实验数据总表**](results/SUMMARY_MASTER.md) · [**完整技术报告**](docs/FINAL_REPORT.md) · [**复现命令指南**](docs/EXPERIMENTS.md)
+[**项目学术主页**](https://julien5451.github.io/DexFlow-RL/?lang=zh) · [**50秒演示视频**](assets/demo_dexflow_rl.mp4) · [**失败与恢复案例分析**](docs/CASE_STUDIES.md) · [**实验数据总表**](results/SUMMARY_MASTER.md) · [**完整技术报告**](docs/FINAL_REPORT.md) · [**复现命令指南**](docs/EXPERIMENTS.md)
 
 </div>
 
@@ -53,7 +54,7 @@
 - **单卡 24 GB 显存压缩与等价训练：** 原文默认使用 48 GB L40S（`30 env × 1600 steps, grad_accum=1`），30 个并行相机渲染进程仅 EGL 即占 `21.1 GB`。通过重配为 **`15 env × 3200 steps, num_minibatches=24, grad_accum=3`**，在保持每轮 `48,000` 交互步与 `375` 等效批大小完全不变的前提下将峰值显存压至 **`16.7 GB`**，在双臂 24 自由度因时（Inspire）灵巧手 `TwoArmBoxCleanup` 任务上将成功率由基座 BC 的 **`76.5%` (`153/200`) 提升至 `99.5%` (`199/200`)**。
 - **正负优势梯度与代理比率诊断（`TwoArmThreading`，每模型 `200` 局评测）：** 从基座 BC（`16.0%`, `32/200`）微调至 `7.2M` 步，**`FPO++` 达 `92.5%`**，显著优于 **`Vanilla FPO`（`68.0%`）** 与 **`ASPO`（`45.0%`）**：
   - **`FPO++` vs. `Vanilla FPO`：** `Vanilla FPO` 对整段动作求 MSE 均值后再取指数，易产生极端似然比尖峰（最高达 `10.46`，裁剪饱和率 `90.6%`），训练中途剧烈震荡崩跌；`FPO++` 依靠修正 Huber 损失与逐样本紧裁剪将似然比稳定在 **`[0.88, 1.30]`**，更新前梯度范数降低 **`4.4–5.5` 倍**（`0.31` vs. `1.70`）。
-  - **`ASPO` 失效根因：** 分别统计“好动作”（$A_t > 0$）与“坏动作”（$A_t \le 0$）产生的梯度后发现，在小裁剪阈值（$\epsilon = 0.01$）下，`ASPO` 二次惩罚项对负优势样本产生的回拉梯度中位数达正向梯度的 **`3.06` 倍**（均值 `3.89` 倍），严重挤占正向更新份额并将参数探索距离压缩 `30%`，导致策略原地踏步。
+  - **`ASPO` 失效根因：** 分别统计“好动作”（$A_t > 0$）与“坏动作”（$A_t \le 0$）产生的梯度后发现，在小裁剪阈值（$\epsilon = 0.01$）下，`ASPO` 二次惩罚项对负优势样本产生的回拉梯度中位数达正向梯度的 **`3.06` 倍**（均值 `3.89` 倍），严重挤占正向更新份额并将参数探索距离压缩 `30%`，导致策略原地踏步（锁定该停滞机理后在 `2.4M` 步主动提前终止以节省单卡算力）。
 
 <p align="center">
   <img src="assets/figures/fig01_threading_rl_and_trust_region.svg" width="100%" alt="双臂穿针在线 RL 训练曲线与信任域梯度诊断"/>
@@ -151,6 +152,7 @@
 
 ```text
 DexFlow-RL/
+├── index.html                             # 中英双语交互式项目学术主页（GitHub Pages）
 ├── README.md                              # 英文主文档
 ├── README_zh.md                           # 中文主文档（本文件）
 ├── assets/

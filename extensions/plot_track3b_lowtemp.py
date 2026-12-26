@@ -40,7 +40,7 @@ def _load(path: Path) -> Dict[int, dict]:
 
 
 def main() -> None:
-    root = Path("/home/julien04/projects/FPO++/results/track3b_threading_vfpo_7.2M")
+    root = Path(__file__).resolve().parents[1] / "results" / "track3b_threading_vfpo_7.2M"
     out_svg = root / "figures" / "fig_lowtemp_bon.svg"
     out_svg.parent.mkdir(parents=True, exist_ok=True)
 

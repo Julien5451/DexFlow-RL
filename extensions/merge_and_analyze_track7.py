@@ -11,7 +11,7 @@ import json
 import re
 from pathlib import Path
 
-ROOT = Path("/home/julien04/projects/FPO++/results/track7_visuotactile_rl")
+ROOT = Path(__file__).resolve().parents[1] / "results" / "track7_visuotactile_rl"
 LOG_P1 = ROOT / "track7_all.log"
 JSON_P2 = ROOT / "eval_part2/track7_eval_results.json"
 OUT_DIR = ROOT / "eval_unified"

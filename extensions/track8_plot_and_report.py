@@ -17,7 +17,7 @@ import math
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-ROOT = Path("/home/julien04/projects/FPO++/results/track8_shadow_hand")
+ROOT = Path(__file__).resolve().parents[1] / "results" / "track8_shadow_hand"
 FIG_DIR = ROOT / "figures"
 
 

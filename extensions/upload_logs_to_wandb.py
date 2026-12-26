@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Replay all remaining local training logs, evaluation tables, GPU telemetry, and SVG figures
-into Weights & Biases (entity=st_julien-texas-a-m-university, project=FPO++).
+into Weights & Biases (entity=${WANDB_ENTITY}, project=FPO++).
 
 Covers:
   - Track 1 unified stitched diagnostics (0 -> 7.20M for FPO++ & Vanilla FPO, 0 -> 2.40M for ASPO + 200-ep table)
@@ -23,13 +23,14 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
 import wandb
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_ENTITY = "st_julien-texas-a-m-university"
+DEFAULT_ENTITY = os.environ.get("WANDB_ENTITY", "<your-wandb-entity>")
 DEFAULT_PROJECT = "FPO++"
 
 
