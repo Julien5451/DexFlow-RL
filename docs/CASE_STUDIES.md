@@ -1,70 +1,67 @@
-# Success vs. Failure Case Comparisons & Failure Mode Taxonomy (`DexFlow-RL`)
+# Failure Mode Taxonomy & Targeted Recovery Case Studies (`DexFlow-RL`)
 
-A serious robotics RL project should showcase **not only where methods succeed, but exactly where and why policies fail—and which targeted intervention cures each failure mode**.
+Beyond nominal benchmark scores, we systematically diagnose **where and why generative manipulation policies fail under realistic physical, visual, latency, and optimization perturbations—and verify targeted remedies for each failure mode**.
 
 <p align="center">
-  <img src="../assets/fig_success_vs_failure_grid.png" width="100%" alt="Success vs Failure Visual Keyframe Grid"/>
+  <img src="../assets/fig_success_vs_failure_grid.png" width="100%" alt="Failure vs Recovery Keyframe Comparison"/>
 </p>
 
-> **Watch the synchronized side-by-side comparison reel:** [`assets/success_vs_failure_comparison.mp4`](../assets/success_vs_failure_comparison.mp4) (`39s`, 1280×720) · **Full <1 min project showcase:** [`assets/demo_dexflow_rl.mp4`](../assets/demo_dexflow_rl.mp4) (`50s`, 1280×720).  
-> **Extra stress-test clips (`assets/clips/`):** [`track2b_dr_occ24_pass.mp4`](../assets/clips/track2b_dr_occ24_pass.mp4) · [`track2b_lat100_raw.mp4`](../assets/clips/track2b_lat100_raw.mp4) vs. [`track2b_lat100_aligned.mp4`](../assets/clips/track2b_lat100_aligned.mp4) · Track 7 Occ+Slip: [`Arm A`](../assets/clips/track7_armA_occ_slip.mp4) / [`Arm B`](../assets/clips/track7_armB_occ_slip.mp4) / [`Arm C`](../assets/clips/track7_armC_occ_slip.mp4) / [`Arm D1`](../assets/clips/track7_armD1_occ_slip.mp4).
+> **Video Comparisons:** [`assets/success_vs_failure_comparison.mp4`](../assets/success_vs_failure_comparison.mp4) (`39s`) · [`assets/demo_dexflow_rl.mp4`](../assets/demo_dexflow_rl.mp4) (`50s`)  
+> **Single-Scenario Clips (`assets/clips/`):** [`Main-Camera Occlusion Recovery`](../assets/clips/track2b_dr_occ24_pass.mp4) · [`100ms Delay Raw (Fail)`](../assets/clips/track2b_lat100_raw.mp4) vs. [`100ms Skip-Aligned (Pass)`](../assets/clips/track2b_lat100_aligned.mp4) · Occlusion+Slip: [`Vision RL`](../assets/clips/track7_armA_occ_slip.mp4) / [`Asymmetric Tactile Critic`](../assets/clips/track7_armB_occ_slip.mp4) / [`Visuo-Tactile Policy`](../assets/clips/track7_armC_occ_slip.mp4) / [`Distilled Vision Student`](../assets/clips/track7_armD1_occ_slip.mp4)
 
 ---
 
-## 1. Visual & Physical Case Studies (With Exact Rollout Diagnostics)
+## 1. Detailed Case Studies
 
-### Case 1 — 24-DoF Bimanual Force Closure Under Nominal & `5.0×` Heavy Lid Mass (`TwoArmBoxCleanup`)
-- **Failure (`Base Flow-BC @ H=8`):** Nominal SR `74%` (`68%` contact audit); under `5.0×` heavy lid mass (`Zero-DR`), SR collapses to **`6.0%`**.
-  - *Visual signature (Row 1 above):* The right Inspire hand contacts and lifts prematurely (`19.24 N` approach collision force!) while the left hand lags behind—creating an **anti-phase `Right(−) vs. Left(+)` desynchronization** (`PC2 = 14.3%` of bimanual action variance) that tilts and drops the heavy wooden lid off the box rim.
-  - *Contact physics:* Lift-phase both-hands contact is only `56.1%`, total normal force `115.3 N`, finger actuation torque `0.252 N·m`.
-- **Success (`Online FPO++ 960k @ H=16`):** Nominal SR **`98.3%–100.0%`**; under `5.0×` heavy lid mass (**zero DR during training**), SR jumps **`+60.0%` to `66.0%`** (`0.5×` motor stiffness `14% → 88%`).
-  - *Visual signature (Row 2 above):* Both wrists seat **`-6.1 cm` deeper** onto the lid flanks with **`34×` lower premature approach force** (`0.56 N`), then close synchronously (`PC2` crushed **`7.5×` to `1.9%`**) with **`1.95×` lift normal force (`224.6 N`)**, **`95.3%` both-hands contact**, and **`2.05×` finger torque (`0.515 N·m`)**.
-
----
-
-### Case 2 — Visual Overfitting Under `24 px` Third-Person Occlusion (`TwoArmBoxCleanup`)
-- **Failure (`Clean-Sim FPO++ 960k`):** Despite dominating physical perturbations, masking just an `8.2%` (`24×24` in `84×84`) center patch on `agentview` crashes clean-sim `FPO++` from **`98% → 14.0%` (`-84%`)**!
-  - *Visual signature (Row 3 above):* Because clean-sim RL overfit tightly to uncluttered third-person `agentview` pixels, the hands misjudge lid alignment, hover/grasp air, and tip the lid sideways.
-  - *Honest hard boundary:* Under **`100%` `agentview` camera blackout (`drop_agentview_full`)**, even Track 2B DR remains **`0%`** because both wrist cameras face outward/downward at `t=0` and cannot see the lid until initial approach—confirming a true **hardware observability limit** rather than an optimization flaw.
-- **Verified Recoveries:**
-  1. **Track 2B (15-Iter Multi-View DR, Frozen ViT):** `occlude_agentview_24px` surges **`14.0% → 80.0%` (`5.7×`, $z=8.7\sigma$)** while keeping **`98.0%`** clean nominal SR.
-  2. **Track 7 & P0 Exp 1 / 3 (Asymmetric Privileged Tactile Critic & Hardware-Deployable Sensors):** Under **compound occlusion + heavy slip** (`24px` occ + `0.25×` friction + `2.5×` mass), SR rises from **`30.0%` (`Arm A Vision DR`) → `84.0%` (`Arm B`)** (`+54%`), with distilled students (`Arm D1 / D2`) retaining `92–96%` of Teacher stress SR while slashing Action Jerk **`4.2–6.8×`** ([Arm A](../assets/clips/track7_armA_occ_slip.mp4) / [Arm B](../assets/clips/track7_armB_occ_slip.mp4) / [Arm C](../assets/clips/track7_armC_occ_slip.mp4) / [Arm D1](../assets/clips/track7_armD1_occ_slip.mp4)). Follow-up **P0 Exp 1 (complete 3-seed core, `11,200` eps)** proves **strict monotonicity + super-additive complementarity (`B0 < BQ < BT << BTQ`)**: `BTQ_tactile_trq` surges to **`74.6% ±16.6%` (`+21.7%`)** All-7 & **`65.3% ±18.3%` (`+38.8%`)** 4-Occ (`best_balanced`; `latest`: **`75.0% ±16.6%` / `61.7% ±24.3%`**, Nom **`97.3% ±2.3%`**)—exceeding the sum of single-modality gains by **`+7.6%~+9.1%` (All-7)** and **`+20.8%~+22.5%` (4-Occ)**—while **`BTQ_clean30` (`p_clean=0.30`)** yields **`100.0%`** nominal on both ckpts. Meanwhile, **P0 Exp 3 (3-seed complete, `8,100` eps)** proves zero-privilege **`T3_normal_shear`** achieves `#1` `compound_occlude_slip` (**`82.7% ±7.6%`**) and best overall deployable robustness (Core `70.4%` / Sensor `76.3%`, surpassing `T5_oracle` `69.8%` while avoiding `T4`'s `64.0%` `30N`-saturation cliff).
+### Case 1 — Asymmetric Bimanual Lift Under `5.0×` Heavy Payload (`TwoArmBoxCleanup`)
+- **Failure (`Pretrained Flow-BC @ H=8`):** Standard SR `76.5%` (`86.0%` in 50-ep kinematic audit); under `5.0×` heavy lid mass, SR collapses to **`6.0%`**.
+  - *Mechanism:* The right Inspire hand contacts prematurely (`19.24 N` approach collision) while the left hand lags behind, creating an anti-phase left-right desynchronization (`PC2 = 14.3%` of 12D finger action variance) that tilts and drops the heavy lid (`56.1%` dual-hand lift contact, `115.3 N` normal force).
+- **Recovery (`Online FPO++`):** Standard SR **`99.5%`**; zero-shot `5.0×` heavy lid mass jumps **`+60.0%` to `66.0%`** (`88.0%` with visuo-tactile policy; `0.5×` motor stiffness `14.0% → 88.0%`).
+  - *Mechanism ([fig04](../assets/figures/fig04_dexterous_grasp_kinematics_pca.svg)):* Both wrists probe **`2.4 cm` deeper** (`0.909 → 0.885 m`), widen inter-wrist clearance by **`+3.2 cm`** (`0.327 → 0.359 m`), tighten 4-finger closure by **`+26.4%`** (`0.485 → 0.613 rad`), and compress left-right desynchronization `PC2` by **`7.5×` (`14.3% → 1.9%`)** with `95.3%` dual-hand force closure (`224.6 N`).
 
 ---
 
-### Case 3 — Sub-Millimeter Bimanual Needle Insertion (`TwoArmThreading`, `0 → 7.20M`)
-- **Failure (`Base BC H=16` `16.0%` & `Vanilla FPO 7.20M` `68.0%`):**
-  - *Base BC (`16%` Zero / `5%` Rand):* The right-hand needle consistently misses the tripod eyelet by a few millimeters and stalls until timeout.
-  - *`Vanilla FPO` (Per-action MSE ratio):* Sprints ahead early (`73.0%` @ `2.40M`) via unclipped MSE ratios (`9.8×` heavier ratio std, `90.6%` clip saturation), then destabilizes and **regresses backwards (`68.0%` @ `7.20M`, `4×` noisier `gnorm=1.48`)**.
-  - *`ASPO` (`ε=0.01`, `45.0%` @ `2.40M`):* Quadratic SPO penalty curvature $1/\epsilon = 100$ amplifies $g_-$ by `6.1×` under `max_grad_norm=1.0`, starving $A > 0$ updates (`-30%` BC drift despite `2.14×` larger pre-clip grad norm).
-- **Success (`FPO++ 7.20M` + `Track 5C Distillation`):**
-  - *Visual signature (Row 4 above):* Per-sample Modified Huber (`FPO++`) climbs monotonically (`gnorm ≈ 0.35`) to **`92.5% ±1.9%` Zero / `52.5%` Rand** (`+24.5%` vs Vanilla FPO, $z=6.4\sigma$).
-  - *Closed-Loop `H=8` Failure → Distillation Breakthrough:* Forcing `FPO++` Teacher to replan at `H=8` collapses it to **`11% Zero / 4% Rand`** (Horizon Lock-In), whereas Track 5C Audit-Clean distillation (`Student_FPOInit_FrozenViT`, `56s` training) surges to **`89.0% Zero / 58.0% Rand @ H=8`** with **`9.3×` lower action jerk**!
+### Case 2 — Visual Overfitting Under Third-Person Camera Occlusion & `100 ms` Control Latency (`TwoArmBoxCleanup`)
+- **Failure (`Clean-Sim FPO++`):** Masking a `24×24` patch on the third-person main camera crashes clean-sim `FPO++` from **`99.5% → 14.0%`**, and `100 ms` (`2`-step) communication delay drops SR to **`58.0%–60.0%`**. *(Under `100%` third-person camera blackout, SR remains `0%` because initial wrist-camera poses cannot observe the lid at `t=0`, marking a true hardware FOV boundary.)*
+- **Verified Recoveries ([fig03](../assets/figures/fig03_sim2real_robustness_and_latency.svg), [fig05](../assets/figures/fig05_visuotactile_rl_and_distillation.svg), [fig06](../assets/figures/fig06_critic_modality_and_deployable_sensors.svg)):**
+  1. **Domain-Randomized Fine-Tuning (Frozen ViT):** Lifts the 14-condition perturbation mean from **`42.1% → 78.6%`** and main-camera `24×24` occlusion from **`14.0% → 80.0%`**.
+  2. **Zero-Training Action-Chunk Skip Alignment (`[2:16]`):** Restores `100 ms` delayed execution from **`~60% → 95%–98%`** (`86%–89%` under latency jitter + `15%` camera frame drop), beating matched-period pure replanning `[0:14]` by **`+27.4%–29.0%`**.
+  3. **Privileged Tactile+Torque Critic & Cross-Modal Distillation:** Under compound occlusion + heavy slip, SR rises from **`30.0%` (`Vision-Only RL`) → `84.0%` (`Asymmetric Tactile Critic`)**, with 3-seed fixed-width Critic ablation confirming super-additive synergy (`52.9% < 59.1% < 60.7% << 74.6%`) and privilege-free `72D Normal+Shear` sensing achieving **`70.4%`** Core Stress (`82.7%` occlusion+slip).
 
 ---
 
-### Case 4 — Test-Time Value Overoptimization & Low-Temperature Rescue (Track 3A & 3B)
-- **Failure 1 (Goodhart's Law Cliff, Track 3A):** `Single_MSE_Q` lifts `BoxCleanup` Base BC from `41.2% (N=1)` to **`72.5% (N=32)`**, then **crashes to `51.2%` at `N=64`** because extreme candidate selection exploits critic approximation errors.
-- **Failure 2 (1-Step Sparse IQL Attenuation, Track 3A Audit-Clean):** Even after fixing `.eval()` targets + Clipped Double-Q (`M=2`), IQL (`26.2% → 46.2%` @ `N=16`) suffers `2.3×` Bellman attenuation over 43-chunk sparse-reward horizons vs direct MC (`72.5%`).
-- **Success (Low-Temperature Proposal + Full-Data LCB, Track 3B):** On `TwoArmThreading`, shrinking flow noise $\sigma: 1.0 \to 0.25$ raises `N=1` from `37% → 71%`, and adding non-bootstrapped `K=5 LCB (β=0.25, N=32)` reaches **`74.0%`** (`+2.5 ms`, `LCB > Mean` in `5/5` matched configs).
+### Case 3 — Sub-Millimeter Needle Insertion, High Action Jerk & `H=8` Closed-Loop Collapse (`TwoArmThreading`)
+- **Failures:**
+  - *`Pretrained BC` (`16.0%`):* Misses the tripod eyelet by several millimeters.
+  - *`Vanilla FPO` (`68.0%`):* Unclipped per-action MSE ratio spikes (`4.4–5.5×` noisier gradients) trigger mid-training regression after `3.1M` steps.
+  - *`ASPO` (`45.0%` @ `2.4M`):* Negative-advantage pullback gradients (`3.06×` positive gradients) stall exploration from weak BC priors.
+  - *High-Frequency `H=8` Closed-Loop Execution on RL Policy (`89.0% → 11.0%`):* Although `FPO++` reaches **`92.5%`** at `H=16`, its high physical jerk (`1.164`) risks hardware oscillation and directly switching to `H=8` (`0.4 s` closed-loop window) collapses SR to **`11.0%`**.
+- **Recovery (`FPO++` + `RL-to-BC Policy Distillation`, [fig01](../assets/figures/fig01_threading_rl_and_trust_region.svg), [fig08](../assets/figures/fig08_test_time_reranking_and_distillation.svg)):**
+  - Per-sample Modified Huber (`FPO++`) stabilizes ratios within `[0.88, 1.30]` to reach **`92.5%`**.
+  - Distilling `300` successful RL rollouts into a Flow-BC student lifts **`H=8` closed-loop SR from `11.0% → 89.0%`**, reduces **action jerk by `9.3×` (`1.164 → 0.125`)**, and reaches **`76.7%` stochastic SR under 2-step fast ODE inference** (exceeding the 10-step teacher's `71.7%`).
 
 ---
 
-### Case 5 — Catastrophic Forgetting in Generative BC→RL (`Track 8: 20-DoF Shadow Hand`)
-- **Failure (`B3: Gaussian BC → PPO`):** Starting from a strong `14.45`-rotation multimodal BC policy, standard Gaussian PPO immediately collapses to **`2.62` rotations** early and recovers only to **`7.64` nominal / `2.77` 6-OOD** (`61.6%` drop rate!). Loosening ASPO to `B5b (ε=0.05)` also over-drifts late (`11.63` nominal / `4.55` 6-OOD).
-- **Success (`B5a: Flow BC → FPO-ASPO ε=0.01`):** Zero collapse; sweeps **7/7** Part B regimes (**`16.18` nominal / `7.53` 6-OOD**, **`2.72×`** Gaussian BC→PPO, **`16.9%` drop**)—standing as the **only** Part B RL policy that improves *both* nominal (`14.52→16.18`) and every single OOD physics regime (`6.62→7.53`, `+13.7%`) over its BC prior!
+### Case 4 — Test-Time Value Overoptimization (`BoxCleanup` & `Threading`)
+- **Failure ([fig08](../assets/figures/fig08_test_time_reranking_and_distillation.svg)):** Offline $Q$-Critic Best-of-$N$ lifts `BoxCleanup` BC from `41.25% (N=1)` to **`72.50% (N=32)`**, then **falls back to `51.25%` at `N=64`** as out-of-distribution candidates exploit critic errors; on `Threading`, $\sigma_0=1.0$ reranking stalls (`26%–38%`, early `AUC 0.52–0.54`).
+- **Resolution:** Lowering initial flow noise to $\sigma_0=0.25$ raises `Threading` single-sample `N=1` from `37.0% → 71.0%` at zero extra compute, and **RL-to-BC distillation** permanently internalizes high-reward trajectories without test-time search overhead.
 
 ---
 
-## 2. Master Failure-to-Recovery Summary Matrix
+### Case 5 — Catastrophic Forgetting in Multimodal BC → Online RL (`20-DoF Shadow Hand`)
+- **Failure (`Gaussian BC → PPO`, [fig02](../assets/figures/fig02_isaaclab_locomotion_and_shadow_hand.svg)):** Fine-tuning a `14.45`-rotation multimodal BC policy with standard Gaussian PPO collapses early to `2.62` rotations and recovers only to **`7.64` standard / `2.77` 6-perturbation mean** (`61.6%` drop rate).
+- **Recovery (`Flow BC → FPO-ASPO ε=0.01` + `value_loss_coef=1e-3`):** Eliminates value-loss gradient starvation and uses `ASPO`'s pullback as an anti-forgetting regularizer on the strong BC prior, winning all **7/7** regimes (**`16.18` standard / `7.53` perturbation mean — `2.72×` Gaussian PPO**).
 
-| Failure Mode Observed | Quantitative Drop | Root Cause Diagnosed | Verified Cure / Mitigation | Recovered Metric |
+---
+
+## 2. Failure-to-Recovery Summary Matrix
+
+| Failure Mode | Observed Drop | Diagnosed Root Cause | Verified Solution | Recovered Performance |
 | :--- | :--- | :--- | :--- | :--- |
-| Asymmetric bimanual lift (`Base BC`, `5×` mass) | `74% → 6%` | Anti-phase `R−L` hand desync (`PC2=14.3%`) + weak closure (`0.25 Nm`) | Online `FPO++` (`H=16`) | **`66%`** (`0` DR) / **`96%`** (DR) |
-| Clean-sim `FPO++` under `24px` `agentview` occ | `98% → 14%` | Overfitting to uncluttered 3rd-person pixels | Track 2B 15-iter Multi-View DR (frozen ViT) | **`80.0%`** (`98%` nom) |
-| `FPO++` under `100 ms` closed-loop delay | `98% → 58%` | Chunk-boundary phase lag (`δ=2` stale actions) | Zero-Training Latency Alignment `[2:16]` *(P0 Exp 2 confirms `+27.4%/+29.0%` phase gain vs `-2.6%/-9.6%` pure freq across 6,000 eps)* | **`95%–98%`** (`100ms`); **`86%–89%`** (jitter+framedrop) |
-| Compound `24px` occ + `0.25×` fric + `2.5×` mass | `26%` (`Nom`) / `30%` (`VisDR`) | Visual occlusion + slip destabilize visual-only Critic | Track 7 `Arm B` + P0 Exp 1 `BTQ` (3-seed super-additive) & `BTQ_clean30` + P0 Exp 3 `T3_normal_shear` (3-seed) | **`74.6%/75.0%`** `BTQ` All-7 (`65.3%` 4-Occ) / **`100%`** `BTQ_clean30` nom / **`82.7%`** `T3` occ+slip |
-| `FPO++` forced to short horizon `H=8` (`Threading`) | `92.5% → 11%` | Execution-Horizon Lock-In (`H=16` RL training) | Track 5C Audit-Clean RL→BC Distillation (`56s`) | **`89.0%` Zero / `58.0%` Rand** (`9.3×↓` jerk) |
-| `Vanilla FPO` late collapse (`Threading 7.2M`) | `88.3% → 68.0%` | Unclipped per-action MSE ratio tail (`9.8×` std) | Per-sample Modified Huber (`FPO++`) | **`92.5%`** (`+24.5%`, $z=6.4\sigma$) |
-| `ASPO ε=0.01` stalling on weak/scratch priors | `Go2 -76%`; `Threading -5.5%` | Quadratic SPO $O(1/\epsilon)$ pinning & `6.1×` $g_-$ starvation | Use `FPO-PPO` from scratch / weak BC; reserve tight `ASPO` for strong BC priors | `Go2 PPO 2.71× ASPO`; `Shadow B5a 16.18` |
-| `Gaussian BC → PPO` collapse (`Shadow Hand`) | `14.45 → 2.62 → 7.64` | Unconstrained Gaussian trust-region destroys multimodal BC | `Flow BC → FPO-ASPO (ε=0.01)` + `value_loss_coef=1e-3` | **`16.18` nom / `7.53` 6-OOD** (`2.72×`) |
+| Asymmetric bimanual lift (`5×` lid mass) | `76.5% → 6.0%` | Left-right hand desync (`PC2 = 14.3%`) & shallow grip | Online `FPO++` (+ visuo-tactile fusion) | **`66.0%`** (vision) / **`88.0%`** (visuo-tactile) |
+| Third-person `24×24` camera occlusion | `99.5% → 14.0%` | Overfitting to clean third-person global features | Multi-view domain randomization (frozen ViT) | **`80.0%`** (`78.6%` 14-perturbation mean) |
+| `100 ms` closed-loop communication delay | `99.5% → 58.0%` | 2-step stale prefix execution at chunk boundaries | Zero-training action-chunk prefix skip `[2:16]` | **`95%–98%`** (`86%–89%` w/ jitter + `15%` drop) |
+| Compound occlusion + low-friction slip | `30.0%` (Vision RL) | Visual blindspot + `56%` near-slip frames destabilize Critic | Two-stream Tactile+Torque Critic & 72D Normal+Shear | **`84.0%`** (`67.1%`–`74.6%` 7-stress mean) |
+| `Vanilla FPO` mid-training collapse (`Threading`) | `88.3% → 68.0%` | Per-action MSE ratio spikes & `4.4×` noisier gradients | Per-sample Modified Huber clipping (`FPO++`) | **`92.5%`** (`[0.88, 1.30]` bounded ratios) |
+| High physical jerk & `H=8` closed-loop collapse | `89.0% → 11.0%` | Open-loop `H=16` RL lock-in & `1.164` action jerk | 300-trajectory RL-to-BC policy distillation | **`89.0%` @ `H=8`**, **`9.3×`↓ jerk**, **`76.7%` 2-step ODE** |
+| `Gaussian BC → PPO` forgetting (`Shadow Hand`) | `14.45 → 7.64` (`2.77` OOD) | Unconstrained Gaussian updates destroy multimodal BC prior | `Flow BC → FPO-ASPO (ε=0.01)` + `v_coef=1e-3` | **`16.18` std / `7.53` 6-OOD** (**`2.72×`**) |

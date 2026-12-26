@@ -12,13 +12,13 @@ All commands below are verified against `finetune_online_rl.py`, `eval_checkpoin
 
 ---
 
-## 1. Phase A — Minimal Smoke Tests & Environment Verification
+## 1. Smoke Tests & Environment Verification
 
-### A.1 Headless PyTorch / CUDA / ViT SDPA / MuJoCo EGL Check (30 seconds)
+### 1.1 Headless PyTorch / CUDA / ViT SDPA / MuJoCo EGL Check (30 seconds)
 Verify CUDA, Flash/Mem-Eff SDPA (required by `src/vit.py:152`), and headless EGL rendering before touching checkpoints:
 
 ```bash
-cd ~/projects/FPO++/fpo-control/manipulation_experiments
+cd "$FPO_ROOT/fpo-control/manipulation_experiments"
 source source_env.sh
 export CUDA_VISIBLE_DEVICES=0
 export MUJOCO_GL=egl
@@ -40,7 +40,7 @@ env.close()
 "
 ```
 
-### A.2 Pretrained Checkpoint Loading & Rollout Video Smoke Test (1–2 minutes)
+### 1.2 Pretrained Checkpoint Loading & Rollout Video Smoke Test (1–2 minutes)
 Verify local checkpoint loading, EMA weight application, deterministic inference (`--zero-sampling True`), and MP4 video saving on **Can** and **TwoArmBoxCleanup**:
 
 ```bash
@@ -70,7 +70,7 @@ python eval_checkpoint.py \
 ```
 **Success criteria:** Zero errors, plausible non-zero success rate, MP4 video generated under `runs/smoke_eval_*/videos/`.
 
-### A.3 Minimal Online RL Fine-Tuning Smoke Test (~2–3 minutes)
+### 1.3 Minimal Online RL Fine-Tuning Smoke Test (~2–3 minutes)
 Validates the full FPO++ training loop: DDP init, EMA loading, frozen ViT, critic warmup (Iteration 1) + actor+critic update (Iteration 2), CFM ratio/loss logging, checkpoint saving, and dual-mode eval (`zero` + `random` sampling):
 
 ```bash
@@ -111,7 +111,7 @@ torchrun --nproc_per_node=1 finetune_online_rl.py \
 ```
 *(After `Can` passes, repeat the exact same 2-iteration smoke test on `TwoArmBoxCleanup` with `downloaded_checkpoints/lainyisy_step_10000`, `--discount 0.995`, `--cfm_loss_huber_delta 0.1`, `--clip_coef 0.03`.)*
 
-### A.4 Full-Scale Hardware Profiling Run (~5–10 minutes)
+### 1.4 Full-Scale Hardware Profiling Run (~5–10 minutes)
 Uses **exact production batch/env dimensions** (`num_envs=30`, `data_collection_steps=1600`, `num_minibatches=8`, `update_epochs=10`) for **2 iterations** (`total_timesteps=96000`) to measure peak GPU VRAM, peak host RAM, CPU utilization, rollout SPS, update latency, and eval overhead on `TwoArmBoxCleanup` (worst-case 3-camera dexterous load):
 
 ```bash
@@ -159,7 +159,7 @@ kill $NV_PID
 
 ---
 
-## 2. Phase B & C — Full Benchmark Commands (Do NOT Launch Until Profiling & User Approval)
+## 2. Single-GPU Reproduction & Research Extension Commands
 
 All hyperparameters below match `scripts/run_main_benchmark.sh` and `docs/reproduce.md` verbatim, substituting `--base_policy_local_path` and `--wandb_entity "$WANDB_ENTITY"`.
 
@@ -167,8 +167,8 @@ Set environment variables once per session:
 ```bash
 export CUDA_VISIBLE_DEVICES=0
 export MUJOCO_GL=egl
-export WANDB_ENTITY="st_julien-texas-a-m-university"
-export WANDB_PROJECT="FPO++"
+export WANDB_ENTITY="<your-wandb-entity>"
+export WANDB_PROJECT="DexFlow-RL"
 ```
 
 ### 2.1 Primary Dexterous Task: `TwoArmBoxCleanup` (5M env steps = 105 iterations)
@@ -317,5 +317,5 @@ Cross-checking the user's tracking checklist against the exact keys logged in `f
 | **Estimated policy ratios** | Native | `cfm/ratio_{mean,std,min,max}`, `cfm/logratio_{mean,std,min,max}` | DPPO logs `dppo/ratio_*`, `dppo/log_ratio_*`, `dppo/sde_sigma_*`, `dppo/entropy_*`. |
 | **Gradient norms** | Native | `training/{actor,critic}_grad_norm_{before,after}_clip` | Logged before & after `clip_grad_norm_`. |
 | **GPU memory** | Missing (custom) | W&B system metrics (auto-sampled) | W&B system monitor captures GPU VRAM/util automatically; add `torch.cuda.max_memory_allocated()` only if exact per-iter peak is needed post-baseline. |
-| **Simulation throughput** | Native | `training/SPS_local_est`, `eval/fps_zero_sampling`, `eval/fps_random_sampling`, `time/rollout_ms` | Cumulative SPS includes update time; Phase A profiling separates rollout vs. update timing. |
+| **Simulation throughput** | Native | `training/SPS_local_est`, `eval/fps_zero_sampling`, `eval/fps_random_sampling`, `time/rollout_ms` | Cumulative SPS includes update time; profiling separates rollout vs. update timing. |
 | **Evaluation videos** | Native | `eval/rollout_video` + `eval_video_step_<N>` artifact | Annotated `240×320` MP4 videos. |

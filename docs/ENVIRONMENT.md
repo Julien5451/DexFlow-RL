@@ -38,8 +38,8 @@ Verified from `manipulation_experiments/setup_env.sh`, `manipulation_experiments
 ## 2. Local Development Environment (WSL2 Ubuntu)
 
 ### Verified Status
-- **Direct WSL2 Support:** Confirmed — Antigravity is running directly inside native WSL2 Ubuntu (`6.18.33.2-microsoft-standard-WSL2`, Ubuntu 26.04 LTS) with workspace `/home/julien04/projects/FPO++` on native ext4 (`/dev/sdd`, 919 GB available). No files are placed under `/mnt/c/` or `/mnt/d/`.
-- **Single Repository Policy:** Official repo is cloned once at `/home/julien04/projects/FPO++/fpo-control` (keeping project docs cleanly at `/home/julien04/projects/FPO++/` without modifying `fpo-control/`).
+- **Direct WSL2 Support:** Confirmed — running inside native WSL2 Ubuntu on native ext4 (`$WORKSPACE_DIR`, no `/mnt/c/` or `/mnt/d/` paths).
+- **Single Repository Policy:** Upstream `fpo-control` is cloned alongside `DexFlow-RL` without modifying `fpo-control/`.
 - **Local Hardware Limits (Measured):**
   - CPU: 16 vCPU
   - **WSL2 RAM:** **7.4 GiB total** (~953 MiB free at inspection time) + 2.0 GiB swap
@@ -84,11 +84,11 @@ All estimates below are derived directly from tensor shapes in `finetune_online_
 
 | Candidate Instance | GPU / VRAM | vCPU / RAM | Strengths | Weaknesses | Verdict |
 |---|---|---|---|---|---|
-| **RTX 4090** | 24 GB | 16 vCPU / 120 GB | Typically **2–3× cheaper/hr** than L40S; strong single-MLP speed; 120 GB RAM handles 3-cam buffers easily. | 16 vCPU oversubscribes `num_envs=30`; tighter VRAM headroom on 3-cam dexterous tasks. | **Best starting instance** for Phase A verification + profiling, and likely lowest `$/run` if 16 vCPU throughput is >50% of L40S. |
-| **NVIDIA L40S** | 48 GB | 24–32 vCPU / 96–128 GB | **Exact official reference hardware** (`reproduce.md:6`); 24–32 vCPU eliminates CPU bottleneck for `num_envs=30`; 48 GB VRAM allows huge headroom (or 2 concurrent runs if RAM/CPU permit). | Higher hourly rental rate. | **Best scale-up instance** for Phase B/C multi-seed runs *if* profiling shows 16 vCPU slows rollout SPS by >2× or 3-cam VRAM exceeds 20 GB. |
+| **RTX 4090** | 24 GB | 16 vCPU / 120 GB | Typically **2–3× cheaper/hr** than L40S; strong single-MLP speed; 120 GB RAM handles 3-cam buffers easily. | 16 vCPU oversubscribes `num_envs=30`; tighter VRAM headroom on 3-cam dexterous tasks. | **Best single-GPU instance** with `15×3200, mb=24, ga=3` (`16.7 GiB` VRAM) and lowest `$/run`. |
+| **NVIDIA L40S** | 48 GB | 24–32 vCPU / 96–128 GB | **Exact official reference hardware** (`reproduce.md:6`); 24–32 vCPU eliminates CPU bottleneck for `num_envs=30`; 48 GB VRAM allows huge headroom (or 2 concurrent runs if RAM/CPU permit). | Higher hourly rental rate. | **Best scale-up instance** for multi-seed runs if `30` parallel CPU workers are required without gradient accumulation. |
 | **NVIDIA A100** | 80 GB | Varies | Massive VRAM/HBM bandwidth. | Severe overkill for 19–51M param MLP + CPU-bound MuJoCo; worst `$/run`. | **Not recommended.** |
 
-**Concrete Recommendation:** Start on **1× RTX 4090 (24 GB, 16 vCPU, 120 GB RAM)** for Phase A environment setup, checkpoint verification, and the 5-minute profiling run. Do **not** guess full-run wall-clock times — compute exact `hours/run` and `$/run` from the Phase A profiling measurements before deciding whether to run Phase B/C on RTX 4090 or switch to L40S (24–32 vCPU).
+**Concrete Recommendation:** Use **1× RTX 4090 (24 GB, 16 vCPU, 120 GB RAM)** with `--num_envs 15 --data_collection_steps 3200 --num_minibatches 24 --gradient_accumulation_steps 3` for single-GPU batch equivalence (`16.7 GiB` peak VRAM).
 
 ---
 
@@ -118,15 +118,15 @@ Measured directly on **`TwoArmBoxCleanup`** (3 cameras `84×84`, dual Panda + In
 - **OS / Base Image:** Ubuntu 22.04 (PyTorch 2.8.0, Python 3.12 — bypassed via isolated Python 3.10 `fpo_manipulation` conda env)
 - **Storage (CRITICAL CONSTRAINT):**
   - System disk (`/`): **30 GB** (do NOT put conda envs, pip caches, checkpoints, or runs here!)
-  - Data disk (SSD): **50 GB** (mount point e.g. `/root/autodl-tmp` or `/data` — verify via `df -h`)
-- **W&B Target:** `WANDB_ENTITY="st_julien-texas-a-m-university"`, `WANDB_PROJECT="FPO++"`
+  - Data disk (SSD): **50 GB** (mount point e.g. `$DATA_DIR` — verify via `df -h`)
+- **W&B Target:** `WANDB_ENTITY="<your-wandb-entity>"`, `WANDB_PROJECT="DexFlow-RL"`
 
 > **Storage Budget Alert (50 GB SSD):**
 > - Isolated Miniconda + `fpo_manipulation` env: ~10–12 GB (after `conda clean --all -y` & `pip cache purge`)
 > - `fpo-control` (cloned **without** `--recursive`, skipping unneeded IsaacLab submodules) + `dexmimicgen`: ~1 GB
 > - Pretrained Google Drive checkpoints: ~1–2 GB
 > - Remaining space for `runs/` checkpoints & videos: **~35 GB**
-> - **Watch out for Phase B/C full runs:** At `save_freq=2`, a 5M-step 3-camera run saves ~52 checkpoints (`~600 MB` each if storing `model.safetensors` + `optimizer.pt` → potentially >30 GB!). We will measure exact per-checkpoint disk size in Phase A Profiling and plan checkpoint retention/cleanup or `save_freq` accordingly before launching full runs.
+> - **Checkpoint Retention Tip:** At `save_freq=2`, a 5M-step 3-camera run saves ~52 checkpoints (`~584 MB` each → >30 GB). Use `save_freq=10` (`~5.5 GB` total disk) when running on 50 GB data disks.
 
 Because the remote server may host other projects and has a tight 30 GB system disk, keep everything strictly isolated under the **50 GB data disk** (`$DATA_DIR/FPO++`) and use `setup_env.sh`'s local Miniconda.
 
@@ -145,7 +145,7 @@ ls -la /usr/share/glvnd/egl_vendor.d/
 
 Set `DATA_DIR` to your 50 GB data disk mount point (e.g., `/root/autodl-tmp`) and redirect all caches off the 30 GB system disk:
 ```bash
-export DATA_DIR="/root/autodl-tmp"   # <-- replace with actual 50GB SSD mount from `df -h`
+export DATA_DIR="${DATA_DIR:-/data}"   # <-- replace with actual 50GB SSD mount from `df -h`
 mkdir -p "$DATA_DIR/FPO++" "$DATA_DIR/.cache/pip" "$DATA_DIR/.cache/wandb" "$DATA_DIR/.cache/hf" "$DATA_DIR/tmp"
 
 export PIP_CACHE_DIR="$DATA_DIR/.cache/pip"

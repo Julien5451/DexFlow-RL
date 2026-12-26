@@ -29,7 +29,7 @@
 - **Key Finding A1:** `FPO-PPO` (`14.13` peak, `10.0%` drop — half of PPO's drop rate!) strongly outperforms `FPO-ASPO` (`9.20` peak) from scratch, while `FPO-ASPO` suffers a catastrophic quadratic SPO blowup (`surr = 146,830`, `gnorm = 1.65e8` at `it=1750`).
 - **Key Finding A2 (Root-Cause Diagnosis):** Because Shadow Hand's `reach_goal_bonus = +250` induces `v_loss ≈ 2,000–4,700`, `isaaclab_fpo`'s single shared `clip_grad_norm_(all_params, 1.0)` with `value_loss_coef = 1.0` allows Critic gradients (`~1,800`) to starve Actor gradients by ~2,000× and eventually destabilize both FPO curves. Setting `value_loss_coef = 1e-3` in Part B completely eliminates this bottleneck (`gnorm = 4.8–12.6`, `4.56 GB` VRAM).
 
-**Figure 1:** [fig1_track8_partA_scratch.svg](figures/fig1_track8_partA_scratch.svg)
+**Figure:** [fig02_isaaclab_locomotion_and_shadow_hand.svg](../../assets/figures/fig02_isaaclab_locomotion_and_shadow_hand.svg)
 
 ---
 
@@ -54,7 +54,7 @@
 - **Key Finding B1:** Standard Gaussian PPO (`B3`) suffers catastrophic BC forgetting (`14.45 → 2.62 → 7.64`, `61.6%` drop), whereas both tight-clip FPO++ arms (`B4` & `B5a`) exhibit **zero collapse** and surpass both multimodal teachers (`14.25 / 14.91`).
 - **Key Finding B2 (ASPO Double-Edged Sword):** Our 3-way `B4 / B5a / B5b` decoupling reveals that while ASPO's $O(1/\epsilon)$ quadratic pinning hurts when *escaping* a weak/scratch prior (Track 1 `16%` BC, Track 6 & 8 Part A), it acts as an effective **anti-drift regularizer** when fine-tuning a *strong, balanced-advantage* BC prior (`B5a` halves `bc_drift = 5.52`, minimizes `gnorm = 4.79`, and wins `#1` final score `15.91`), whereas loosening to `B5b (ε=0.05)` causes late over-drift (`gnorm = 12.60`, dropping to `11.12`).
 
-**Figure 2:** [fig2_track8_partB_bc_to_rl.svg](figures/fig2_track8_partB_bc_to_rl.svg)
+**Figure:** [fig02_isaaclab_locomotion_and_shadow_hand.svg](../../assets/figures/fig02_isaaclab_locomotion_and_shadow_hand.svg)
 
 ---
 
@@ -74,4 +74,4 @@
 - **Key Finding C1:** `B5a (Flow BC → FPO-ASPO ε=0.01)` sweeps **7/7 regimes** among all Part B policies, beating `B3 Gaussian BC→PPO` by **`2.72×`** (`7.53` vs `2.77`) and standing as the **ONLY Part B RL policy that improves BOTH nominal (`14.52 → 16.18`) AND every single OOD physics regime (`6.62 → 7.53`, `+13.7%`)** over its BC initialization!
 - *Engineering note:* Headless Omniverse Kit viewport video recording segfaulted in `omni.kit.widget.viewport` on AutoDL's display-free container; all 3 best checkpoints (`A1_PPO_s0_2500.pt`, `B4_BC_to_FPO_PPO_eps001.pt`, `B5a_BC_to_FPO_ASPO_eps001.pt`) are archived in `saved_policies/track8_shadow_hand/` for local rendering if desired.
 
-**Figure 3:** [fig3_track8_partC_robustness.svg](figures/fig3_track8_partC_robustness.svg)
+**Figure:** [fig02_isaaclab_locomotion_and_shadow_hand.svg](../../assets/figures/fig02_isaaclab_locomotion_and_shadow_hand.svg)

@@ -1,10 +1,10 @@
 # Supplementary Training Log & Curve Analysis (All Tracks)
 
-本报告对项目中未上传至 W&B（或仅部分同步）的本地原始训练日志（`aspo_diag.jsonl`、`train_metrics.jsonl`、`track6_diag.jsonl`、`train_diagnostics.json`、`distill_results.json` 与 `*_gpu.csv`）进行二次深度挖掘，聚焦此前 [FINAL_REPORT.md](../../FINAL_REPORT.md) 未充分展开的二阶训练动力学信号。
+本报告对项目中未上传至 W&B（或仅部分同步）的本地原始训练日志（`aspo_diag.jsonl`、`train_metrics.jsonl`、`track6_diag.jsonl`、`train_diagnostics.json`、`distill_results.json` 与 `*_gpu.csv`）进行二次深度挖掘，聚焦此前 [FINAL_REPORT.md](../../docs/FINAL_REPORT.md) 未充分展开的二阶训练动力学信号。
 
 对应补充矢量诊断图：
-- [fig1_rl_critic_ratio_dynamics.svg](fig1_rl_critic_ratio_dynamics.svg)
-- [fig2_il_critic_and_gpu_diagnostics.svg](fig2_il_critic_and_gpu_diagnostics.svg)
+- [fig01_threading_rl_and_trust_region.svg](../../assets/figures/fig01_threading_rl_and_trust_region.svg)
+- [fig07_flow_pretraining_and_plasticity.svg](../../assets/figures/fig07_flow_pretraining_and_plasticity.svg)
 
 ---
 

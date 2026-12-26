@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="332" viewBox="0 0 1140 332" style="font-family:Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif; background:#FFFFFF;">
+<rect x="0" y="0" width="1140" height="332" fill="#FFFFFF"/>
+<text x="60.0" y="22.0" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="start">(a) Fixed-Width Critic Modality Ablation (3 Seeds, 11,200 Eps)</text>
+<text x="52.0" y="264.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">0%</text>
+<line x1="60.0" y1="220.7" x2="540.0" y2="220.7" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="52.0" y="224.7" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">20%</text>
+<line x1="60.0" y1="181.4" x2="540.0" y2="181.4" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="52.0" y="185.4" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">40%</text>
+<line x1="60.0" y1="142.1" x2="540.0" y2="142.1" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="52.0" y="146.1" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">60%</text>
+<line x1="60.0" y1="102.9" x2="540.0" y2="102.9" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="52.0" y="106.9" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">80%</text>
+<line x1="60.0" y1="63.6" x2="540.0" y2="63.6" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="52.0" y="67.6" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">100%</text>
+<text x="300.0" y="302.0" font-size="12.0" font-weight="500" fill="#18181B" text-anchor="middle">Privileged Critic Input Modality (Identical Network Width)</text>
+<text transform="translate(16.0,150.0) rotate(-90)" font-size="12.0" font-weight="500" fill="#18181B" text-anchor="middle">Success Rate (%)</text>
+<rect x="82.0" y="156.2" width="24.0" height="103.8" fill="#A1A1AA"/>
+<line x1="94.0" y1="145.4" x2="94.0" y2="167.0" stroke="#3F3F46" stroke-width="1.25"/>
+<text x="94.0" y="140.4" font-size="10.6" font-weight="500" fill="#3F3F46" text-anchor="middle">52.9</text>
+<rect x="110.0" y="207.9" width="24.0" height="52.1" fill="#D4D4D8"/>
+<line x1="122.0" y1="198.6" x2="122.0" y2="217.3" stroke="#3F3F46" stroke-width="1.25"/>
+<text x="122.0" y="193.6" font-size="10.6" font-weight="500" fill="#3F3F46" text-anchor="middle">26.5</text>
+<text x="108.0" y="276.0" font-size="10.8" font-weight="500" fill="#18181B" text-anchor="middle">Vision</text>
+<text x="108.0" y="288.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">Only</text>
+<rect x="178.0" y="143.8" width="24.0" height="116.2" fill="#A1A1AA"/>
+<line x1="190.0" y1="123.4" x2="190.0" y2="164.3" stroke="#3F3F46" stroke-width="1.25"/>
+<text x="190.0" y="118.4" font-size="10.6" font-weight="500" fill="#3F3F46" text-anchor="middle">59.1</text>
+<rect x="206.0" y="190.9" width="24.0" height="69.1" fill="#D4D4D8"/>
+<line x1="218.0" y1="157.1" x2="218.0" y2="224.7" stroke="#3F3F46" stroke-width="1.25"/>
+<text x="218.0" y="152.1" font-size="10.6" font-weight="500" fill="#3F3F46" text-anchor="middle">35.2</text>
+<text x="204.0" y="276.0" font-size="10.8" font-weight="500" fill="#18181B" text-anchor="middle">+ Torque</text>
+<text x="204.0" y="288.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">(48D)</text>
+<rect x="274.0" y="140.8" width="24.0" height="119.2" fill="#A1A1AA"/>
+<line x1="286.0" y1="128.6" x2="286.0" y2="153.1" stroke="#3F3F46" stroke-width="1.25"/>
+<text x="286.0" y="123.6" font-size="10.6" font-weight="500" fill="#3F3F46" text-anchor="middle">60.7</text>
+<rect x="302.0" y="189.6" width="24.0" height="70.4" fill="#D4D4D8"/>
+<line x1="314.0" y1="170.1" x2="314.0" y2="209.1" stroke="#3F3F46" stroke-width="1.25"/>
+<text x="314.0" y="165.1" font-size="10.6" font-weight="500" fill="#3F3F46" text-anchor="middle">35.8</text>
+<text x="300.0" y="276.0" font-size="10.8" font-weight="500" fill="#18181B" text-anchor="middle">+ Tactile</text>
+<text x="300.0" y="288.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">(108D)</text>
+<rect x="370.0" y="113.5" width="24.0" height="146.5" fill="#18181B"/>
+<line x1="382.0" y1="95.6" x2="382.0" y2="131.4" stroke="#3F3F46" stroke-width="1.25"/>
+<text x="382.0" y="90.6" font-size="10.6" font-weight="700" fill="#18181B" text-anchor="middle">74.6</text>
+<rect x="398.0" y="131.7" width="24.0" height="128.3" fill="#D9381E"/>
+<line x1="410.0" y1="111.9" x2="410.0" y2="151.5" stroke="#3F3F46" stroke-width="1.25"/>
+<text x="410.0" y="106.9" font-size="10.6" font-weight="700" fill="#18181B" text-anchor="middle">65.3</text>
+<text x="396.0" y="276.0" font-size="10.8" font-weight="700" fill="#18181B" text-anchor="middle">+ Tactile</text>
+<text x="396.0" y="288.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">&amp; Torque</text>
+<rect x="466.0" y="116.9" width="24.0" height="143.1" fill="#18181B"/>
+<text x="478.0" y="111.9" font-size="10.6" font-weight="500" fill="#3F3F46" text-anchor="middle">72.9</text>
+<rect x="494.0" y="141.2" width="24.0" height="118.8" fill="#B45309"/>
+<text x="506.0" y="136.2" font-size="10.6" font-weight="500" fill="#3F3F46" text-anchor="middle">60.5</text>
+<text x="492.0" y="276.0" font-size="10.8" font-weight="500" fill="#18181B" text-anchor="middle">+ Clean30</text>
+<text x="492.0" y="288.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">Anchor</text>
+<line x1="60.0" y1="260.0" x2="540.0" y2="260.0" stroke="#27272A" stroke-width="1.2"/>
+<rect x="66.0" y="44.0" width="10.0" height="10.0" fill="#18181B"/>
+<text x="81.0" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">7-Perturbation Mean (%)</text>
+<rect x="250.4" y="44.0" width="10.0" height="10.0" fill="#D9381E"/>
+<text x="265.4" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">4-Occlusion Mean (%)</text>
+<text x="606.0" y="22.0" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="start">(b) Privilege-Free Hardware Sensor Ladder (3 Seeds, 8,100 Eps)</text>
+<line x1="606.0" y1="236.6" x2="1110.0" y2="236.6" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="598.0" y="240.6" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">50%</text>
+<line x1="606.0" y1="189.8" x2="1110.0" y2="189.8" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="598.0" y="193.8" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">60%</text>
+<line x1="606.0" y1="143.0" x2="1110.0" y2="143.0" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="598.0" y="147.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">70%</text>
+<line x1="606.0" y1="96.2" x2="1110.0" y2="96.2" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="598.0" y="100.2" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">80%</text>
+<line x1="606.0" y1="49.4" x2="1110.0" y2="49.4" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="598.0" y="53.4" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">90%</text>
+<text x="858.0" y="302.0" font-size="12.0" font-weight="500" fill="#18181B" text-anchor="middle">Sensor Hardware Specification (No True μ, Object ID, or 3D Pos)</text>
+<text transform="translate(562.0,150.0) rotate(-90)" font-size="12.0" font-weight="500" fill="#18181B" text-anchor="middle">Success Rate (%)</text>
+<rect x="624.5" y="165.9" width="22.0" height="94.1" fill="#A1A1AA"/>
+<text x="635.5" y="160.9" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">65.1</text>
+<rect x="649.5" y="99.3" width="22.0" height="160.7" fill="#D4D4D8"/>
+<text x="660.5" y="94.3" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">79.3</text>
+<text x="648.0" y="276.0" font-size="10.6" font-weight="500" fill="#18181B" text-anchor="middle">Vision</text>
+<text x="648.0" y="288.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">(0D)</text>
+<rect x="708.5" y="148.2" width="22.0" height="111.8" fill="#A1A1AA"/>
+<text x="719.5" y="143.2" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">68.9</text>
+<rect x="733.5" y="124.3" width="22.0" height="135.7" fill="#D4D4D8"/>
+<text x="744.5" y="119.3" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">74.0</text>
+<text x="732.0" y="276.0" font-size="10.6" font-weight="500" fill="#18181B" text-anchor="middle">Torque</text>
+<text x="732.0" y="288.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">(48D)</text>
+<rect x="792.5" y="150.3" width="22.0" height="109.7" fill="#A1A1AA"/>
+<text x="803.5" y="145.3" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">68.4</text>
+<rect x="817.5" y="93.0" width="22.0" height="167.0" fill="#D4D4D8"/>
+<text x="828.5" y="88.0" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">80.7</text>
+<text x="816.0" y="276.0" font-size="10.6" font-weight="500" fill="#18181B" text-anchor="middle">Normal</text>
+<text x="816.0" y="288.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">(36D)</text>
+<rect x="876.5" y="140.9" width="22.0" height="119.1" fill="#D9381E"/>
+<text x="887.5" y="135.9" font-size="10.4" font-weight="700" fill="#18181B" text-anchor="middle">70.4</text>
+<rect x="901.5" y="93.0" width="22.0" height="167.0" fill="#18181B"/>
+<text x="912.5" y="88.0" font-size="10.4" font-weight="700" fill="#18181B" text-anchor="middle">80.7</text>
+<text x="900.0" y="276.0" font-size="10.6" font-weight="700" fill="#18181B" text-anchor="middle">Norm+Shear</text>
+<text x="900.0" y="288.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">(72D)</text>
+<rect x="960.5" y="136.7" width="22.0" height="123.3" fill="#18181B"/>
+<text x="971.5" y="131.7" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">71.3</text>
+<rect x="985.5" y="171.1" width="22.0" height="88.9" fill="#B45309"/>
+<text x="996.5" y="166.1" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">64.0</text>
+<text x="984.0" y="276.0" font-size="10.6" font-weight="500" fill="#18181B" text-anchor="middle">2x2 Array</text>
+<text x="984.0" y="288.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">(96D)</text>
+<rect x="1044.5" y="144.0" width="22.0" height="116.0" fill="#A1A1AA"/>
+<text x="1055.5" y="139.0" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">69.8</text>
+<rect x="1069.5" y="114.9" width="22.0" height="145.1" fill="#D4D4D8"/>
+<text x="1080.5" y="109.9" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">76.0</text>
+<text x="1068.0" y="276.0" font-size="10.6" font-weight="500" fill="#18181B" text-anchor="middle">Sim Oracle</text>
+<text x="1068.0" y="288.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">(156D)</text>
+<line x1="606.0" y1="260.0" x2="1110.0" y2="260.0" stroke="#27272A" stroke-width="1.2"/>
+<rect x="612.0" y="44.0" width="10.0" height="10.0" fill="#D9381E"/>
+<text x="627.0" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">Core Stress Mean (%)</text>
+<rect x="788.0" y="44.0" width="10.0" height="10.0" fill="#18181B"/>
+<text x="803.0" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">30N Saturation + Drift (%)</text>
+</svg>

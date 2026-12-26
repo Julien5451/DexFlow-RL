@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="336" viewBox="0 0 1140 336" style="font-family:Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif; background:#FFFFFF;">
+<rect x="0" y="0" width="1140" height="336" fill="#FFFFFF"/>
+<text x="60.0" y="22.0" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="start">(a) TwoArmBoxCleanup Sim2Real Perturbations &amp; DR Recovery</text>
+<text x="52.0" y="268.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">0%</text>
+<line x1="60.0" y1="225.0" x2="560.0" y2="225.0" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="52.0" y="229.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">20%</text>
+<line x1="60.0" y1="186.1" x2="560.0" y2="186.1" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="52.0" y="190.1" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">40%</text>
+<line x1="60.0" y1="147.1" x2="560.0" y2="147.1" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="52.0" y="151.1" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">60%</text>
+<line x1="60.0" y1="108.2" x2="560.0" y2="108.2" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="52.0" y="112.2" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">80%</text>
+<line x1="60.0" y1="69.2" x2="560.0" y2="69.2" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="52.0" y="73.2" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">100%</text>
+<text x="310.0" y="306.0" font-size="12.0" font-weight="500" fill="#18181B" text-anchor="middle">Perturbation Regime (50 Episodes / Cell)</text>
+<text transform="translate(16.0,152.0) rotate(-90)" font-size="12.0" font-weight="500" fill="#18181B" text-anchor="middle">Success Rate (%)</text>
+<rect x="71.2" y="127.7" width="19.0" height="136.3" fill="#E4E4E7"/>
+<text x="80.7" y="122.7" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">70</text>
+<rect x="92.2" y="69.2" width="19.0" height="194.8" fill="#A1A1AA"/>
+<text x="101.7" y="64.2" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">100</text>
+<rect x="113.2" y="73.1" width="19.0" height="190.9" fill="#18181B"/>
+<text x="122.7" y="68.1" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">98</text>
+<text x="101.7" y="282.0" font-size="11.2" font-weight="500" fill="#18181B" text-anchor="middle">Nominal</text>
+<rect x="154.5" y="252.3" width="19.0" height="11.7" fill="#E4E4E7"/>
+<text x="164.0" y="247.3" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">6</text>
+<rect x="175.5" y="135.4" width="19.0" height="128.6" fill="#A1A1AA"/>
+<text x="185.0" y="130.4" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">66</text>
+<rect x="196.5" y="127.7" width="19.0" height="136.3" fill="#18181B"/>
+<text x="206.0" y="122.7" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">70</text>
+<text x="185.0" y="282.0" font-size="11.2" font-weight="500" fill="#18181B" text-anchor="middle">5x Mass</text>
+<rect x="237.8" y="236.7" width="19.0" height="27.3" fill="#E4E4E7"/>
+<text x="247.3" y="231.7" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">14</text>
+<rect x="258.8" y="92.6" width="19.0" height="171.4" fill="#A1A1AA"/>
+<text x="268.3" y="87.6" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">88</text>
+<rect x="279.8" y="92.6" width="19.0" height="171.4" fill="#18181B"/>
+<text x="289.3" y="87.6" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">88</text>
+<text x="268.3" y="282.0" font-size="11.2" font-weight="500" fill="#18181B" text-anchor="middle">0.5x Kp</text>
+<rect x="321.2" y="123.8" width="19.0" height="140.2" fill="#E4E4E7"/>
+<text x="330.7" y="118.8" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">72</text>
+<rect x="342.2" y="100.4" width="19.0" height="163.6" fill="#A1A1AA"/>
+<text x="351.7" y="95.4" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">84</text>
+<rect x="363.2" y="88.7" width="19.0" height="175.3" fill="#18181B"/>
+<text x="372.7" y="83.7" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">90</text>
+<text x="351.7" y="282.0" font-size="11.2" font-weight="500" fill="#18181B" text-anchor="middle">Motor Lag</text>
+<rect x="404.5" y="260.1" width="19.0" height="3.9" fill="#E4E4E7"/>
+<text x="414.0" y="255.1" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">2</text>
+<rect x="425.5" y="236.7" width="19.0" height="27.3" fill="#A1A1AA"/>
+<text x="435.0" y="231.7" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">14</text>
+<rect x="446.5" y="108.2" width="19.0" height="155.8" fill="#D9381E"/>
+<text x="456.0" y="103.2" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">80</text>
+<text x="435.0" y="282.0" font-size="11.2" font-weight="700" fill="#18181B" text-anchor="middle">Main Occ</text>
+<rect x="487.8" y="181.9" width="19.0" height="82.1" fill="#E4E4E7"/>
+<text x="497.3" y="176.9" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">42</text>
+<rect x="508.8" y="123.8" width="19.0" height="140.2" fill="#A1A1AA"/>
+<text x="518.3" y="118.8" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">72</text>
+<rect x="529.8" y="111.0" width="19.0" height="153.0" fill="#D9381E"/>
+<text x="539.3" y="106.0" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">78.6</text>
+<text x="518.3" y="282.0" font-size="11.2" font-weight="700" fill="#18181B" text-anchor="middle">14-Avg</text>
+<line x1="60.0" y1="264.0" x2="560.0" y2="264.0" stroke="#27272A" stroke-width="1.2"/>
+<rect x="66.0" y="44.0" width="10.0" height="10.0" fill="#E4E4E7"/>
+<text x="81.0" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">Base BC (42.1%)</text>
+<rect x="222.0" y="44.0" width="10.0" height="10.0" fill="#A1A1AA"/>
+<text x="237.0" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">Clean FPO++ (72.0%)</text>
+<rect x="379.2" y="44.0" width="10.0" height="10.0" fill="#D9381E"/>
+<text x="394.2" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">DR FPO++ (78.6%)</text>
+<text x="624.0" y="22.0" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="start">(b) Action-Chunk Skip Alignment vs. Replanning Frequency</text>
+<text x="616.0" y="268.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">0%</text>
+<line x1="624.0" y1="225.0" x2="1110.0" y2="225.0" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="616.0" y="229.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">20%</text>
+<line x1="624.0" y1="186.1" x2="1110.0" y2="186.1" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="616.0" y="190.1" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">40%</text>
+<line x1="624.0" y1="147.1" x2="1110.0" y2="147.1" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="616.0" y="151.1" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">60%</text>
+<line x1="624.0" y1="108.2" x2="1110.0" y2="108.2" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="616.0" y="112.2" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">80%</text>
+<line x1="624.0" y1="69.2" x2="1110.0" y2="69.2" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="616.0" y="73.2" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">100%</text>
+<text x="867.0" y="306.0" font-size="12.0" font-weight="500" fill="#18181B" text-anchor="middle">Communication Delay &amp; Camera Frame-Drop Regime (100 Eps / Cell)</text>
+<text transform="translate(580.0,152.0) rotate(-90)" font-size="12.0" font-weight="500" fill="#18181B" text-anchor="middle">Success Rate (%)</text>
+<rect x="634.0" y="75.1" width="19.0" height="188.9" fill="#D4D4D8"/>
+<text x="643.5" y="70.1" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">97</text>
+<rect x="655.0" y="71.2" width="19.0" height="192.8" fill="#A1A1AA"/>
+<text x="664.5" y="66.2" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">99</text>
+<rect x="676.0" y="88.7" width="19.0" height="175.3" fill="#18181B"/>
+<text x="685.5" y="83.7" font-size="10.5" font-weight="500" fill="#3F3F46" text-anchor="middle">90</text>
+<text x="664.5" y="282.0" font-size="11.0" font-weight="500" fill="#18181B" text-anchor="middle">0ms</text>
+<rect x="715.0" y="92.6" width="19.0" height="171.4" fill="#D4D4D8"/>
+<text x="724.5" y="87.6" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">88</text>
+<rect x="736.0" y="106.2" width="19.0" height="157.8" fill="#A1A1AA"/>
+<text x="745.5" y="101.2" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">81</text>
+<rect x="757.0" y="75.1" width="19.0" height="188.9" fill="#D9381E"/>
+<text x="766.5" y="70.1" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">97</text>
+<text x="745.5" y="282.0" font-size="11.0" font-weight="500" fill="#18181B" text-anchor="middle">50ms</text>
+<rect x="796.0" y="145.2" width="19.0" height="118.8" fill="#D4D4D8"/>
+<text x="805.5" y="140.2" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">61</text>
+<rect x="817.0" y="147.1" width="19.0" height="116.9" fill="#A1A1AA"/>
+<text x="826.5" y="142.1" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">60</text>
+<rect x="838.0" y="75.1" width="19.0" height="188.9" fill="#D9381E"/>
+<text x="847.5" y="70.1" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">97</text>
+<text x="826.5" y="282.0" font-size="11.0" font-weight="700" fill="#18181B" text-anchor="middle">100ms</text>
+<rect x="877.0" y="88.7" width="19.0" height="175.3" fill="#D4D4D8"/>
+<text x="886.5" y="83.7" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">90</text>
+<rect x="898.0" y="119.9" width="19.0" height="144.1" fill="#A1A1AA"/>
+<text x="907.5" y="114.9" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">74</text>
+<rect x="919.0" y="71.2" width="19.0" height="192.8" fill="#D9381E"/>
+<text x="928.5" y="66.2" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">99</text>
+<text x="907.5" y="282.0" font-size="11.0" font-weight="500" fill="#18181B" text-anchor="middle">Random</text>
+<rect x="958.0" y="96.5" width="19.0" height="167.5" fill="#D4D4D8"/>
+<text x="967.5" y="91.5" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">86</text>
+<rect x="979.0" y="117.9" width="19.0" height="146.1" fill="#A1A1AA"/>
+<text x="988.5" y="112.9" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">75</text>
+<rect x="1000.0" y="77.0" width="19.0" height="187.0" fill="#D9381E"/>
+<text x="1009.5" y="72.0" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">96</text>
+<text x="988.5" y="282.0" font-size="11.0" font-weight="500" fill="#18181B" text-anchor="middle">Jitter</text>
+<rect x="1039.0" y="154.9" width="19.0" height="109.1" fill="#D4D4D8"/>
+<text x="1048.5" y="149.9" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">56</text>
+<rect x="1060.0" y="180.2" width="19.0" height="83.8" fill="#A1A1AA"/>
+<text x="1069.5" y="175.2" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">43</text>
+<rect x="1081.0" y="90.6" width="19.0" height="173.4" fill="#D9381E"/>
+<text x="1090.5" y="85.6" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">89</text>
+<text x="1069.5" y="282.0" font-size="11.0" font-weight="700" fill="#18181B" text-anchor="middle">100ms+Drop</text>
+<line x1="624.0" y1="264.0" x2="1110.0" y2="264.0" stroke="#27272A" stroke-width="1.2"/>
+<rect x="630.0" y="44.0" width="10.0" height="10.0" fill="#D4D4D8"/>
+<text x="645.0" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">Raw [0:16]</text>
+<rect x="762.0" y="44.0" width="10.0" height="10.0" fill="#A1A1AA"/>
+<text x="777.0" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">Freq Only [0:14]</text>
+<rect x="898.8" y="44.0" width="10.0" height="10.0" fill="#D9381E"/>
+<text x="913.8" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">Phase Skip [2:16] (+29.0%)</text>
+</svg>

@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="330" viewBox="0 0 1140 330" style="font-family:Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif; background:#FFFFFF;">
+<rect x="0" y="0" width="1140" height="330" fill="#FFFFFF"/>
+<text x="60.0" y="22.0" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="start">(a) BoxCleanup Best-of-N Reranking</text>
+<line x1="56.0" y1="258.0" x2="60.0" y2="258.0" stroke="#3F3F46" stroke-width="1.1"/>
+<text x="52.0" y="262.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">20%</text>
+<line x1="60.0" y1="187.7" x2="354.0" y2="187.7" stroke="#EAECEF" stroke-width="1.0"/>
+<line x1="56.0" y1="187.7" x2="60.0" y2="187.7" stroke="#3F3F46" stroke-width="1.1"/>
+<text x="52.0" y="191.7" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">40%</text>
+<line x1="60.0" y1="117.4" x2="354.0" y2="117.4" stroke="#EAECEF" stroke-width="1.0"/>
+<line x1="56.0" y1="117.4" x2="60.0" y2="117.4" stroke="#3F3F46" stroke-width="1.1"/>
+<text x="52.0" y="121.4" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">60%</text>
+<line x1="60.0" y1="47.0" x2="354.0" y2="47.0" stroke="#EAECEF" stroke-width="1.0"/>
+<line x1="56.0" y1="47.0" x2="60.0" y2="47.0" stroke="#3F3F46" stroke-width="1.1"/>
+<text x="52.0" y="51.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">80%</text>
+<line x1="60.0" y1="258.0" x2="60.0" y2="262.0" stroke="#3F3F46" stroke-width="1.1"/>
+<text x="60.0" y="276.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="middle">1</text>
+<line x1="141.7" y1="258.0" x2="141.7" y2="262.0" stroke="#3F3F46" stroke-width="1.1"/>
+<text x="141.7" y="276.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="middle">4</text>
+<line x1="182.5" y1="258.0" x2="182.5" y2="262.0" stroke="#3F3F46" stroke-width="1.1"/>
+<text x="182.5" y="276.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="middle">8</text>
+<line x1="223.3" y1="258.0" x2="223.3" y2="262.0" stroke="#3F3F46" stroke-width="1.1"/>
+<text x="223.3" y="276.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="middle">16</text>
+<line x1="264.2" y1="258.0" x2="264.2" y2="262.0" stroke="#3F3F46" stroke-width="1.1"/>
+<text x="264.2" y="276.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="middle">32</text>
+<line x1="305.0" y1="258.0" x2="305.0" y2="262.0" stroke="#3F3F46" stroke-width="1.1"/>
+<text x="305.0" y="276.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="middle">64</text>
+<line x1="345.8" y1="258.0" x2="345.8" y2="262.0" stroke="#3F3F46" stroke-width="1.1"/>
+<text x="345.8" y="276.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="middle">128</text>
+<line x1="60.0" y1="40.0" x2="60.0" y2="258.0" stroke="#27272A" stroke-width="1.2"/>
+<line x1="60.0" y1="258.0" x2="354.0" y2="258.0" stroke="#27272A" stroke-width="1.2"/>
+<text x="207.0" y="296.0" font-size="12.0" font-weight="500" fill="#18181B" text-anchor="middle">Candidate Action Chunks N</text>
+<text transform="translate(18.0,149.0) rotate(-90)" font-size="12.0" font-weight="500" fill="#18181B" text-anchor="middle">Success Rate (%)</text>
+<line x1="60.0" y1="91.0" x2="354.0" y2="91.0" stroke="#A1A1AA" stroke-width="1.1" stroke-dasharray="4,3"/>
+<text x="66.0" y="86.0" font-size="10.8" font-weight="400" fill="#71717A" text-anchor="start">Zero-Noise N=1 (67.5%)</text>
+<path d="M60.0,227.2 L141.7,209.7 L182.5,178.9 L223.3,165.7 L264.2,196.5 L305.0,183.3" fill="none" stroke="#71717A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,3"/>
+<circle cx="60.0" cy="227.2" r="3.0" fill="#71717A" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="141.7" cy="209.7" r="3.0" fill="#71717A" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="182.5" cy="178.9" r="3.0" fill="#71717A" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="223.3" cy="165.7" r="3.0" fill="#71717A" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="264.2" cy="196.5" r="3.0" fill="#71717A" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="305.0" cy="183.3" r="3.0" fill="#71717A" stroke="#FFFFFF" stroke-width="1.2"/>
+<path d="M60.0,183.3 L100.8,148.1 L141.7,178.9 L182.5,148.1 L223.3,82.2 L264.2,73.4 L305.0,148.1 L345.8,143.7" fill="none" stroke="#D9381E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="60.0" cy="183.3" r="3.4" fill="#D9381E" stroke="#FFFFFF" stroke-width="1.4"/>
+<circle cx="100.8" cy="148.1" r="3.4" fill="#D9381E" stroke="#FFFFFF" stroke-width="1.4"/>
+<circle cx="141.7" cy="178.9" r="3.4" fill="#D9381E" stroke="#FFFFFF" stroke-width="1.4"/>
+<circle cx="182.5" cy="148.1" r="3.4" fill="#D9381E" stroke="#FFFFFF" stroke-width="1.4"/>
+<circle cx="223.3" cy="82.2" r="3.4" fill="#D9381E" stroke="#FFFFFF" stroke-width="1.4"/>
+<circle cx="264.2" cy="73.4" r="3.4" fill="#D9381E" stroke="#FFFFFF" stroke-width="1.4"/>
+<circle cx="305.0" cy="148.1" r="3.4" fill="#D9381E" stroke="#FFFFFF" stroke-width="1.4"/>
+<circle cx="345.8" cy="143.7" r="3.4" fill="#D9381E" stroke="#FFFFFF" stroke-width="1.4"/>
+<line x1="70.0" y1="204.0" x2="88.0" y2="204.0" stroke="#D9381E" stroke-width="2.4"/>
+<text x="94.0" y="208.0" font-size="11.5" font-weight="600" fill="#18181B" text-anchor="start">Direct Return Q (72.5% @ N=32)</text>
+<line x1="70.0" y1="221.0" x2="88.0" y2="221.0" stroke="#71717A" stroke-width="1.8" stroke-dasharray="5,3"/>
+<text x="94.0" y="225.0" font-size="11.5" font-weight="400" fill="#18181B" text-anchor="start">1-Step IQL Critic (46.2% peak)</text>
+<text x="428.0" y="22.0" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="start">(b) Threading Noise Scaling vs. BoN</text>
+<text x="420.0" y="262.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">0%</text>
+<line x1="428.0" y1="208.5" x2="718.0" y2="208.5" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="420.0" y="212.5" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">20%</text>
+<line x1="428.0" y1="158.9" x2="718.0" y2="158.9" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="420.0" y="162.9" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">40%</text>
+<line x1="428.0" y1="109.4" x2="718.0" y2="109.4" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="420.0" y="113.4" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">60%</text>
+<line x1="428.0" y1="59.8" x2="718.0" y2="59.8" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="420.0" y="63.8" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">80%</text>
+<text x="573.0" y="300.0" font-size="12.0" font-weight="500" fill="#18181B" text-anchor="middle">Inference Sampling Strategy (100 Eps)</text>
+<text transform="translate(384.0,149.0) rotate(-90)" font-size="12.0" font-weight="500" fill="#18181B" text-anchor="middle">Success Rate (%)</text>
+<rect x="439.2" y="166.3" width="26.0" height="91.7" fill="#D4D4D8"/>
+<text x="452.2" y="161.3" font-size="10.5" font-weight="500" fill="#3F3F46" text-anchor="middle">37%</text>
+<text x="452.2" y="274.0" font-size="10.5" font-weight="500" fill="#18181B" text-anchor="middle">σ=1.0</text>
+<text x="452.2" y="286.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">N=1</text>
+<rect x="487.5" y="178.7" width="26.0" height="79.3" fill="#D4D4D8"/>
+<text x="500.5" y="173.7" font-size="10.5" font-weight="500" fill="#3F3F46" text-anchor="middle">32%</text>
+<text x="500.5" y="274.0" font-size="10.5" font-weight="500" fill="#18181B" text-anchor="middle">σ=1.0</text>
+<text x="500.5" y="286.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">N=32 Q</text>
+<rect x="535.8" y="109.4" width="26.0" height="148.6" fill="#D4D4D8"/>
+<text x="548.8" y="104.4" font-size="10.5" font-weight="500" fill="#3F3F46" text-anchor="middle">60%</text>
+<text x="548.8" y="274.0" font-size="10.5" font-weight="500" fill="#18181B" text-anchor="middle">σ=0.5</text>
+<text x="548.8" y="286.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">N=1</text>
+<rect x="584.2" y="84.6" width="26.0" height="173.4" fill="#D4D4D8"/>
+<text x="597.2" y="79.6" font-size="10.5" font-weight="500" fill="#3F3F46" text-anchor="middle">70%</text>
+<text x="597.2" y="274.0" font-size="10.5" font-weight="500" fill="#18181B" text-anchor="middle">Zero</text>
+<text x="597.2" y="286.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">N=1</text>
+<rect x="632.5" y="82.1" width="26.0" height="175.9" fill="#18181B"/>
+<text x="645.5" y="77.1" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">71%</text>
+<text x="645.5" y="274.0" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">σ=0.25</text>
+<text x="645.5" y="286.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">N=1</text>
+<rect x="680.8" y="74.7" width="26.0" height="183.3" fill="#D9381E"/>
+<text x="693.8" y="69.7" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">74%</text>
+<text x="693.8" y="274.0" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">σ=0.25</text>
+<text x="693.8" y="286.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">N=32 LCB</text>
+<line x1="428.0" y1="258.0" x2="718.0" y2="258.0" stroke="#27272A" stroke-width="1.2"/>
+<text x="790.0" y="22.0" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="start">(c) Threading RL-to-BC Policy Distillation</text>
+<text x="782.0" y="262.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">0%</text>
+<line x1="790.0" y1="217.6" x2="1110.0" y2="217.6" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="782.0" y="221.6" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">20%</text>
+<line x1="790.0" y1="177.3" x2="1110.0" y2="177.3" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="782.0" y="181.3" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">40%</text>
+<line x1="790.0" y1="136.9" x2="1110.0" y2="136.9" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="782.0" y="140.9" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">60%</text>
+<line x1="790.0" y1="96.5" x2="1110.0" y2="96.5" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="782.0" y="100.5" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">80%</text>
+<line x1="790.0" y1="56.1" x2="1110.0" y2="56.1" stroke="#EAECEF" stroke-width="1.0"/>
+<text x="782.0" y="60.1" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">100%</text>
+<text x="950.0" y="300.0" font-size="12.0" font-weight="500" fill="#18181B" text-anchor="middle">Closed-Loop Deployment Regime</text>
+<text transform="translate(746.0,149.0) rotate(-90)" font-size="12.0" font-weight="500" fill="#18181B" text-anchor="middle">Success (%) or Norm. Jerk</text>
+<rect x="805.5" y="235.8" width="23.0" height="22.2" fill="#D4D4D8"/>
+<text x="817.0" y="230.8" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">11%</text>
+<rect x="831.5" y="78.4" width="23.0" height="179.6" fill="#D9381E"/>
+<text x="843.0" y="73.4" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">89%</text>
+<text x="830.0" y="274.0" font-size="10.5" font-weight="600" fill="#18181B" text-anchor="middle">H=8 Zero</text>
+<text x="830.0" y="286.0" font-size="9.8" font-weight="400" fill="#3F3F46" text-anchor="middle">SR (%)</text>
+<rect x="885.5" y="249.9" width="23.0" height="8.1" fill="#D4D4D8"/>
+<text x="897.0" y="244.9" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">4%</text>
+<rect x="911.5" y="140.9" width="23.0" height="117.1" fill="#18181B"/>
+<text x="923.0" y="135.9" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">58%</text>
+<text x="910.0" y="274.0" font-size="10.5" font-weight="600" fill="#18181B" text-anchor="middle">H=8 Stoch</text>
+<text x="910.0" y="286.0" font-size="9.8" font-weight="400" fill="#3F3F46" text-anchor="middle">SR (%)</text>
+<rect x="965.5" y="113.3" width="23.0" height="144.7" fill="#D4D4D8"/>
+<text x="977.0" y="108.3" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">72%</text>
+<rect x="991.5" y="103.2" width="23.0" height="154.8" fill="#18181B"/>
+<text x="1003.0" y="98.2" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">76.7%</text>
+<text x="990.0" y="274.0" font-size="10.5" font-weight="600" fill="#18181B" text-anchor="middle">2-Step ODE</text>
+<text x="990.0" y="286.0" font-size="9.8" font-weight="400" fill="#3F3F46" text-anchor="middle">Stoch (%)</text>
+<rect x="1045.5" y="70.0" width="23.0" height="188.0" fill="#D4D4D8"/>
+<text x="1057.0" y="65.0" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">1.16</text>
+<rect x="1071.5" y="237.8" width="23.0" height="20.2" fill="#D9381E"/>
+<text x="1083.0" y="232.8" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">0.12</text>
+<text x="1070.0" y="274.0" font-size="10.5" font-weight="600" fill="#18181B" text-anchor="middle">Action Jerk</text>
+<text x="1070.0" y="286.0" font-size="9.8" font-weight="400" fill="#3F3F46" text-anchor="middle">(x100 ↓9.3x)</text>
+<line x1="790.0" y1="258.0" x2="1110.0" y2="258.0" stroke="#27272A" stroke-width="1.2"/>
+<rect x="796.0" y="44.0" width="10.0" height="10.0" fill="#D4D4D8"/>
+<text x="811.0" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">FPO++ Teacher</text>
+<rect x="928.0" y="44.0" width="10.0" height="10.0" fill="#D9381E"/>
+<text x="943.0" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">Distilled Student</text>
+</svg>

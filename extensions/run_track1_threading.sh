@@ -99,9 +99,9 @@ SHARED_ARGS=(
   --distributed True
   --base_policy_local_path "${BASE_CKPT}"
   --load-ema True
-  --wandb_enable True
-  --wandb_entity st_julien-texas-a-m-university
-  --wandb_project "FPO++"
+  --wandb_enable "${WANDB_ENABLE:-False}"
+  --wandb_entity "${WANDB_ENTITY:-offline}"
+  --wandb_project "${WANDB_PROJECT:-DexFlow-RL}"
   --task TwoArmThreading
   --eval_env TwoArmThreading
   --discount 0.999
