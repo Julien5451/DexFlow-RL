@@ -898,8 +898,8 @@
               <td><strong>2. <span class="lang-en">Sim2Real Robustness, Latency Skip &amp; Grasp PCA</span><span class="lang-zh">Sim2Real 抗扰、延迟跳步与抓握分析</span></strong></td>
               <td><code>TwoArmBoxCleanup</code> (24-DoF Bimanual Inspire Hands, 14 perturbations)</td>
               <td>
-                <span class="lang-en">14-cond DR mean <strong>42.1% → 78.6%</strong> (24px occlusion <strong>14% → 80%</strong>); zero-train <code>100 ms</code> skip <strong>95%–98%</strong> (<strong>+27.4%–29.0%</strong> over pure replanning); 12D sync <code>PC1</code> <strong>84.1% → 95.6%</strong> (<code>PC2 ↓ 7.5×</code>).</span>
-                <span class="lang-zh">14 项扰动均分 <strong>42.1% → 78.6%</strong>（主视角遮挡 <strong>14% → 80%</strong>）；<code>100 ms</code> 零训练跳步达 <strong>95%–98%</strong>（较同频重规划高 <strong>+27.4%–29.0%</strong>）；双手不同步分量 <code>PC2</code> 压降 <strong>7.5 倍</strong>。</span>
+                <span class="lang-en">14-cond mean <strong>BC 42.1% → Clean RL 72.0% → DR-RL 78.6%</strong> (24px occlusion <strong>14% → 80%</strong>); zero-train <code>100 ms</code> skip <strong>95%–98%</strong> (<strong>+27.4%–29.0%</strong> over pure replanning); 12D sync <code>PC1</code> <strong>84.1% → 95.6%</strong> (<code>PC2 ↓ 7.5×</code>).</span>
+                <span class="lang-zh">14 项扰动均分 <strong>BC 42.1% → 标准 RL 72.0% → DR 微调 78.6%</strong>（主视角遮挡 <strong>14% → 80%</strong>）；<code>100 ms</code> 零训练跳步达 <strong>95%–98%</strong>（较同频重规划高 <strong>+27.4%–29.0%</strong>）；双手不同步分量 <code>PC2</code> 压降 <strong>7.5 倍</strong>。</span>
               </td>
             </tr>
             <tr>
