@@ -2,11 +2,7 @@
 
 # DexFlow-RL: Flow Matching Online RL Post-Training, Visuo-Tactile Fusion & Sim2Real Dexterous Manipulation
 
-**English** | **[简体中文](README_zh.md)**
-
-[![Project Page](https://img.shields.io/badge/Project_Page-GitHub_Pages-D9381E)](https://julien5451.github.io/DexFlow-RL/)
-
-[**Project Page**](https://julien5451.github.io/DexFlow-RL/) · [**Technical Report**](docs/FINAL_REPORT.md) · [**Reproduction Guide**](docs/EXPERIMENTS.md)
+**English** | **[简体中文](README_zh.md)** &nbsp;·&nbsp; [**Project Page**](https://julien5451.github.io/DexFlow-RL/) &nbsp;·&nbsp; [**Technical Report**](docs/FINAL_REPORT.md) &nbsp;·&nbsp; [**Reproduction Guide**](docs/EXPERIMENTS.md)
 
 </div>
 

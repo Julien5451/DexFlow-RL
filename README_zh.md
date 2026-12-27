@@ -2,17 +2,13 @@
 
 # DexFlow-RL：具身操作与多指灵巧手 Flow Matching 在线强化学习后训练研究
 
-**[English](README.md)** | **简体中文**
-
-[![Project Page](https://img.shields.io/badge/项目主页-GitHub_Pages-D9381E)](https://julien5451.github.io/DexFlow-RL/?lang=zh)
-
-[**项目学术主页**](https://julien5451.github.io/DexFlow-RL/?lang=zh) · [**完整技术报告**](docs/FINAL_REPORT.md) · [**复现命令指南**](docs/EXPERIMENTS.md)
+**[English](README.md)** | **简体中文** &nbsp;·&nbsp; [**项目学术主页**](https://julien5451.github.io/DexFlow-RL/?lang=zh) &nbsp;·&nbsp; [**完整技术报告**](docs/FINAL_REPORT.md) &nbsp;·&nbsp; [**复现命令指南**](docs/EXPERIMENTS.md)
 
 </div>
 
 ---
 
-面向双臂精密操作、多指灵巧手抓取/掌内旋转及足式控制场景，针对模仿学习泛化受限、生成式策略在线微调易失稳及真机部署鲁棒性不足等问题，本项目基于开源 [`amazon-far/fpo-control`](https://github.com/amazon-far/fpo-control) 代码库，在 **MuJoCo/Robosuite** 与 **NVIDIA IsaacLab** 平台上使用单张 **RTX 4090 (24 GB)** 构建了从 **Flow Matching 预训练、在线 RL 微调、视触觉融合、跨模态蒸馏到抗扰动部署**的完整研究闭环。
+面向双臂精密操作、多指灵巧手抓取/掌内旋转及足式控制场景，针对模仿学习泛化受限、生成式策略在线微调易失稳及真机部署鲁棒性不足等问题，本项目基于开源 [`amazon-far/fpo-control`](https://github.com/amazon-far/fpo-control) 代码库，在 **MuJoCo/Robosuite** 与 **NVIDIA IsaacLab** 平台上使用单张 **RTX 4090 (24 GB)** 构建了从 **Flow Matching 预训练、在线 RL 微调、视触觉融合、RL-to-BC 蒸馏到抗扰动部署**的完整研究闭环。
 
 <p align="center">
   <img src="assets/demo_preview.gif" width="88%" alt="DexFlow-RL 50秒项目演示预览"/>

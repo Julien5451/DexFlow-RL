@@ -24,7 +24,7 @@
 **1. Per-Sample Modified Huber (`FPO++`) vs. Per-Action MSE (`Vanilla FPO`):** With $`M = 8`$ Monte Carlo flow samples $`(\tau_j, \epsilon_j)`$ and per-sample CFM loss difference $`\Delta \mathcal{L}_j = \mathcal{L}_{\text{CFM}}(\theta_{\text{old}}; \tau_j, \epsilon_j) - \mathcal{L}_{\text{CFM}}(\theta; \tau_j, \epsilon_j)`$, `Vanilla FPO` averages before exponentiating:
 
 $$
-\hat{\rho}_{\text{action}} = \exp\!\left(\frac{1}{M}\sum_{j=1}^M \Delta \mathcal{L}_j\right) \le \frac{1}{M}\sum_{j=1}^M \exp(\Delta \mathcal{L}_j)
+\hat{\rho}_{\text{action}} = \exp\left(\frac{1}{M}\sum_{j=1}^M \Delta \mathcal{L}_j\right) \le \frac{1}{M}\sum_{j=1}^M \exp(\Delta \mathcal{L}_j)
 $$
 
 Unbounded squared-error residuals produce heavy-tailed ratio excursions (`pos_ratio_std = 0.1511`, window max `10.46`, `90.6%` clip saturation) and **`4.4–5.5×` larger pre-clip actor gradients** (`1.697 / 1.482` vs. `0.308 / 0.373`), causing late-stage oscillation (`88.3% → 68.0%`). `FPO++` clips each $`\hat{\rho}_j`$ independently under Modified Huber ($`\delta = 0.1`$), confining ratios within **`[0.888, 1.297]`** for monotonic convergence to **`92.5%`** ($`+24.5\%, z = 6.4\sigma`$).
@@ -32,7 +32,7 @@ Unbounded squared-error residuals produce heavy-tailed ratio excursions (`pos_ra
 **2. Negative-Advantage Pullback Drag in `ASPO`:** For $`A < 0`$, PPO enforces $`\partial \mathcal{L}_{\text{PPO}} / \partial \hat{\rho} = 0`$ once $`\hat{\rho} < 1 - \epsilon`$, whereas SPO minimizes:
 
 $$
-\mathcal{L}_{\text{SPO}}(A < 0) = |A|\!\left[\hat{\rho} + \frac{1}{2\epsilon_{\text{spo}}}(\hat{\rho}-1)^2\right], \qquad \frac{\partial \mathcal{L}_{\text{SPO}}}{\partial \hat{\rho}} = |A|\!\left(1 + \frac{\hat{\rho}-1}{\epsilon_{\text{spo}}}\right)
+\mathcal{L}_{\text{SPO}}(A < 0) = |A|\left[\hat{\rho} + \frac{1}{2\epsilon_{\text{spo}}}(\hat{\rho}-1)^2\right], \qquad \frac{\partial \mathcal{L}_{\text{SPO}}}{\partial \hat{\rho}} = |A|\left(1 + \frac{\hat{\rho}-1}{\epsilon_{\text{spo}}}\right)
 $$
 
 At $`\epsilon_{\text{spo}} = 0.01`$ ($`1/\epsilon_{\text{spo}} = 100`$), any $`\hat{\rho} < 0.99`$ reverses sign and pulls the policy back toward failed actions, inflating negative-advantage gradients to **`3.06×` median (`3.89×` mean)** of positive gradients and cutting L2 exploration drift from the weak BC prior by **`30%`** (`1.535` vs. `2.178`). Once this stagnation was confirmed over `0 → 2.40M` steps, `ASPO` was intentionally early-stopped to conserve single-GPU compute.
