@@ -5,14 +5,8 @@
 **English** | **[简体中文](README_zh.md)**
 
 [![Project Page](https://img.shields.io/badge/Project_Page-GitHub_Pages-D9381E)](https://julien5451.github.io/DexFlow-RL/)
-[![Flow Matching](https://img.shields.io/badge/Policy-Flow_Matching_ODE-18181B)](#)
-[![Online RL](https://img.shields.io/badge/Post--Training-Online_RL_%26_Distillation-3F3F46)](#)
-[![Dexterous Hands](https://img.shields.io/badge/Control-24--DoF_Inspire_%2B_20--DoF_Shadow_Hand-52525B)](#)
-[![Simulators](https://img.shields.io/badge/Platform-MuJoCo_%2B_IsaacLab_(4096_Envs)-71717A)](#)
-[![Hardware](https://img.shields.io/badge/GPU-Single_RTX_4090_(24GB)-71717A)](#)
-[![License: MIT](https://img.shields.io/badge/License-MIT-18181B.svg)](LICENSE)
 
-[**Project Page**](https://julien5451.github.io/DexFlow-RL/) · [**50s Demo Video**](assets/demo_dexflow_rl.mp4) · [**Failure vs. Recovery Cases**](docs/CASE_STUDIES.md) · [**Master Results Ledger**](results/SUMMARY_MASTER.md) · [**Technical Report**](docs/FINAL_REPORT.md) · [**Reproduction Guide**](docs/EXPERIMENTS.md)
+[**Project Page**](https://julien5451.github.io/DexFlow-RL/) · [**Technical Report**](docs/FINAL_REPORT.md) · [**Reproduction Guide**](docs/EXPERIMENTS.md)
 
 </div>
 
@@ -24,27 +18,17 @@
   <img src="assets/demo_preview.gif" width="88%" alt="DexFlow-RL 50-Second Showcase Preview"/>
 </p>
 
-<p align="center">
-  <b>▶ Rollout Videos:</b>
-  <a href="assets/demo_dexflow_rl.mp4"><b>50s Project Overview (4.2 MB)</b></a> &nbsp;·&nbsp;
-  <a href="assets/success_vs_failure_comparison.mp4"><b>39s Side-by-Side Failure vs. Recovery (3.7 MB)</b></a><br>
-  <b>Stress-Test Clips:</b>
-  <a href="assets/clips/track2b_dr_occ24_pass.mp4">Main-Camera Occlusion Recovery</a> ·
-  <a href="assets/clips/track2b_lat100_raw.mp4">100ms Delay Raw (Fail)</a> vs. <a href="assets/clips/track2b_lat100_aligned.mp4">100ms Skip-Aligned (Pass)</a> ·
-  Occlusion+Slip: <a href="assets/clips/track7_armA_occ_slip.mp4">Vision RL</a> / <a href="assets/clips/track7_armB_occ_slip.mp4">Asym. Tactile Critic</a> / <a href="assets/clips/track7_armC_occ_slip.mp4">Visuo-Tactile</a> / <a href="assets/clips/track7_armD1_occ_slip.mp4">Distilled Student</a>
-</p>
-
 ---
 
 ## Executive Summary
 
-| Research Direction | Tasks & Platforms | Key Quantitative Findings | Core Scientific & Engineering Takeaway |
+| Research Direction | Tasks & Platforms | Key Quantitative Findings | Findings & Takeaways |
 | :--- | :--- | :--- | :--- |
-| **1. Online Flow RL & Trust-Region Diagnostics** | `TwoArmBoxCleanup`, `TwoArmThreading` (MuJoCo); `Go2`, `G1`, `Shadow Hand` (IsaacLab `4,096` envs) | `BoxCleanup`: **`76.5% → 99.5%`** (`16.7 GB` VRAM); `Threading`: **`16.0% → 92.5%`** (vs. `Vanilla FPO 68.0%`, `ASPO 45.0%`); `Shadow Hand` BC→RL: **`Flow BC + ASPO 16.18` std / `7.53` OOD** (**`2.72×`** `Gauss BC + PPO` `2.77`) | Modified Huber + per-sample clipping bounds ratio spikes (`[0.88, 1.30]`, `4.4×` lower grad norm). `ASPO`'s `~3×` negative-advantage pullback stalls weak/scratch priors (`Go2 ε=0.01`: `PPO 2.71× ASPO`) but acts as an anti-forgetting regularizer on strong multimodal BC priors. |
+| **1. Algorithmic Trust-Region & Gradient Diagnostics** | `TwoArmBoxCleanup`, `TwoArmThreading` (MuJoCo); `Go2`, `G1`, `Shadow Hand` (IsaacLab) | `BoxCleanup`: **`76.5% → 99.5%`**; `Threading`: **`16.0% → 92.5%`** (vs. `Vanilla FPO 68.0%`, `ASPO 45.0%`); `Shadow Hand` BC→RL: **`Flow BC + ASPO 16.18` std / `7.53` OOD** (**`2.72×`** `Gauss BC + PPO` `2.77`) | Modified Huber + per-sample clipping bounds ratio spikes (`[0.88, 1.30]`, `4.4×` lower grad norm). `ASPO`'s `~3×` negative-advantage pullback stalls weak/scratch priors (`Go2 ε=0.01`: `PPO 2.71× ASPO`) but acts as an anti-forgetting regularizer on strong multimodal BC priors. |
 | **2. Sim2Real Robustness, Latency Skip & Grasp PCA** | `TwoArmBoxCleanup` (24-DoF Bimanual Inspire Hands, 14 perturbations) | **14-cond DR mean:** `42.1% →` **`78.6%`** (`24px` main occlusion `14% →` **`80.0%`**); **`100ms` zero-train skip:** `~60% →` **`95%–98%`** (`86%–89%` w/ jitter + `15%` frame drop, **`+27.4%–29.0%`** vs. pure replanning); **12D sync `PC1`:** `84.1% →` **`95.6%`** (`PC2 ↓ 7.5×`) | Zero-training action-chunk prefix skipping compensates communication latency strictly via phase alignment rather than replanning frequency; RL deepens wrist seating (`-2.4 cm`), tightens finger flexion (`+26.4%`), and eliminates left-right hand desynchronization (`14.3% → 1.9%`). |
 | **3. Visuo-Tactile RL, Distillation & Deployable Sensing** | `TwoArmBoxCleanup` (`108D` regional contact + `48D` joint torque; 6 hardware sensor tiers) | **Asym. Tactile Critic:** **`67.1%`** 7-stress mean (vs. `Vision RL 61.1%`; `5×` mass **`88%`** w/ visuo-tactile actor); **Distilled students:** **`92%–96%`** retention, **`4.2–6.8×`↓ jerk**; **Critic ablation:** `52.9% < 59.1% < 60.7% <<` **`74.6%`**; **72D Normal+Shear:** **`70.4%`** (vs. `69.8%` privileged oracle) | `mj_contactForce` reveals `1.95×` lift force and `55%–56%` near-slip frames; tactile and joint-torque cues exhibit super-additive critic synergy, and privilege-free 72D normal+shear sensing matches/surpasses sim-privileged features while resisting `30N` saturation + drift (`80.7%`). |
-| **4. Flow Pretraining & BC Convergence Plasticity** | `PickPlaceCan` (7-DoF Panda, `1k` vs. `6k` BC → online FPO++) | **Endpoint $x_0$:** **`96% / 96%`** zero/stochastic SR (vs. velocity $u$ `92% / 46%`); **1D-UNet:** **`82.6%`** params in FiLM layers (`10×` slower ODE); **`6k` vs. `1k` BC → RL:** **`100.0% / 88.3%`** vs. `86.7%–91.7% / 31.7%` | Direct $x_0$ prediction closes the stochastic sampling gap; flattened ViT tokens cause massive FiLM parameter bloat in 1D-UNet; converged low-spread BC provides a *higher*, not lower, online RL fine-tuning ceiling. |
-| **5. Test-Time Reranking vs. RL-to-BC Distillation** | `TwoArmBoxCleanup` & `TwoArmThreading` (`300` filtered RL rollouts) | **Best-of-$N$ ($Q$-Critic):** `BoxCleanup` `41.2% →` **`72.5%`** (`N=32`, `+1 ms`, drops to `51.2%` @ `N=64`); `Threading` $\sigma_0=0.25$ `37% →` **`71%–74%`**; **RL-to-BC Distillation:** `H=8` SR `11% →` **`89.0%`**, **jerk `↓ 9.3×`**, 2-step ODE **`76.7% > 71.7%`** | Offline $Q$-reranking suffers value overoptimization at large $N$ and weak early observability (`AUC 0.53`) on precision insertion, motivating **RL-to-BC distillation**—which restores high-frequency (`H=8`) closed-loop control, slashes physical jerk `9.3×`, and accelerates 2-step ODE inference. |
+| **4. Flow Pretraining & BC Convergence Plasticity** | `PickPlaceCan` (7-DoF Panda, `1k` vs. `6k` BC → online FPO++) | **Endpoint x₀:** **`96% / 96%`** zero/stochastic SR (vs. velocity u `92% / 46%`); **1D-UNet:** **`82.6%`** params in FiLM layers (`10×` slower ODE); **`6k` vs. `1k` BC → RL:** **`100.0% / 88.3%`** vs. `86.7%–91.7% / 31.7%` | Direct x₀ prediction closes the stochastic sampling gap; flattened ViT tokens cause massive FiLM parameter bloat in 1D-UNet; converged low-spread BC provides a *higher*, not lower, online RL fine-tuning ceiling. |
+| **5. Test-Time Reranking vs. RL-to-BC Distillation** | `TwoArmBoxCleanup` & `TwoArmThreading` (`300` filtered RL rollouts) | **Best-of-N (Q-Critic):** `BoxCleanup` `41.2% →` **`72.5%`** (`N=32`, `+1 ms`, drops to `51.2%` @ `N=64`); `Threading` σ₀=0.25 `37% →` **`71%–74%`**; **RL-to-BC Distillation:** `H=8` SR `11% →` **`89.0%`**, **jerk `↓ 9.3×`**, 2-step ODE **`76.7% > 71.7%`** | Offline Q-reranking suffers value overoptimization at large N and weak early observability (`AUC 0.53`) on precision insertion, motivating **RL-to-BC distillation**—which restores high-frequency (`H=8`) closed-loop control, slashes physical jerk `9.3×`, and accelerates 2-step ODE inference. |
 
 ---
 
@@ -122,7 +106,7 @@ Comparing `50` rollouts each of `Pretrained BC` (`86%` SR, `242.9` steps) and `F
 
 ## 4. Flow Matching Pretraining & BC Convergence Plasticity (`PickPlaceCan`)
 
-- **Prediction Target & 1D-UNet FiLM Redundancy:** On `PickPlaceCan`, predicting clean action endpoints **$x_0$ reaches `96.0% / 96.0%`** (zero-noise / stochastic SR at `3k` steps, closing the `46%` gap of standard velocity prediction $u$ `92.0% / 46.0%`, while noise prediction $\epsilon$ trails at `48.0% / 6.0%`). Profiling `1D-UNet` backbones (`90.3M` / `210.6M` params, `56–59 ms` inference vs. `13.4M` MLP at `5.7 ms`) identifies the exact bottleneck: **`82.6%` (`74.6M / 90.3M`) of `1D-UNet-128` parameters reside in FiLM conditioning projections** over unpooled ViT patch tokens.
+- **Prediction Target & 1D-UNet FiLM Redundancy:** On `PickPlaceCan`, predicting clean action endpoints **x₀ reaches `96.0% / 96.0%`** (zero-noise / stochastic SR at `3k` steps, closing the `46%` gap of standard velocity prediction $`u`$ `92.0% / 46.0%`, while noise prediction $`\epsilon`$ trails at `48.0% / 6.0%`). Profiling `1D-UNet` backbones (`90.3M` / `210.6M` params, `56–59 ms` inference vs. `13.4M` MLP at `5.7 ms`) identifies the exact bottleneck: **`82.6%` (`74.6M / 90.3M`) of `1D-UNet-128` parameters reside in FiLM conditioning projections** over unpooled ViT patch tokens.
 - **Does Over-Converged BC Hurt RL Fine-Tuning?** Comparing an under-trained `1k`-step BC checkpoint (`28%` `H=8` stochastic SR, wide noisy spread) against a converged `6k`-step BC checkpoint (`60%` stochastic SR, `3.1×` narrower action spread) under identical online `FPO++` fine-tuning falsifies plasticity loss: the **`6k` BC base climbs from `96.7%/51.7%` to `100.0%` zero-noise / `88.3%` stochastic SR**, outperforming the `1k` base (`81.7%/15.0% → 91.7%` final / `86.7%` iter-30 / `31.7%` stochastic) with balanced `1:1` positive/negative gradient norms.
 
 <p align="center">
@@ -133,7 +117,7 @@ Comparing `50` rollouts each of `Pretrained BC` (`86%` SR, `242.9` steps) and `F
 
 ## 5. Test-Time Reranking vs. RL-to-BC High-Frequency Policy Distillation
 
-- **Value & Limits of Test-Time Best-of-$N$ Reranking:** Training an offline two-stream $Q$-Critic (`256D` observation + `256D` action chunk fusion) on `TwoArmBoxCleanup` BC rollouts lifts stochastic sampling from **`41.25%` (`N=1`) to `72.50%` (`N=32`, `+1.0 ms` batched GPU overhead)**, matching zero-noise inference; however, scaling to `N=64 / 128` drops SR back to **`51.25% / 52.50%`** as extreme candidates exploit critic estimation errors (and 1-step IQL attenuates to `46.25%`). On `TwoArmThreading`, standard $\sigma_0 = 1.0$ reranking fails (`26%–38%`, early ranking `AUC = 0.52–0.54`), whereas simply reducing initial flow noise to **$\sigma_0 = 0.25$ raises single-sample `N=1` from `37.0% → 71.0%`** (`74.0%` at `N=32`, non-significant)—demonstrating low ROI for test-time critic search compared to direct policy refinement.
+- **Value & Limits of Test-Time Best-of-N Reranking:** Training an offline two-stream Q-Critic (`256D` observation + `256D` action chunk fusion) on `TwoArmBoxCleanup` BC rollouts lifts stochastic sampling from **`41.25%` (`N=1`) to `72.50%` (`N=32`, `+1.0 ms` batched GPU overhead)**, matching zero-noise inference; however, scaling to `N=64 / 128` drops SR back to **`51.25% / 52.50%`** as extreme candidates exploit critic estimation errors (and 1-step IQL attenuates to `46.25%`). On `TwoArmThreading`, standard σ₀ = 1.0 reranking fails (`26%–38%`, early ranking `AUC = 0.52–0.54`), whereas simply reducing initial flow noise to **σ₀ = 0.25 raises single-sample `N=1` from `37.0% → 71.0%`** (`74.0%` at `N=32`, non-significant)—demonstrating low ROI for test-time critic search compared to direct policy refinement.
 - **Closing the Loop via RL-to-BC Policy Distillation (`TwoArmThreading`):** Although `FPO++` reaches `~90%` in simulation at `H=16` (`0.8 s` open-loop chunks at `20 Hz`), its high action jerk (`1.164`) risks real-robot actuator oscillation, and forcing higher-frequency `H=8` (`0.4 s`) closed-loop replanning collapses the RL teacher from **`89.0% → 11.0%`**. Distilling `300` successful RL trajectories into a supervised Flow-BC student (**`< 100 s` training**) restores **`H=8` closed-loop success to `89.0%`**, slashes **action jerk by `9.3×` (`1.164 → 0.125`)**, and achieves **`76.7%` stochastic SR with 2-step fast ODE inference** (surpassing the teacher's `71.7%`).
 
 <p align="center">
@@ -142,7 +126,7 @@ Comparing `50` rollouts each of `Pretrained BC` (`86%` SR, `242.9` steps) and `F
 
 ---
 
-## 6. Repository Layout & Reproducibility
+## 6. Repository Layout
 
 ```text
 DexFlow-RL/
@@ -159,7 +143,6 @@ DexFlow-RL/
 │   └── training_configs_master.json       # Consolidated hyperparameters across all experiments
 ├── docs/
 │   ├── FINAL_REPORT.md                    # Full mathematical derivations & experimental tables
-│   ├── CASE_STUDIES.md                    # Failure mode taxonomy & qualitative rollout diagnostics
 │   ├── ENVIRONMENT.md                     # Single-GPU RTX 4090 setup, EGL & IsaacLab environment guide
 │   ├── EXPERIMENTS.md                     # End-to-end training & evaluation CLI commands
 │   └── REPO_ARCHITECTURE.md               # Codebase mapping & implementation notes
@@ -183,17 +166,6 @@ DexFlow-RL/
 │   ├── track8_models.py / track8_pretrain_bc.py / track8_finetune_rl.py / track8_eval_robustness.py # 20-DoF Shadow Hand suite
 │   └── generate_paper_figures.py / build_demo_videos.py # Zero-dependency vector figure & showcase video builders
 └── results/                               # Raw JSON, CSV, JSONL & Markdown summaries for all experiments
-    └── SUMMARY_MASTER.{md,csv,json}       # Consolidated quantitative ledger
-```
-
-### Quickstart Commands
-
-```bash
-# 1. Regenerate all 8 vector figures directly from raw results/ telemetry (Python 3 stdlib, < 2s)
-python3 extensions/generate_paper_figures.py --repo_root .
-
-# 2. Clone upstream amazon-far/fpo-control alongside DexFlow-RL for full GPU training/evaluation
-#    (see docs/ENVIRONMENT.md and docs/EXPERIMENTS.md for environment setup & per-experiment CLIs)
 ```
 
 ---
