@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DexFlow-RL: Flow Policy Post-Training, Visuo-Tactile Fusion &amp; Sim2Real Dexterous Manipulation</title>
-  <meta name="description" content="Full post-training and deployment study of generative Flow Matching robot policies across bimanual 24-DoF dexterous manipulation, 20-DoF Shadow Hand in-hand reorientation, and legged locomotion on a single RTX 4090.">
+  <title>DexFlow-RL · Post-Training Flow Policies for Dexterous Manipulation</title>
+  <meta name="description" content="Simulation study on post-training generative Flow Matching robot policies across bimanual 24-DoF dexterous manipulation and 20-DoF Shadow Hand in-hand rotation on a single RTX 4090.">
   <style>
     :root {
       --bg: #FFFFFF;
@@ -16,24 +16,17 @@
       --border: #E4E4E7;
       --border-strong: #D4D4D8;
       --accent: #D9381E;
+      --accent-hover: #B82D16;
       --accent-soft: #FEF2F0;
       --bronze: #B45309;
-      --pass-bg: #ECFDF5;
-      --pass-fg: #065F46;
-      --fail-bg: #FEF2F2;
-      --fail-fg: #991B1B;
-      --max-w: 1020px;
+      --max-w: 1080px;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-variant-numeric: tabular-nums; }
+    :target, section, h3 { scroll-margin-top: 78px; }
 
     body {
       margin: 0;
@@ -42,17 +35,17 @@
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: 16px;
-      line-height: 1.68;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
 
-    /* Language visibility */
     html[data-lang="en"] .lang-zh { display: none !important; }
     html[data-lang="zh"] .lang-en { display: none !important; }
 
     a {
       color: var(--ink);
+      text-decoration: underline;
       text-decoration-color: var(--border-strong);
       text-underline-offset: 3px;
       transition: color 0.15s ease, text-decoration-color 0.15s ease;
@@ -64,10 +57,10 @@
 
     code {
       font-family: var(--font-mono);
-      font-size: 0.88em;
+      font-size: 0.87em;
       background: var(--surface-alt);
       color: var(--ink);
-      padding: 0.14em 0.4em;
+      padding: 0.14em 0.42em;
       border-radius: 4px;
     }
 
@@ -76,7 +69,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
@@ -84,16 +77,16 @@
     .topbar-inner {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 10px 24px;
+      padding: 11px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
     .brand {
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: -0.02em;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.025em;
       text-decoration: none;
       color: var(--ink);
       display: inline-flex;
@@ -101,8 +94,8 @@
       gap: 8px;
     }
     .brand-dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--accent);
       display: inline-block;
@@ -115,13 +108,12 @@
     }
     .nav-links a {
       font-size: 13.5px;
-      font-weight: 500;
+      font-weight: 550;
       color: var(--ink-secondary);
       text-decoration: none;
     }
-    .nav-links a:hover {
-      color: var(--accent);
-    }
+    .nav-links a:hover { color: var(--accent); }
+
     .lang-btn {
       appearance: none;
       border: 1px solid var(--border-strong);
@@ -129,8 +121,8 @@
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: 12.5px;
-      font-weight: 600;
-      padding: 5px 12px;
+      font-weight: 650;
+      padding: 5px 13px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -141,81 +133,75 @@
       background: var(--accent-soft);
     }
 
-    /* Main Container */
     .container {
       max-width: var(--max-w);
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Hero Section (modeled after clean academic project pages) */
+    /* Split Hero Section */
     .hero {
-      padding: 64px 0 36px;
-      text-align: center;
+      display: grid;
+      grid-template-columns: 1.42fr 1fr;
+      gap: 40px;
+      align-items: center;
+      padding: 48px 0 34px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      margin-bottom: 10px;
     }
     .hero-title {
-      font-size: clamp(28px, 4.1vw, 44px);
+      font-size: clamp(30px, 3.8vw, 44px);
       font-weight: 800;
-      line-height: 1.18;
-      letter-spacing: -0.028em;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
       color: var(--ink);
-      max-width: 900px;
-      margin: 0 auto 20px;
+      margin: 0 0 16px;
     }
-    .hero-tldr {
-      font-size: clamp(15.5px, 1.8vw, 18px);
+    .hero-desc {
+      font-size: 15.8px;
       color: var(--ink-secondary);
-      max-width: 820px;
-      margin: 0 auto 20px;
-      line-height: 1.6;
-      font-weight: 400;
+      line-height: 1.72;
+      margin: 0 0 16px;
     }
-    .hero-tldr strong {
-      color: var(--ink);
-      font-weight: 700;
-    }
+    .hero-desc strong { color: var(--ink); }
     .hero-meta {
-      font-size: 15px;
-      color: var(--ink-secondary);
-      margin-bottom: 8px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
     }
-    .hero-meta .author-name {
-      font-weight: 600;
+    .hero-meta a {
+      font-weight: 650;
       color: var(--ink);
       text-decoration: none;
     }
-    .hero-meta .author-name:hover {
-      color: var(--accent);
-    }
-    .hero-submeta {
-      font-size: 13.5px;
-      color: var(--ink-muted);
-      margin-bottom: 26px;
-    }
+    .hero-meta a:hover { color: var(--accent); }
 
-    /* Pill Action Buttons */
     .pill-row {
       display: flex;
-      justify-content: center;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 12px;
     }
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 9px 18px;
+      padding: 8.5px 16px;
       border-radius: 999px;
       background: var(--ink);
       color: #FFFFFF !important;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       text-decoration: none !important;
       border: 1px solid var(--ink);
       cursor: pointer;
-      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+      transition: transform 0.14s ease, background 0.14s ease;
     }
     .pill:hover {
       background: #27272A;
@@ -226,8 +212,8 @@
       border-color: var(--accent);
     }
     .pill-accent:hover {
-      background: #B82D16;
-      border-color: #B82D16;
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
     }
     .pill-outline {
       background: var(--bg);
@@ -238,69 +224,259 @@
       background: var(--surface-alt);
       border-color: var(--ink);
     }
-    .pill svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-    }
+    .pill svg { width: 14px; height: 14px; flex-shrink: 0; }
 
-    /* Key Metrics Strip */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 28px 0 44px;
+    .hero-figure {
+      margin: 0;
     }
-    .metric-card {
-      background: var(--surface);
+    .hero-video-frame {
+      border-radius: 12px;
+      overflow: hidden;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 18px;
-      text-align: left;
+      background: #18181B;
+      box-shadow: 0 8px 26px rgba(24, 24, 27, 0.08);
     }
-    .metric-val {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      line-height: 1.2;
-      margin-bottom: 5px;
+    .hero-video-frame video {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
     }
-    .metric-val .accent {
-      color: var(--accent);
-    }
-    .metric-label {
-      font-size: 13px;
-      color: var(--ink-secondary);
+    .hero-caption {
+      font-size: 12.8px;
+      color: var(--ink-muted);
+      margin-top: 8px;
+      text-align: center;
       line-height: 1.45;
     }
 
-    /* Section Styling */
+    /* Clickable 6-Card Key Results Grid */
+    .cards-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin: 12px 0 12px;
+    }
+    .cards-header b {
+      font-size: 16px;
+      color: var(--ink);
+    }
+    .cards-header span {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .result-card {
+      display: block;
+      text-decoration: none !important;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .result-card:first-child {
+      background: var(--accent-soft);
+      border-color: #F5C6BE;
+    }
+    .result-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 16px rgba(24, 24, 27, 0.06);
+      transform: translateY(-1px);
+    }
+    .rc-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+    .rc-sec {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .rc-arrow {
+      margin-left: auto;
+      color: var(--ink-muted);
+      font-size: 15px;
+    }
+    .rc-num {
+      font-size: clamp(23px, 2.3vw, 29px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin: 8px 0 5px;
+      line-height: 1.2;
+    }
+    .rc-num .arrow {
+      font-weight: 500;
+      color: var(--ink-muted);
+      font-size: 0.85em;
+    }
+    .rc-num .hi { color: var(--accent); }
+    .rc-sub {
+      font-size: 12.8px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .baseline-bar {
+      margin: 14px 0 36px;
+      padding: 13px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13.8px;
+      color: var(--ink-secondary);
+    }
+    .baseline-bar b { color: var(--ink); }
+
+    /* Sections */
     .section {
-      padding: 44px 0;
+      padding: 46px 0;
       border-top: 1px solid var(--border);
     }
-    .section-eyebrow {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
     .section-title {
-      font-size: clamp(22px, 2.6vw, 28px);
-      font-weight: 750;
-      letter-spacing: -0.02em;
+      font-size: clamp(22px, 2.6vw, 29px);
+      font-weight: 780;
+      letter-spacing: -0.022em;
       color: var(--ink);
       margin: 0 0 14px;
       line-height: 1.28;
     }
-    .section-lead {
-      color: var(--ink-secondary);
-      margin: 0 0 22px;
-      font-size: 15.5px;
+    .subsection-title {
+      font-size: 20px;
+      font-weight: 720;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 34px 0 12px;
+      line-height: 1.35;
     }
+    .prose {
+      color: var(--ink-secondary);
+      margin: 0 0 16px;
+      font-size: 15.6px;
+      line-height: 1.76;
+    }
+    .prose strong { color: var(--ink); }
+
+    .findings-list {
+      margin: 0 0 18px;
+      padding-left: 20px;
+      color: var(--ink-secondary);
+      font-size: 15.4px;
+    }
+    .findings-list li { margin-bottom: 9px; }
+    .findings-list strong { color: var(--ink); }
+
+    /* Vector Figure Box */
+    .figure-box {
+      margin: 20px 0 22px;
+      padding: 16px 16px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FFFFFF;
+    }
+    .figure-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .figcaption {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--surface-alt);
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.56;
+    }
+    .figcaption strong { color: var(--ink-secondary); }
+
+    /* Collapsible Details */
+    details {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg);
+      margin: 14px 0;
+    }
+    summary {
+      cursor: pointer;
+      list-style: none;
+      position: relative;
+      padding: 12px 42px 12px 16px;
+      font-weight: 650;
+      font-size: 14.5px;
+      color: var(--ink);
+      user-select: none;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 19px;
+      line-height: 1;
+      position: absolute;
+      top: 13px;
+      right: 16px;
+    }
+    details[open] summary::after { content: "−"; }
+    summary:hover, details[open] summary {
+      background: var(--surface);
+      color: var(--accent);
+      border-radius: 9px 9px 0 0;
+    }
+    .details-body {
+      padding: 10px 18px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+    .details-body p { margin: 8px 0 12px; line-height: 1.7; }
+    .details-body strong { color: var(--ink); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin: 12px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.6px;
+      text-align: right;
+      white-space: nowrap;
+      background: var(--bg);
+    }
+    th, td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12.8px;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    tr:last-child td { border-bottom: none; }
+    tr.hl td {
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    tr.hl td:first-child { color: var(--accent); }
 
     /* Video Showcase */
     .video-tabs {
@@ -308,7 +484,7 @@
       background: var(--surface-alt);
       padding: 4px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       gap: 4px;
       flex-wrap: wrap;
     }
@@ -318,9 +494,9 @@
       background: transparent;
       color: var(--ink-secondary);
       font-family: var(--font-sans);
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 7px 16px;
+      font-size: 13px;
+      font-weight: 650;
+      padding: 6px 15px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -334,39 +510,28 @@
       overflow: hidden;
       border: 1px solid var(--border);
       background: #09090B;
-      box-shadow: 0 8px 28px rgba(24, 24, 27, 0.07);
+      margin-bottom: 18px;
     }
     .featured-video-wrap video {
       width: 100%;
       display: block;
-      max-height: 560px;
-    }
-    .video-subhead {
-      font-size: 17px;
-      font-weight: 700;
-      margin: 34px 0 6px;
-      color: var(--ink);
-      text-align: center;
-    }
-    .video-subdesc {
-      font-size: 13.5px;
-      color: var(--ink-muted);
-      text-align: center;
-      margin: 0 0 16px;
+      max-height: 540px;
     }
     .clip-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      gap: 12px;
+      margin-top: 10px;
     }
     .clip-grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
+      margin-top: 10px;
     }
     .clip-card {
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 9px;
       overflow: hidden;
       background: var(--bg);
       display: flex;
@@ -388,206 +553,131 @@
       gap: 6px;
     }
     .clip-title {
-      font-size: 13.5px;
+      font-size: 13.2px;
       font-weight: 650;
       color: var(--ink);
       line-height: 1.35;
     }
     .clip-note {
-      font-size: 12.2px;
+      font-size: 12px;
       color: var(--ink-muted);
-      line-height: 1.4;
+      line-height: 1.42;
     }
     .badge {
       display: inline-block;
-      font-size: 11.5px;
+      font-size: 11.2px;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
       align-self: flex-start;
-    }
-    .badge-pass {
-      background: var(--pass-bg);
-      color: var(--pass-fg);
-    }
-    .badge-fail {
-      background: var(--fail-bg);
-      color: var(--fail-fg);
-    }
-    .badge-neutral {
       background: var(--surface-alt);
-      color: var(--ink-secondary);
-    }
-
-    /* Findings Bullets & Figure Blocks */
-    .findings-list {
-      margin: 0 0 22px;
-      padding-left: 20px;
-      color: var(--ink-secondary);
-    }
-    .findings-list li {
-      margin-bottom: 10px;
-    }
-    .findings-list strong {
       color: var(--ink);
     }
-    .figure-box {
-      margin: 22px 0 28px;
-      padding: 16px 16px 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #FFFFFF;
+    .badge-hi {
+      background: var(--accent-soft);
+      color: var(--accent);
     }
-    .figure-box img {
-      width: 100%;
-      height: auto;
-      display: block;
+
+    /* Source Links Row */
+    .sources {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+      margin-top: 14px;
+      font-size: 12.8px;
+      font-weight: 600;
     }
-    .figcaption {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--surface-alt);
-      font-size: 13.2px;
+    .sources span.src-lbl {
       color: var(--ink-muted);
-      line-height: 1.55;
+      font-weight: 500;
     }
-    .figcaption strong {
+    .sources a {
       color: var(--ink-secondary);
+      text-decoration: none;
+    }
+    .sources a:hover {
+      color: var(--accent);
+      text-decoration: underline;
     }
 
-    /* Callout Note */
-    .callout {
-      background: var(--surface);
-      border-left: 3px solid var(--accent);
-      padding: 13px 16px;
-      border-radius: 0 8px 8px 0;
-      font-size: 14.2px;
-      color: var(--ink-secondary);
-      margin: 16px 0 22px;
-    }
-    .callout strong {
-      color: var(--ink);
-    }
-
-    /* Summary Table */
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin: 18px 0 10px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.8px;
-      text-align: left;
-    }
-    th {
-      background: var(--surface);
-      color: var(--ink);
-      font-weight: 700;
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    td {
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border);
-      color: var(--ink-secondary);
-      vertical-align: top;
-    }
-    tr:last-child td {
-      border-bottom: none;
-    }
-    td strong {
-      color: var(--ink);
-    }
-
-    /* Code / BibTeX Block */
     pre {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 16px 18px;
+      padding: 14px 16px;
       overflow-x: auto;
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 12.8px;
       line-height: 1.55;
       color: var(--ink);
-      margin: 14px 0;
+      margin: 12px 0;
     }
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 32px 0 56px;
-      margin-top: 24px;
-      font-size: 13.5px;
+      padding: 36px 0 60px;
+      margin-top: 16px;
+      font-size: 13.8px;
       color: var(--ink-muted);
-      text-align: center;
     }
 
-    @media (max-width: 860px) {
-      .metrics-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .clip-grid-3 {
-        grid-template-columns: 1fr;
-      }
-      .clip-grid-4 {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .nav-links .hide-mobile {
-        display: none;
-      }
-    }
-    @media (max-width: 520px) {
-      .metrics-grid {
-        grid-template-columns: 1fr;
-      }
-      .clip-grid-4 {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 900px) {
       .hero {
-        padding: 40px 0 24px;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 32px 0 24px;
       }
+      .hero-figure {
+        max-width: 440px;
+        width: 100%;
+        margin: 0 auto;
+      }
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .clip-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .nav-links .hide-mobile { display: none; }
+    }
+    @media (max-width: 560px) {
+      .cards-grid, .clip-grid-3, .clip-grid-4 { grid-template-columns: 1fr; }
+      .cards-header { flex-direction: column; gap: 4px; }
     }
   </style>
 </head>
-<body>
+<body id="top">
 
-  <!-- Top Sticky Navigation -->
+  <!-- Sticky Top Navigation -->
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="#" class="brand">
+      <a href="#top" class="brand">
         <span class="brand-dot"></span>
         <span>DexFlow-RL</span>
       </a>
       <nav class="nav-links">
         <a href="#videos" class="hide-mobile">
-          <span class="lang-en">Videos</span>
-          <span class="lang-zh">演示视频</span>
+          <span class="lang-en">Rollouts</span>
+          <span class="lang-zh">仿真回放</span>
         </a>
         <a href="#theme1" class="hide-mobile">
-          <span class="lang-en">Online RL</span>
-          <span class="lang-zh">信任域诊断</span>
+          <span class="lang-en">Fine-Tuning</span>
+          <span class="lang-zh">在线微调</span>
         </a>
         <a href="#theme2" class="hide-mobile">
-          <span class="lang-en">Sim2Real &amp; PCA</span>
-          <span class="lang-zh">抗扰与抓握</span>
+          <span class="lang-en">Robustness</span>
+          <span class="lang-zh">遮挡与延迟</span>
         </a>
         <a href="#theme3" class="hide-mobile">
-          <span class="lang-en">Visuo-Tactile</span>
-          <span class="lang-zh">视触觉融合</span>
+          <span class="lang-en">Contact</span>
+          <span class="lang-zh">触觉与力矩</span>
         </a>
         <a href="#theme4" class="hide-mobile">
-          <span class="lang-en">Flow Pretraining</span>
+          <span class="lang-en">Pretraining</span>
           <span class="lang-zh">预训练消融</span>
         </a>
         <a href="#theme5" class="hide-mobile">
           <span class="lang-en">Distillation</span>
-          <span class="lang-zh">高频蒸馏</span>
+          <span class="lang-zh">短周期蒸馏</span>
         </a>
-        <button type="button" class="lang-btn" id="navLangBtn" onclick="toggleLanguage()">
+        <button type="button" class="lang-btn" id="navLangBtn">
           <span class="lang-en">简体中文</span>
           <span class="lang-zh">English</span>
         </button>
@@ -597,568 +687,758 @@
 
   <main class="container">
 
-    <!-- Hero Header -->
+    <!-- Split Hero Header -->
     <section class="hero">
-      <h1 class="hero-title">
-        <span class="lang-en">Flow Policy Post-Training, Visuo-Tactile Fusion &amp; Sim2Real Dexterous Manipulation</span>
-        <span class="lang-zh">具身灵巧手与机器人控制中的 Flow Matching 在线强化学习后训练研究</span>
-      </h1>
+      <div>
+        <div class="eyebrow">
+          <span class="lang-en">Tong Shang &nbsp;·&nbsp; Robot Learning &amp; Dexterous Manipulation</span>
+          <span class="lang-zh">商桐 (Tong Shang) &nbsp;·&nbsp; 具身智能与灵巧操作强化学习</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="lang-en">Post-Training Flow Policies for Dexterous Manipulation</span>
+          <span class="lang-zh">灵巧操作中的流策略后训练研究</span>
+        </h1>
+        <p class="hero-desc">
+          <span class="lang-en">Reproducing and extending <strong>FPO++</strong> across bimanual 24-DoF dexterous hands (<strong>MuJoCo</strong>) and 20-actuated-DoF in-hand cube rotation (<strong>Isaac Lab</strong>) on a single RTX 4090—studying when flow trust-region objectives oscillate or regularize, how fixed-length action offsets compensate observation/actuation delay, whether training-only contact signals strengthen vision policies, and how distillation enables higher-frequency replanning.</span>
+          <span class="lang-zh">基于单卡 RTX 4090 在 <strong>MuJoCo</strong>（双臂 24 自由度因时灵巧手）与 <strong>NVIDIA Isaac Lab</strong>（20 主动自由度 Shadow Hand 及足式控制）中复现并扩展 <strong>FPO++</strong>，围绕流策略微调信任域机制、等长动作块延迟相位对齐、训练阶段非对称触觉与力矩引导、以及短周期平稳指令蒸馏展开系统仿真实验。</span>
+        </p>
+        <div class="hero-meta">
+          <a href="https://github.com/Julien5451" target="_blank" rel="noopener">
+            <span class="lang-en">Tong Shang</span>
+            <span class="lang-zh">商桐</span>
+          </a>
+          &nbsp;·&nbsp;
+          <span class="lang-en">All experiments in simulation &nbsp;·&nbsp; MuJoCo / Robosuite · Isaac Lab · RTX 4090 (24 GB)</span>
+          <span class="lang-zh">全部结果来自仿真评测 &nbsp;·&nbsp; MuJoCo / Robosuite · Isaac Lab · 单卡 RTX 4090 (24 GB)</span>
+        </div>
 
-      <p class="hero-tldr">
-        <span class="lang-en"><strong>TL;DR:</strong> A systematic post-training and deployment study of generative Flow Matching policies—covering trust-region gradient diagnostics, zero-training latency phase alignment, 24-DoF grasp synergy analysis, privilege-free visuo-tactile fusion, and low-jerk policy distillation on a single RTX 4090.</span>
-        <span class="lang-zh"><strong>核心概览：</strong> 基于单张 RTX 4090 (24 GB)，在 MuJoCo 双臂灵巧手与 IsaacLab 4,096 并行环境中构建从 Flow Matching 预训练、在线 RL 信任域诊断、零训练延迟跳步补偿、24 自由度抓握协同分析、去特权视触觉融合到低抖动策略蒸馏的完整研究闭环。</span>
-      </p>
-
-      <div class="hero-meta">
-        <a class="author-name" href="https://github.com/Julien5451" target="_blank" rel="noopener">
-          <span class="lang-en">Tong Shang</span>
-          <span class="lang-zh">商桐 (Tong Shang)</span>
-        </a>
+        <div class="pill-row">
+          <a class="pill" href="https://github.com/Julien5451/DexFlow-RL" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            <span class="lang-en">Code &amp; Data</span>
+            <span class="lang-zh">代码与数据</span>
+          </a>
+          <a class="pill" href="https://github.com/Julien5451/DexFlow-RL/blob/main/docs/FINAL_REPORT.md" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+            <span class="lang-en">Technical Report</span>
+            <span class="lang-zh">完整技术报告</span>
+          </a>
+          <a class="pill pill-outline" href="#videos">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span class="lang-en">Simulation Videos</span>
+            <span class="lang-zh">仿真回放</span>
+          </a>
+          <button type="button" class="pill pill-accent" id="heroLangBtn">
+            <span class="lang-en">切换中文</span>
+            <span class="lang-zh">English</span>
+          </button>
+        </div>
       </div>
-      <div class="hero-submeta">
-        <span class="lang-en">MuJoCo / Robosuite (24-DoF Bimanual Inspire Hands) &nbsp;·&nbsp; NVIDIA IsaacLab (20-DoF Shadow Hand, Unitree Go2 &amp; G1) &nbsp;·&nbsp; Single RTX 4090 (24 GB)</span>
-        <span class="lang-zh">MuJoCo / Robosuite（双臂 24 自由度因时灵巧手） &nbsp;·&nbsp; NVIDIA IsaacLab（Shadow Hand 灵巧手、Go2、G1） &nbsp;·&nbsp; 单卡 RTX 4090 (24 GB)</span>
-      </div>
 
-      <div class="pill-row">
-        <a class="pill" href="https://github.com/Julien5451/DexFlow-RL" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          <span class="lang-en">Code (GitHub)</span>
-          <span class="lang-zh">开源代码 (GitHub)</span>
-        </a>
-        <a class="pill" href="https://github.com/Julien5451/DexFlow-RL/blob/main/docs/FINAL_REPORT.md" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
-          <span class="lang-en">Technical Report</span>
-          <span class="lang-zh">完整技术报告</span>
-        </a>
-        <a class="pill pill-outline" href="#videos">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-          <span class="lang-en">Rollout Videos</span>
-          <span class="lang-zh">实拍演示视频</span>
-        </a>
-        <button type="button" class="pill pill-accent" onclick="toggleLanguage()">
-          <span class="lang-en">切换中文版</span>
-          <span class="lang-zh">Switch to English</span>
+      <figure class="hero-figure">
+        <div class="hero-video-frame">
+          <video src="assets/clips/track2b_dr_occ24_pass.mp4" autoplay loop muted playsinline controls preload="metadata"></video>
+        </div>
+        <figcaption class="hero-caption">
+          <span class="lang-en"><code>TwoArmBoxCleanup</code> (24-DoF Inspire Hands) · Simulation trial under 24×24 main-camera patch occlusion after DR tuning (14% → 80% SR).</span>
+          <span class="lang-zh"><code>TwoArmBoxCleanup</code>（双臂 24 自由度灵巧手）· 主相机 24×24 局部遮挡下 DR 微调策略的成功抓取仿真回放（成功率 14% → 80%）。</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 6 Clickable Key-Result Cards -->
+    <div class="cards-header">
+      <b>
+        <span class="lang-en">Six Controlled Empirical Findings</span>
+        <span class="lang-zh">六项核心对照发现</span>
+      </b>
+      <span>
+        <span class="lang-en">Click any card to jump to experimental controls, figures &amp; raw CSVs</span>
+        <span class="lang-zh">点击卡片跳转至对应实验对照组、矢量图表与原始 CSV</span>
+      </span>
+    </div>
+
+    <div class="cards-grid">
+      <a class="result-card" href="#theme1">
+        <div class="rc-top"><span class="rc-sec">§1</span><span class="lang-en">Trust-Region Stability</span><span class="lang-zh">信任域微调稳定性</span><span class="rc-arrow">↘</span></div>
+        <div class="rc-num">68.0% <span class="arrow">vs</span> <span class="hi">92.5%</span></div>
+        <div class="rc-sub">
+          <span class="lang-en"><code>TwoArmThreading</code> @ 7.2M (200 eps, <code>H=16</code>): <code>FPO++</code> overtakes <code>Vanilla FPO</code> after mid-run oscillation</span>
+          <span class="lang-zh">双臂穿针 720 万步独立 200 局评测：<code>FPO++</code> 稳步反超中途震荡回落的 <code>Vanilla FPO</code></span>
+        </div>
+      </a>
+
+      <a class="result-card" href="#shadow">
+        <div class="rc-top"><span class="rc-sec">§1</span><span class="lang-en">Shadow Hand BC → RL</span><span class="lang-zh">Shadow Hand 掌内旋转</span><span class="rc-arrow">↘</span></div>
+        <div class="rc-num">6.16 <span class="arrow">→</span> <span class="hi">7.53</span></div>
+        <div class="rc-sub">
+          <span class="lang-en">Goals/episode across 6 physical shifts from shared <code>Flow BC</code> (<code>FPO++</code> vs <code>ASPO</code> @ &epsilon;=0.01; <code>Gauss+PPO</code> 2.77)</span>
+          <span class="lang-zh">同一 <code>Flow BC</code> 基座在 6 项物理扰动下每回合达标次数（<code>FPO++</code> vs <code>ASPO</code>；高斯 PPO 跌至 2.77）</span>
+        </div>
+      </a>
+
+      <a class="result-card" href="#dr">
+        <div class="rc-top"><span class="rc-sec">§2</span><span class="lang-en">Domain Randomization</span><span class="lang-zh">混合域随机化微调</span><span class="rc-arrow">↘</span></div>
+        <div class="rc-num">72.0% <span class="arrow">→</span> <span class="hi">78.6%</span></div>
+        <div class="rc-sub">
+          <span class="lang-en"><code>BoxCleanup</code> 14-condition mean before vs after DR tuning (BC 42.1%; main-cam patch 14% → 80%)</span>
+          <span class="lang-zh">双臂扣盒 14 项条件平均成功率（BC 基座 42.1%；主相机局部遮挡由 14% 升至 80%）</span>
+        </div>
+      </a>
+
+      <a class="result-card" href="#lag">
+        <div class="rc-top"><span class="rc-sec">§2</span><span class="lang-en">Latency Action Offset</span><span class="lang-zh">等长跳步延迟补偿</span><span class="rc-arrow">↘</span></div>
+        <div class="rc-num">60% <span class="arrow">→</span> <span class="hi">97%</span></div>
+        <div class="rc-sub">
+          <span class="lang-en"><code>BoxCleanup</code> DR policy under 100 ms delay, both executing 14 steps (<code>[0:14]</code> vs <code>[2:16]</code>, no retraining)</span>
+          <span class="lang-zh">DR 策略在 100 ms 延迟下同执行 14 步（<code>[0:14]</code> 对照 vs <code>[2:16]</code> 跳步对齐，无需重训）</span>
+        </div>
+      </a>
+
+      <a class="result-card" href="#theme3">
+        <div class="rc-top"><span class="rc-sec">§3</span><span class="lang-en">Training-Only Contact</span><span class="lang-zh">训练期触觉与力矩</span><span class="rc-arrow">↘</span></div>
+        <div class="rc-num">52.9% <span class="arrow">→</span> <span class="hi">74.6%</span></div>
+        <div class="rc-sub">
+          <span class="lang-en"><code>BoxCleanup</code> 7-shift mean (3 seeds) adding touch &amp; torque to a fixed-architecture Critic; vision-only inference</span>
+          <span class="lang-zh">固定 Critic 结构加入触觉与力矩后的 7 项扰动跨种子均值（推理时无需额外触觉输入）</span>
+        </div>
+      </a>
+
+      <a class="result-card" href="#distill">
+        <div class="rc-top"><span class="rc-sec">§5</span><span class="lang-en">Short-Chunk Distillation</span><span class="lang-zh">短动作块 RL-to-BC 蒸馏</span><span class="rc-arrow">↘</span></div>
+        <div class="rc-num">11% <span class="arrow">→</span> <span class="hi">89%</span></div>
+        <div class="rc-sub">
+          <span class="lang-en"><code>Threading</code> zero-noise SR replanning every <code>H=8</code> steps (2.5 Hz); command <code>||&Delta;&sup2;a||</code> drops 1.164 → 0.125</span>
+          <span class="lang-zh">双臂穿针每 8 步重规划（2.5 Hz）下教师与学生零噪声成功率，动作二阶差分降至 0.125</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="baseline-bar">
+      <span class="lang-en"><b>Single-GPU Replication Baselines (RTX 4090, 16.7 GB Peak VRAM):</b> Matching 48,000 transitions/iter and 375 effective batch size via <code>15 envs × 3,200 steps (grad_accum=3)</code>, <code>FPO++</code> lifts <code>TwoArmBoxCleanup</code> from <b>76.5%</b> (153/200 BC, <code>H=8</code>) to <b>99.5%</b> (199/200, <code>H=16</code>) and <code>TwoArmThreading</code> from <b>16.0%</b> (32/200 BC, <code>H=16</code>; 24.5% at <code>H=8</code>) to <b>92.5%</b> (185/200, <code>H=16</code>).</span>
+      <span class="lang-zh"><b>单卡复现基线（RTX 4090，峰值显存 16.7 GB）：</b> 采用 <code>15 env × 3,200 steps (grad_accum=3)</code> 保持每轮 48,000 采样步与 375 有效批大小，<code>FPO++</code> 微调将双臂扣盒（<code>TwoArmBoxCleanup</code>）成功率从 <b>76.5%</b>（153/200，BC <code>H=8</code>）提升至 <b>99.5%</b>（199/200，<code>H=16</code>），将双臂穿针（<code>TwoArmThreading</code>）从 <b>16.0%</b>（32/200，BC <code>H=16</code>；<code>H=8</code> 为 24.5%）提升至 <b>92.5%</b>（185/200，<code>H=16</code>）。</span>
+    </div>
+
+    <!-- Simulation Video Showcase -->
+    <section class="section" id="videos" style="padding-top: 30px;">
+      <div class="eyebrow">
+        <span class="lang-en">Simulation Rollouts</span>
+        <span class="lang-zh">仿真回放与压力测试对比</span>
+      </div>
+      <h2 class="section-title">
+        <span class="lang-en">Failure Modes Under Perturbations &amp; Post-Training Recovery</span>
+        <span class="lang-zh">扰动失效诊断与后训练恢复回放</span>
+      </h2>
+
+      <div class="video-tabs" role="tablist">
+        <button type="button" class="video-tab active" id="tabCompare">
+          <span class="lang-en">Side-by-Side Failure vs. Recovery (39s)</span>
+          <span class="lang-zh">失败 vs. 恢复同屏对比 (39秒)</span>
+        </button>
+        <button type="button" class="video-tab" id="tabOverview">
+          <span class="lang-en">Project Overview Reel (50s)</span>
+          <span class="lang-zh">项目总览仿真合辑 (50秒)</span>
         </button>
       </div>
 
-      <!-- 6 Key Quantitative Highlights -->
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <div class="metric-val">76.5% → <span class="accent">99.5%</span></div>
-          <div class="metric-label">
-            <span class="lang-en">24-DoF <code>TwoArmBoxCleanup</code> on a single 24 GB GPU (compressed to <strong>16.7 GB</strong> VRAM)</span>
-            <span class="lang-zh">24 自由度双臂扣木盒成功率（48 GB 配置等价压缩至单卡 <strong>16.7 GB</strong> 显存）</span>
-          </div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-val">16.0% → <span class="accent">92.5%</span></div>
-          <div class="metric-label">
-            <span class="lang-en"><code>TwoArmThreading</code> w/ <code>FPO++</code> (vs. 68.0% Vanilla FPO &amp; 45.0% ASPO; <strong>4.4×↓</strong> grad norm)</span>
-            <span class="lang-zh">双臂精密穿针在线微调（显著优于 Vanilla FPO 68.0% 与 ASPO 45.0%，梯度范数降 <strong>4.4 倍</strong>）</span>
-          </div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-val"><span class="accent">2.72×</span> OOD Score</div>
-          <div class="metric-label">
-            <span class="lang-en">20-DoF <code>Shadow Hand</code> multimodal <code>Flow BC → ASPO</code> (<strong>7.53</strong> vs. Gaussian PPO 2.77)</span>
-            <span class="lang-zh">Shadow Hand 掌内转魔方多模态 BC 微调（6 项物理扰动均值 <strong>7.53</strong> vs. 高斯 PPO 2.77）</span>
-          </div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-val">58% → <span class="accent">95%–98%</span></div>
-          <div class="metric-label">
-            <span class="lang-en">Zero-training <code>100 ms</code> latency skip alignment (<strong>+27.4%–29.0%</strong> over pure replanning)</span>
-            <span class="lang-zh">零训练动作块跳步补偿 <code>100 ms</code> 通信延迟（较同频重规划净增 <strong>+27.4%–29.0%</strong>）</span>
-          </div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-val">52.9% → <span class="accent">74.6%</span></div>
-          <div class="metric-label">
-            <span class="lang-en">3-seed fixed-width Critic tactile+torque synergy; <strong>70.4%</strong> privilege-free 72D force</span>
-            <span class="lang-zh">3 种子同宽 Critic 触觉+力矩超加性增益；去仿真特权 72 维法/切向力达 <strong>70.4%</strong></span>
-          </div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-val">11% → <span class="accent">89.0%</span> (H=8)</div>
-          <div class="metric-label">
-            <span class="lang-en">RL-to-BC distillation restores high-freq closed-loop control w/ <strong>9.3×↓</strong> action jerk</span>
-            <span class="lang-zh">穿针 RL-to-BC 蒸馏恢复高频（<code>H=8</code>）闭环成功率并将动作抖动（Jerk）降低 <strong>9.3 倍</strong></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Video Showcase Section -->
-    <section class="section" id="videos" style="padding-top: 28px;">
-      <div style="text-align: center;">
-        <div class="section-eyebrow">
-          <span class="lang-en">Rollout Demonstrations</span>
-          <span class="lang-zh">仿真与抗扰实拍对比</span>
-        </div>
-        <h2 class="section-title">
-          <span class="lang-en">Failure Diagnosis vs. Post-Training Recovery</span>
-          <span class="lang-zh">扰动失效诊断与后训练恢复演示</span>
-        </h2>
-
-        <div class="video-tabs" role="tablist">
-          <button type="button" class="video-tab active" id="tabCompare" onclick="switchFeaturedVideo('compare')">
-            <span class="lang-en">Side-by-Side Failure vs. Recovery (39s)</span>
-            <span class="lang-zh">失败 vs. 恢复同屏对比 (39秒)</span>
-          </button>
-          <button type="button" class="video-tab" id="tabOverview" onclick="switchFeaturedVideo('overview')">
-            <span class="lang-en">Full Project Overview (50s)</span>
-            <span class="lang-zh">项目完整演示总览 (50秒)</span>
-          </button>
-        </div>
-      </div>
-
       <div class="featured-video-wrap">
-        <video id="featuredVideo" src="assets/success_vs_failure_comparison.mp4" poster="assets/fig_success_vs_failure_grid.png" autoplay loop muted playsinline controls></video>
+        <video id="featuredVideo" src="assets/success_vs_failure_comparison.mp4" poster="assets/fig_success_vs_failure_grid.png" loop muted playsinline controls preload="metadata"></video>
       </div>
 
-      <!-- Stress-Test Rollout Grid 1: Latency & Occlusion -->
-      <h3 class="video-subhead">
-        <span class="lang-en">Sim2Real Stress Tests: 100 ms Latency Alignment &amp; Multi-View Occlusion</span>
-        <span class="lang-zh">Sim2Real 压力测试：100 ms 延迟跳步对齐与主相机局部遮挡恢复</span>
-      </h3>
-      <p class="video-subdesc">
-        <span class="lang-en">24-DoF Bimanual Inspire Hands on <code>TwoArmBoxCleanup</code> (zero-noise evaluation rollouts)</span>
-        <span class="lang-zh">双臂 24 自由度因时灵巧手 <code>TwoArmBoxCleanup</code> 实测切片</span>
-      </p>
+      <details>
+        <summary>
+          <span class="lang-en">View 7 Fixed-Seed (Episode 3) Stress-Test Simulation Clips (Latency Offset, Occlusion &amp; Contact Paradigms)</span>
+          <span class="lang-zh">展开 7 段固定种子（第 3 回合，未挑选）单场景仿真切片（100 ms 延迟对齐、主视角遮挡与复合扰动对比）</span>
+        </summary>
+        <div class="details-body">
+          <p>
+            <span class="lang-en">All individual clips below record deterministic <strong>Episode 3</strong> rollouts without cherry-picking; badges report the full 50- or 100-episode benchmark success rate of each configuration (so an 84%-SR policy can fail on Episode 3 while a 60%-SR policy can succeed on Episode 3).</span>
+            <span class="lang-zh">下方全部单场景切片均固定录制<strong>第 3 回合（Episode 3）</strong>，未做人工挑片；卡片角标展示该配置在 50 或 100 回合独立评测中的整体成功率（因此整体 60% 的未补偿策略在第 3 回合可能成功，整体 84% 的策略在第 3 回合也可能偶发失败）。</span>
+          </p>
 
-      <div class="clip-grid-3">
-        <div class="clip-card">
-          <video src="assets/clips/track2b_lat100_raw.mp4" autoplay loop muted playsinline controls preload="metadata"></video>
-          <div class="clip-body">
-            <div>
-              <div class="clip-title">
-                <span class="lang-en">100 ms Delay — Uncompensated <code>[0:16]</code></span>
-                <span class="lang-zh">100 ms 通信延迟 — 未补偿 <code>[0:16]</code></span>
-              </div>
-              <div class="clip-note">
-                <span class="lang-en">Stale 2-step action prefix causes spatial overshoot and lid slip.</span>
-                <span class="lang-zh">执行动作块开头的 2 步过期指令导致相位滞后与抓空滑脱。</span>
+          <div class="clip-grid-3">
+            <div class="clip-card">
+              <video src="assets/clips/track2b_lat100_raw.mp4" loop muted playsinline controls preload="none"></video>
+              <div class="clip-body">
+                <div>
+                  <div class="clip-title"><code>FPO++</code> · 100 ms Delay · <code>[0:16]</code></div>
+                  <div class="clip-note">
+                    <span class="lang-en">Unshifted 16-step chunk execution (Ep 3 sample: success; 100-ep group SR drops to 60%).</span>
+                    <span class="lang-zh">未移位执行全部 16 步（第 3 回合样本成功；100 回合整体成功率降至 60%）。</span>
+                  </div>
+                </div>
+                <span class="badge">Group SR: 60% (100 eps)</span>
               </div>
             </div>
-            <span class="badge badge-fail">FAIL · 58% SR</span>
-          </div>
-        </div>
 
-        <div class="clip-card">
-          <video src="assets/clips/track2b_lat100_aligned.mp4" autoplay loop muted playsinline controls preload="metadata"></video>
-          <div class="clip-body">
-            <div>
-              <div class="clip-title">
-                <span class="lang-en">100 ms Delay — Phase-Skip <code>[2:16]</code></span>
-                <span class="lang-zh">100 ms 通信延迟 — 零训练跳步 <code>[2:16]</code></span>
-              </div>
-              <div class="clip-note">
-                <span class="lang-en">Skipping 2 stale prefix steps restores synchronization with zero retraining.</span>
-                <span class="lang-zh">直接跳过前 2 步过期动作对齐执行相位，零训练成本恢复稳健合抱。</span>
+            <div class="clip-card">
+              <video src="assets/clips/track2b_lat100_aligned.mp4" loop muted playsinline controls preload="none"></video>
+              <div class="clip-body">
+                <div>
+                  <div class="clip-title"><code>FPO++</code> · 100 ms Delay · <code>[2:16]</code></div>
+                  <div class="clip-note">
+                    <span class="lang-en">Skips 2 stale prefix actions after chunk 1 (no retraining; matched <code>[0:14]</code> control is 51%).</span>
+                    <span class="lang-zh">首块后跳过前 2 步过期指令（无需重训；同周期 <code>[0:14]</code> 对照仅 51%）。</span>
+                  </div>
+                </div>
+                <span class="badge badge-hi">Group SR: 95% (DR: 97%)</span>
               </div>
             </div>
-            <span class="badge badge-pass">PASS · 95%–98% SR (0 GPU)</span>
-          </div>
-        </div>
 
-        <div class="clip-card">
-          <video src="assets/clips/track2b_dr_occ24_pass.mp4" autoplay loop muted playsinline controls preload="metadata"></video>
-          <div class="clip-body">
-            <div>
-              <div class="clip-title">
-                <span class="lang-en">Main-Camera 24×24 Occlusion (DR)</span>
-                <span class="lang-zh">主相机 24×24 遮挡 — 混合域随机化微调</span>
-              </div>
-              <div class="clip-note">
-                <span class="lang-en">Policy shifts visual reliance to bimanual wrist cameras when main view is blocked.</span>
-                <span class="lang-zh">微调后策略学会在第三人称主视角受阻时依赖双腕相机完成定位。</span>
+            <div class="clip-card">
+              <video src="assets/clips/track2b_dr_occ24_pass.mp4" loop muted playsinline controls preload="none"></video>
+              <div class="clip-body">
+                <div>
+                  <div class="clip-title"><code>DR FPO++</code> · 24×24 Main-Cam Patch</div>
+                  <div class="clip-note">
+                    <span class="lang-en">Domain-randomized fine-tuning lifts partial main-camera occlusion from 14% to 80%.</span>
+                    <span class="lang-zh">混合域随机化微调将主相机 24×24 局部遮挡成功率从 14% 提升至 80%。</span>
+                  </div>
+                </div>
+                <span class="badge badge-hi">Group SR: 80% (50 eps)</span>
               </div>
             </div>
-            <span class="badge badge-pass">PASS · 14% → 80% SR</span>
           </div>
-        </div>
-      </div>
 
-      <!-- Stress-Test Rollout Grid 2: Compound Occlusion + Low-Friction Slip -->
-      <h3 class="video-subhead">
-        <span class="lang-en">Compound Visual Occlusion + 0.3× Low-Friction Slip (4-Paradigm Comparison)</span>
-        <span class="lang-zh">主相机遮挡 + 0.3× 低摩擦打滑复合扰动（4 类视觉/触觉范式同场对比）</span>
-      </h3>
-      <p class="video-subdesc">
-        <span class="lang-en">Comparing pure-vision RL, asymmetric privileged tactile critic, visuo-tactile actor-critic, and cross-modal distilled vision student</span>
-        <span class="lang-zh">对比纯视觉 RL、仅训练时 Critic 见触觉、策略与 Critic 均见触觉、以及跨模态蒸馏纯视觉学生</span>
-      </p>
+          <p style="margin-top: 16px;">
+            <span class="lang-en"><strong>Combined Stress Regime</strong> (simultaneous <code>24×24</code> main-camera patch + <code>0.25×</code> low friction + <code>2.5×</code> lid mass, <code>H=16</code>, 50 episodes/policy):</span>
+            <span class="lang-zh"><strong>三项复合扰动工况</strong>（同时施加主相机 <code>24×24</code> 局部遮挡 + <code>0.25×</code> 低摩擦 + <code>2.5×</code> 盒盖质量，<code>H=16</code>，每组 50 回合）：</span>
+          </p>
 
-      <div class="clip-grid-4">
-        <div class="clip-card">
-          <video src="assets/clips/track7_armA_occ_slip.mp4" loop muted playsinline controls preload="metadata"></video>
-          <div class="clip-body">
-            <div>
-              <div class="clip-title">
-                <span class="lang-en">Vision-Only RL</span>
-                <span class="lang-zh">纯视觉在线 RL</span>
-              </div>
-              <div class="clip-note">
-                <span class="lang-en">Loses grasp feedback under simultaneous occlusion and low friction.</span>
-                <span class="lang-zh">视觉遮挡叠加接触面打滑时缺乏力反馈，成功率跌至 30%。</span>
+          <div class="clip-grid-4">
+            <div class="clip-card">
+              <video src="assets/clips/track7_armA_occ_slip.mp4" loop muted playsinline controls preload="none"></video>
+              <div class="clip-body">
+                <div>
+                  <div class="clip-title"><span class="lang-en">Vision &amp; Proprio RL</span><span class="lang-zh">视觉与本体 RL</span></div>
+                  <div class="clip-note"><span class="lang-en">7-shift mean: 61.1% (nominal 100%).</span><span class="lang-zh">7 项扰动均值 61.1%（标准 100%）。</span></div>
+                </div>
+                <span class="badge">Combined SR: 30%</span>
               </div>
             </div>
-            <span class="badge badge-fail">30.0% SR (61.1% Mean)</span>
-          </div>
-        </div>
 
-        <div class="clip-card">
-          <video src="assets/clips/track7_armB_occ_slip.mp4" loop muted playsinline controls preload="metadata"></video>
-          <div class="clip-body">
-            <div>
-              <div class="clip-title">
-                <span class="lang-en">Asymmetric Tactile Critic</span>
-                <span class="lang-zh">非对称特权触觉 Critic</span>
-              </div>
-              <div class="clip-note">
-                <span class="lang-en">Tactile+torque critic guides a pure-vision actor without deployment skins.</span>
-                <span class="lang-zh">仅训练时给 Critic 输入触觉与力矩，纯视觉部署即获最高综合均分。</span>
+            <div class="clip-card">
+              <video src="assets/clips/track7_armB_occ_slip.mp4" loop muted playsinline controls preload="none"></video>
+              <div class="clip-body">
+                <div>
+                  <div class="clip-title"><span class="lang-en">Critic-Only Contact</span><span class="lang-zh">仅 Critic 加入接触信息</span></div>
+                  <div class="clip-note"><span class="lang-en">7-shift mean: 67.1% (Ep 3 fails; 42/50 succeed).</span><span class="lang-zh">7 项均值 67.1%（第 3 局偶败，50 局成 42 局）。</span></div>
+                </div>
+                <span class="badge badge-hi">Combined SR: 84%</span>
               </div>
             </div>
-            <span class="badge badge-pass">84.0% SR (#1 · 67.1% Mean)</span>
-          </div>
-        </div>
 
-        <div class="clip-card">
-          <video src="assets/clips/track7_armC_occ_slip.mp4" loop muted playsinline controls preload="metadata"></video>
-          <div class="clip-body">
-            <div>
-              <div class="clip-title">
-                <span class="lang-en">Visuo-Tactile Policy</span>
-                <span class="lang-zh">视触觉残差融合策略</span>
-              </div>
-              <div class="clip-note">
-                <span class="lang-en">Zero-init tactile residual pathway excels on extreme 5× heavy payloads.</span>
-                <span class="lang-zh">零初始化触觉残差旁路直接参与闭环控制，5 倍重载下高达 88.0%。</span>
+            <div class="clip-card">
+              <video src="assets/clips/track7_armC_occ_slip.mp4" loop muted playsinline controls preload="none"></video>
+              <div class="clip-body">
+                <div>
+                  <div class="clip-title"><span class="lang-en">Actor-Critic Contact</span><span class="lang-zh">策略与 Critic 均加入</span></div>
+                  <div class="clip-note"><span class="lang-en">Zero-init residual branch; 88% on 5× mass.</span><span class="lang-zh">零初始化残差分支；5 倍重载下达 88%。</span></div>
+                </div>
+                <span class="badge badge-hi">Combined SR: 80%</span>
               </div>
             </div>
-            <span class="badge badge-pass">88.0% on 5× Heavy Mass</span>
-          </div>
-        </div>
 
-        <div class="clip-card">
-          <video src="assets/clips/track7_armD1_occ_slip.mp4" loop muted playsinline controls preload="metadata"></video>
-          <div class="clip-body">
-            <div>
-              <div class="clip-title">
-                <span class="lang-en">Distilled Vision Student</span>
-                <span class="lang-zh">跨模态蒸馏纯视觉学生</span>
-              </div>
-              <div class="clip-note">
-                <span class="lang-en">Retains 92%–96% of 3D tactile teacher robustness at 6.8× lower action jerk.</span>
-                <span class="lang-zh">由 300 条视触觉轨迹蒸馏为纯视觉策略，保留 96% 性能且抖动降 6.8 倍。</span>
+            <div class="clip-card">
+              <video src="assets/clips/track7_armD1_occ_slip.mp4" loop muted playsinline controls preload="none"></video>
+              <div class="clip-body">
+                <div>
+                  <div class="clip-title"><span class="lang-en">Distilled Student (No Touch)</span><span class="lang-zh">跨模态蒸馏无触觉学生</span></div>
+                  <div class="clip-note"><span class="lang-en">7-shift mean 63.1%; <code>||&Delta;&sup2;a||</code> 0.261.</span><span class="lang-zh">7 项均值 63.1%；动作二阶差分 0.261。</span></div>
+                </div>
+                <span class="badge">Combined SR: 72%</span>
               </div>
             </div>
-            <span class="badge badge-neutral">96% Retention · 6.8×↓ Jerk</span>
           </div>
         </div>
-      </div>
+      </details>
     </section>
 
-    <!-- Overview Table -->
-    <section class="section" id="overview">
-      <div class="section-eyebrow">
-        <span class="lang-en">Executive Summary</span>
-        <span class="lang-zh">研究主线总览</span>
-      </div>
-      <h2 class="section-title">
-        <span class="lang-en">Five Research Questions Across the Flow Policy Lifecycle</span>
-        <span class="lang-zh">围绕流匹配具身策略后训练与部署的五项核心实验</span>
-      </h2>
-      <p class="section-lead">
-        <span class="lang-en">Built upon the open-source <a href="https://github.com/amazon-far/fpo-control" target="_blank" rel="noopener"><code>amazon-far/fpo-control</code></a> framework on a single RTX 4090 (24 GB), this project investigates why flow-policy trust regions succeed or stall, how online RL reshapes multi-fingered coordination, and how to deploy smooth, high-frequency, sensor-practical controllers.</span>
-        <span class="lang-zh">本项目基于开源 <a href="https://github.com/amazon-far/fpo-control" target="_blank" rel="noopener"><code>amazon-far/fpo-control</code></a> 代码库在单张 RTX 4090 (24 GB) 上展开，系统回答生成式流策略微调稳定性、Sim2Real 延迟与遮挡鲁棒性、24 自由度灵巧手动作演化、去特权视触觉传感以及高频低抖动部署五个核心问题。</span>
-      </p>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th><span class="lang-en">Research Theme</span><span class="lang-zh">研究方向</span></th>
-              <th><span class="lang-en">Benchmarks</span><span class="lang-zh">实验平台与任务</span></th>
-              <th><span class="lang-en">Headline Empirical Results</span><span class="lang-zh">核心实测指标</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>1. <span class="lang-en">Online Flow RL &amp; Trust-Region Diagnostics</span><span class="lang-zh">单卡复现与信任域梯度诊断</span></strong></td>
-              <td><code>TwoArmBoxCleanup</code>, <code>TwoArmThreading</code>, IsaacLab <code>Go2</code>, <code>G1</code>, <code>Shadow Hand</code></td>
-              <td>
-                <span class="lang-en"><code>BoxCleanup</code> <strong>76.5% → 99.5%</strong> (16.7 GB VRAM); <code>Threading</code> <strong>92.5%</strong> vs. Vanilla FPO 68.0% &amp; ASPO 45.0%; <code>Shadow Hand</code> multimodal <code>Flow BC + ASPO</code> <strong>7.53 OOD (2.72× Gaussian PPO)</strong>.</span>
-                <span class="lang-zh"><code>BoxCleanup</code> <strong>76.5% → 99.5%</strong>（显存压至 16.7 GB）；<code>Threading</code> <strong>92.5%</strong>（优于 Vanilla FPO 68.0% 与 ASPO 45.0%）；<code>Shadow Hand</code> 多模态 BC 微调扰动均分达高斯 PPO 的 <strong>2.72 倍</strong>。</span>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>2. <span class="lang-en">Sim2Real Robustness, Latency Skip &amp; Grasp PCA</span><span class="lang-zh">Sim2Real 抗扰、延迟跳步与抓握分析</span></strong></td>
-              <td><code>TwoArmBoxCleanup</code> (24-DoF Bimanual Inspire Hands, 14 perturbations)</td>
-              <td>
-                <span class="lang-en">14-cond mean <strong>BC 42.1% → Clean RL 72.0% → DR-RL 78.6%</strong> (24px occlusion <strong>14% → 80%</strong>); zero-train <code>100 ms</code> skip <strong>95%–98%</strong> (<strong>+27.4%–29.0%</strong> over pure replanning); 12D sync <code>PC1</code> <strong>84.1% → 95.6%</strong> (<code>PC2 ↓ 7.5×</code>).</span>
-                <span class="lang-zh">14 项扰动均分 <strong>BC 42.1% → 标准 RL 72.0% → DR 微调 78.6%</strong>（主视角遮挡 <strong>14% → 80%</strong>）；<code>100 ms</code> 零训练跳步达 <strong>95%–98%</strong>（较同频重规划高 <strong>+27.4%–29.0%</strong>）；双手不同步分量 <code>PC2</code> 压降 <strong>7.5 倍</strong>。</span>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>3. <span class="lang-en">Visuo-Tactile RL &amp; Deployable Sensing</span><span class="lang-zh">视触觉 RL、跨模态蒸馏与去特权传感</span></strong></td>
-              <td><code>TwoArmBoxCleanup</code> (108D contact + 48D torque; 6 sensor tiers)</td>
-              <td>
-                <span class="lang-en">Asym. Tactile Critic <strong>67.1%</strong> (#1 mean; Visuo-Tactile <strong>88%</strong> on 5× mass); 3-seed Critic ablation <strong>52.9% → 74.6%</strong>; privilege-free <strong>72D Normal+Shear 70.4% &gt; 69.8%</strong> privileged oracle.</span>
-                <span class="lang-zh">非对称触觉 Critic 均分最高 <strong>67.1%</strong>（视触觉策略 5 倍重载达 <strong>88%</strong>）；3 种子同宽 Critic 消融 <strong>52.9% → 74.6%</strong>；去特权 <strong>72 维法/切向力达 70.4% &gt; 69.8%</strong>。</span>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>4. <span class="lang-en">Flow Pretraining &amp; BC Convergence Plasticity</span><span class="lang-zh">流策略预训练消融与 BC 收敛度可塑性</span></strong></td>
-              <td><code>PickPlaceCan</code> (7-DoF Panda, <code>1k</code> vs. <code>6k</code> BC → FPO++)</td>
-              <td>
-                <span class="lang-en">Endpoint <i>x</i><sub>0</sub> prediction <strong>96% / 96%</strong> (vs. velocity <i>u</i> 92% / 46%); 1D-UNet <strong>82.6%</strong> FiLM parameter bloat; converged <code>6k</code> BC reaches <strong>100.0% / 88.3%</strong> post-RL (vs. <code>1k</code> 86.7%–91.7% / 31.7%).</span>
-                <span class="lang-zh">预测终点动作 <i>x</i><sub>0</sub> 达 <strong>96% / 96%</strong>（消除速度场 <i>u</i> 随机采样掉点）；定位 1D-UNet <strong>82.6%</strong> 参数耗于 FiLM 层冗余；<code>6k</code> 充分收敛 BC 微调后达 <strong>100.0% / 88.3%</strong>。</span>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>5. <span class="lang-en">Test-Time Reranking vs. RL-to-BC Distillation</span><span class="lang-zh">推理时重排序评估与 RL-to-BC 高频蒸馏</span></strong></td>
-              <td><code>TwoArmBoxCleanup</code> &amp; <code>TwoArmThreading</code> (300 RL trajectories)</td>
-              <td>
-                <span class="lang-en"><i>Q</i>-Critic BoN reaches <strong>72.5%</strong> @ <i>N</i>=32 (+1 ms) but overoptimizes at <i>N</i>=64 (51.2%); RL-to-BC distillation lifts <code>H=8</code> closed-loop SR <strong>11% → 89.0%</strong>, cuts jerk <strong>9.3×</strong>, and hits <strong>76.7%</strong> @ 2-step ODE.</span>
-                <span class="lang-zh">扣木盒 <i>Q</i>-Critic 在 <i>N</i>=32 达 <strong>72.5%</strong> 但在 <i>N</i>=64 估值过拟合跌回 51.2%；穿针 RL-to-BC 蒸馏将高频 <code>H=8</code> 由 <strong>11% 提至 89.0%</strong>、抖动降 <strong>9.3 倍</strong>、2 步 ODE 达 <strong>76.7%</strong>。</span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Section 1 -->
+    <!-- Section 01 -->
     <section class="section" id="theme1">
-      <div class="section-eyebrow">
-        <span class="lang-en">Section 01 · Online RL &amp; Trust-Region Mechanics</span>
-        <span class="lang-zh">第一部分 · 流匹配在线强化学习与信任域机制</span>
+      <div class="eyebrow">
+        <span class="lang-en">01 &nbsp;/&nbsp; Online Fine-Tuning &amp; Trust-Region Diagnostics</span>
+        <span class="lang-zh">01 &nbsp;/&nbsp; 在线微调与信任域梯度诊断</span>
       </div>
       <h2 class="section-title">
-        <span class="lang-en">Single-GPU Reproduction &amp; Split-Advantage Gradient Diagnostics</span>
-        <span class="lang-zh">单卡等价复现、裁剪目标对比与正负优势梯度诊断</span>
+        <span class="lang-en">How Do Flow Trust-Region Objectives Behave Across Tasks and Priors?</span>
+        <span class="lang-zh">不同流匹配信任域目标在弱基座与强多模态基座下表现如何？</span>
       </h2>
 
-      <ul class="findings-list">
-        <li>
-          <span class="lang-en"><strong>Single-GPU 24 GB Equivalence (<code>16.7 GB</code> Peak VRAM):</strong> Official <code>TwoArmBoxCleanup</code> training uses 48 GB L40S GPUs (<code>30 envs × 1600 steps, grad_accum=1</code>), where 30 EGL camera workers alone consume <code>21.1 GB</code>. Rebalancing to <code>15 envs × 3200 steps, num_minibatches=24, grad_accum=3</code> preserves the exact <code>48,000</code> steps/iter and <code>375</code>-chunk minibatch within <code>16.7 GB</code> VRAM, lifting success from <strong>76.5% (153/200 BC) to 99.5% (199/200)</strong>.</span>
-          <span class="lang-zh"><strong>单卡 24 GB 等价训练（峰值显存压至 <code>16.7 GB</code>）：</strong> 原文使用 48 GB L40S（<code>30 env × 1600 steps, grad_accum=1</code>），仅 30 路并行相机渲染即占 <code>21.1 GB</code>。重配为 <code>15 env × 3200 steps, grad_accum=3</code> 后保持每轮 <code>48,000</code> 步与等效批大小完全一致，在双臂五指灵巧手 <code>TwoArmBoxCleanup</code> 上将成功率从基座 BC 的 <strong>76.5% (153/200) 提升至 99.5% (199/200)</strong>。</span>
-        </li>
-        <li>
-          <span class="lang-en"><strong>Why <code>FPO++</code> Outperforms <code>Vanilla FPO</code> &amp; <code>ASPO</code> on <code>TwoArmThreading</code> (200 Episodes/Model):</strong> Fine-tuning from <code>16.0%</code> (32/200) BC reaches <strong>92.5% with <code>FPO++</code></strong> vs. <strong>68.0% with <code>Vanilla FPO</code></strong> and <strong>45.0% with <code>ASPO</code></strong>. Per-action MSE averaging in <code>Vanilla FPO</code> triggers ratio spikes up to <code>10.46</code> (<code>90.6%</code> clip saturation) and <strong>4.4–5.5× larger actor gradients</strong> (<code>1.70</code> vs. <code>0.31</code>), causing mid-training collapse after <code>3.1M</code> steps, whereas <code>FPO++</code>'s per-sample Modified Huber + tight clipping bounds surrogate ratios within <code>[0.88, 1.30]</code>.</span>
-          <span class="lang-zh"><strong>双臂穿针（<code>TwoArmThreading</code>）三种信任域目标对比：</strong> 从 <code>16.0%</code> (32/200) BC 起步微调，<strong><code>FPO++</code> 达 92.5%</strong>，显著优于 <strong><code>Vanilla FPO</code> (68.0%)</strong> 与 <strong><code>ASPO</code> (45.0%)</strong>。<code>Vanilla FPO</code> 因动作均值指数放大产生高达 <code>10.46</code> 的似然比尖峰与 <strong>4.4–5.5 倍更新前梯度范数</strong>（<code>1.70</code> vs. <code>0.31</code>），中途剧烈崩跌；<code>FPO++</code> 借助修正 Huber 损失与逐样本裁剪将似然比稳在 <code>[0.88, 1.30]</code>。</span>
-        </li>
-      </ul>
-
-      <div class="callout">
-        <span class="lang-en"><strong>Compute-Conscious Split-Gradient Diagnosis (<code>ASPO</code> Early Stop @ 2.4M):</strong> Logging positive-advantage (<i>A<sub>t</sub></i> &gt; 0) and negative-advantage (<i>A<sub>t</sub></i> &le; 0) gradients separately shows that under &epsilon; = 0.01, <code>ASPO</code>'s quadratic penalty amplifies negative pullback gradients to <strong>3.06× (median; 3.89× mean)</strong> the positive gradient norm—shrinking parameter drift by 30% and stalling progress on weak BC priors. Once this structural stagnation was confirmed over 50 iterations (<code>0 → 2.4M</code> steps), <code>ASPO</code> was intentionally early-stopped to conserve single-GPU budget for downstream ablation suites.</span>
-        <span class="lang-zh"><strong>正负优势拆分梯度诊断与单卡算力配置说明（<code>ASPO</code> 在 2.4M 步提前终止）：</strong> 实时拆分统计“好动作”（<i>A<sub>t</sub></i> &gt; 0）与“坏动作”（<i>A<sub>t</sub></i> &le; 0）梯度后发现，在 &epsilon; = 0.01 下 <code>ASPO</code> 对坏样本的二次回拉梯度中位数达好样本的 <strong>3.06 倍</strong>（均值 3.89 倍），将参数探索距离压缩 30% 并导致策略停滞。在 <code>0 → 2.4M</code> 步（50 轮）充分锁定该梯度失衡机制后，主动提前终止该欠佳分支以节省单卡算力投入后续核心实验。</span>
-      </div>
+      <p class="prose">
+        <span class="lang-en">On sub-millimeter bimanual insertion (<code>TwoArmThreading</code>, starting from 16.0% pretrained BC at <code>H=16</code>), ranking reverses with training horizon: at <strong>2.4M steps</strong>, unconstrained MSE-ratio <code>Vanilla FPO</code> leads (<strong>73.0%</strong> vs <code>FPO++</code> 50.5% and <code>ASPO</code> 45.0% on independent 200-episode evaluations), but subsequently suffers mid-training oscillation and drops to <strong>68.0% at 7.2M steps</strong>, whereas per-sample Modified Huber <strong><code>FPO++</code> climbs monotonically to 92.5%</strong> (185/200 zero-noise; 52.5% vs 34.0% under random initial noise).</span>
+        <span class="lang-zh">在双臂精密穿针（<code>TwoArmThreading</code>，<code>H=16</code> 基座 BC 为 16.0%）中，算法排名随训练预算发生反转：在 <strong>240 万步</strong>独立 200 回合评测中，<code>Vanilla FPO</code> 曾以 <strong>73.0%</strong> 领先于 <code>FPO++</code>（50.5%）与 <code>ASPO</code>（45.0%）；但随后在中期发生剧烈震荡并在 <strong>720 万步回落至 68.0%</strong>，而采用逐样本修正 Huber 损失与紧裁剪的 <strong><code>FPO++</code> 稳步反超至 92.5%</strong>（185/200；随机初始噪声采样下为 52.5% vs 34.0%）。</span>
+      </p>
 
       <div class="figure-box">
         <img src="assets/figures/fig01_threading_rl_and_trust_region.svg" alt="TwoArmThreading Online RL and Trust-Region Gradient Diagnostics" loading="lazy">
         <div class="figcaption">
-          <span class="lang-en"><strong>Figure 1.</strong> (a) <code>TwoArmThreading</code> online RL progression (<code>FPO++</code> reaches 92.5% on 200-episode evaluation; <code>ASPO</code> early-stopped at 2.4M after stagnation diagnosis); (b) Pre-clip actor gradient norm over the matched 0–2.4M window (<code>4.4–5.5×</code> reduction vs. <code>Vanilla FPO</code>); (c) Median negative-to-positive gradient ratio (<code>3.06×</code> pullback drag in <code>ASPO</code>) and L2 policy drift.</span>
-          <span class="lang-zh"><strong>图 1：</strong> (a) 双臂穿针在线 RL 微调曲线与 200 局评测终点（<code>FPO++</code> 达 92.5%，<code>ASPO</code> 锁定停滞机理后在 2.4M 步提前终止）；(b) 同窗口（0–2.4M）更新前策略梯度范数对比（<code>FPO++</code> 降低 4.4–5.5 倍）；(c) 负/正优势梯度比与参数漂移距离（<code>ASPO</code> 负向回拉梯度达正向 3.06 倍）。</span>
+          <span class="lang-en"><strong>Figure 1.</strong> (a) <code>TwoArmThreading</code> training-log zero-noise evaluations (60 eps/point, EMA + faint raw trace) alongside independent 200-episode checkpoint evaluations (<code>○</code>; <code>ASPO</code> run ends at 2.4M steps); (b) Pre-clip actor gradient norm (over matched iterations 2–50, means are 0.31 for <code>FPO++</code>, 1.70 for <code>Vanilla FPO</code> [5.5×], and 0.66 for <code>ASPO</code>); (c) Median negative-to-positive advantage gradient norm ratio (3.07× in <code>ASPO</code>) and L2 parameter drift at 2.4M.</span>
+          <span class="lang-zh"><strong>图 1：</strong> (a) 双臂穿针训练日志零噪声评测轨迹（每点 60 回合，EMA 曲线 + 淡色原始折线，未向终点强拉）及独立 200 回合检查点评测（<code>○</code> 标记；<code>ASPO</code> 记录止于 240 万步）；(b) 裁剪前策略梯度范数（对齐第 2–50 轮均值分别为 <code>FPO++</code> 0.31、<code>Vanilla FPO</code> 1.70 [5.5 倍]、<code>ASPO</code> 0.66）；(c) 240 万步窗口内负/正优势梯度范数比中位数（<code>ASPO</code> 为 3.07 倍）与参数 L2 漂移。</span>
         </div>
       </div>
 
-      <ul class="findings-list">
-        <li>
-          <span class="lang-en"><strong>Scaling to IsaacLab (<code>4,096</code> Envs) &amp; the Double-Edged Role of <code>ASPO</code> on 20-DoF <code>Shadow Hand</code>:</strong> On <code>Unitree-Go2</code> (<code>39.4k steps/s</code>; <code>Unitree-G1</code> reaches <code>25.47</code>), tightening &epsilon;: 0.05 &rarr; 0.01 collapses scratch <code>ASPO</code> return by <code>-76%</code> (<code>36.10 → 8.54</code>), where <code>FPO++</code> achieves <strong>2.71× higher return (<code>23.18</code>)</strong>. On 24-DoF (20-actuated) <code>Shadow Hand</code> cube reorientation—after resolving shared global gradient-clip critic starvation via <code>value_loss_coef = 1e-3</code>—unconstrained <code>Gaussian PPO</code> wins from scratch (<code>26.0</code> rotations @ 163.8M steps), <strong>but collapses under fine-tuning from a 2-expert multimodal BC dataset (<code>14.45 → 7.64</code> std, <code>2.77</code> 6-perturbation mean)</strong>. In contrast, <strong><code>Flow BC → FPO-ASPO (ε=0.01)</code> leads all 7/7 regimes (<code>16.18</code> std, <code>7.53</code> perturbation mean — 2.72× Gaussian PPO)</strong>: <code>ASPO</code>'s strong pullback stalls scratch/weak priors, yet acts as a natural anti-forgetting regularizer when initialized from a strong multimodal BC prior.</span>
-          <span class="lang-zh"><strong>IsaacLab 4,096 并行迁移与 <code>Shadow Hand</code> 上 <code>ASPO</code> 的双刃剑效应：</strong> 在 <code>Unitree-Go2</code> 从零训练中收紧 &epsilon;=0.01 会使 <code>ASPO</code> 回报骤降 76%（<code>FPO++</code> 达其 <strong>2.71 倍</strong>；<code>G1</code> 达 <code>25.47</code>）。在 20 主动自由度 <code>Shadow Hand</code> 掌内转魔方中（通过 <code>value_loss_coef = 1e-3</code> 消除全局梯度裁剪下的价值损失压制），从零训练 1.64 亿步高斯 PPO 最优（<code>26.0</code> 次）；但从<strong>双专家混合多模态 BC（20 万条轨迹，约 14 次基座）</strong>微调并置于标准 + 6 项物理扰动测试时，<strong><code>Gaussian BC → PPO</code> 严重遗忘（标准跌至 <code>7.64</code>，扰动均值仅 <code>2.77</code>）</strong>，而 <strong><code>Flow BC → FPO-ASPO (ε=0.01)</code> 包揽全部 7 项第一（标准 <code>16.18</code>，扰动均值 <code>7.53</code>，达前者 2.72 倍）</strong>——揭示强回拉在弱基座下阻碍探索，但在强多模态基座下恰能防遗忘。</span>
-        </li>
-      </ul>
+      <details>
+        <summary>
+          <span class="lang-en">Checkpoint Evaluation Table (2.4M vs. 7.2M) &amp; Gradient Diagnostics Breakdown</span>
+          <span class="lang-zh">展开 2.4M / 7.2M 独立 200 回合评测对比表与代理比率 / 梯度诊断细节</span>
+        </summary>
+        <div class="details-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th><span class="lang-en">Policy (<code>TwoArmThreading</code>, 200 Eps)</span><span class="lang-zh">策略（双臂穿针，每格 200 回合）</span></th>
+                  <th>2.4M · Zero</th>
+                  <th>2.4M · Random</th>
+                  <th>7.2M · Zero</th>
+                  <th>7.2M · Random</th>
+                  <th><code>||g||<sub>2</sub></code> (Iter 2–50)</th>
+                  <th>Median <code>||g-|| / ||g+||</code></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Pretrained Flow-BC (<code>H=16</code> / <code>H=8</code>)</td>
+                  <td colspan="2" style="text-align:center;">16.0% zero / 5.0% rand (<code>H=8</code>: 24.5% / 12.0%)</td>
+                  <td colspan="2" style="text-align:center;">—</td>
+                  <td>—</td>
+                  <td>—</td>
+                </tr>
+                <tr class="hl">
+                  <td>FPO++ (Per-Sample Modified Huber)</td>
+                  <td>50.5%</td>
+                  <td>25.0%</td>
+                  <td>92.5% &plusmn;1.9%</td>
+                  <td>52.5% &plusmn;3.5%</td>
+                  <td>0.308</td>
+                  <td>0.95×</td>
+                </tr>
+                <tr>
+                  <td>Vanilla FPO (Per-Action MSE)</td>
+                  <td>73.0%</td>
+                  <td>33.0%</td>
+                  <td>68.0% &plusmn;3.3%</td>
+                  <td>34.0% &plusmn;3.3%</td>
+                  <td>1.697 (5.5×)</td>
+                  <td>2.19×</td>
+                </tr>
+                <tr>
+                  <td>FPO-ASPO (Asymmetric PPO/SPO)</td>
+                  <td>45.0%</td>
+                  <td>16.0%</td>
+                  <td><span class="lang-en">Not run</span><span class="lang-zh">止于 2.4M</span></td>
+                  <td><span class="lang-en">Not run</span><span class="lang-zh">止于 2.4M</span></td>
+                  <td>0.661 (2.1×)</td>
+                  <td>3.07×</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <span class="lang-en"><strong>Diagnostic Scope:</strong> Split-advantage gradient norms are logged on the first minibatch of the final epoch per iteration. In <code>Vanilla FPO</code>, averaging squared CFM errors before exponentiation coincides with heavy-tailed ratio spikes (logged window max 10.46, 90.6% clip fraction) and 5.5× larger pre-clip actor gradient norms, whereas <code>FPO++</code> (Modified Huber &delta;=0.1 + per-sample clipping) keeps logged ratios within <code>[0.888, 1.297]</code>. In <code>ASPO</code> (&epsilon;<sub>spo</sub>=0.01), negative-advantage gradient norms are 3.07× (median) larger than positive-advantage norms, coinciding with 30% smaller L2 parameter drift from the weak BC initialization (1.54 vs 2.18).</span>
+            <span class="lang-zh"><strong>诊断口径说明：</strong> 正/负优势拆分梯度取每轮末尾 epoch 的首个小批次统计。<code>Vanilla FPO</code> 在取指数前对动作均方误差求均值，日志中观测到极端代理比率尖峰（最大值 10.46，裁剪触发率 90.6%）及 5.5 倍的裁剪前梯度范数；<code>FPO++</code>（修正 Huber &delta;=0.1 与逐样本裁剪）在日志中的代理比率范围保持在 <code>[0.888, 1.297]</code>。<code>ASPO</code>（&epsilon;<sub>spo</sub>=0.01）中负优势样本梯度范数中位数为正优势的 3.07 倍，同时参数相对弱 BC 起点的 L2 漂移缩小约 30%（1.54 vs 2.18）。</span>
+          </p>
+        </div>
+      </details>
+
+      <h3 class="subsection-title" id="shadow">
+        <span class="lang-en">20-Actuated-DoF Shadow Hand In-Hand Cube Rotation &amp; Legged Locomotion</span>
+        <span class="lang-zh">Shadow Hand 掌内旋转方块（BC 后微调对比）与足式控制对照</span>
+      </h3>
+      <p class="prose">
+        <span class="lang-en">On 24-DoF (20-actuated) <code>Shadow Hand</code> in-hand cube rotation—trained on <strong>200,000 state transitions</strong> pooled from two distinct expert policies (using <code>value_loss_coef = 1e-3</code> to prevent value-loss spikes from starving actor updates under shared gradient clipping)—starting from the <strong>same <code>Flow BC</code> checkpoint</strong> (14.52 nominal, 6.62 mean goals/episode across 6 physical perturbations) with &epsilon;=0.01, <strong><code>Flow BC → FPO-ASPO</code> improves 6-shift robustness to 7.53</strong> (16.18 nominal), whereas <code>Flow BC → FPO++</code> dips to 6.16 (15.08 nominal) and <code>Gaussian BC → PPO</code> degrades sharply from 14.76 / 6.95 to <strong>7.64 / 2.77</strong>.</span>
+        <span class="lang-zh">在 24 自由度（20 主动驱动）<code>Shadow Hand</code> 掌内旋转方块任务中（采集双专家混合 <strong>20 万条状态转移</strong>训练 BC 基座，并将 <code>value_loss_coef</code> 设为 <code>1e-3</code> 以避免共享梯度裁剪下价值损失压制策略更新）：从<strong>同一 <code>Flow BC</code> 检查点</strong>（标准环境 14.52、6 项物理扰动平均每回合达成目标 6.62 次）出发且取 &epsilon;=0.01 时，<strong><code>Flow BC → FPO-ASPO</code> 将 6 项扰动均值提升至 7.53 次</strong>（标准 16.18），优于同基座的 <code>Flow BC → FPO++</code>（6.16，标准 15.08）；而 <code>Gaussian BC → PPO</code> 则从 14.76 / 6.95 退化至 <strong>7.64 / 2.77</strong>。</span>
+      </p>
 
       <div class="figure-box">
         <img src="assets/figures/fig02_isaaclab_locomotion_and_shadow_hand.svg" alt="IsaacLab Go2 Stiffness and 20-DoF Shadow Hand BC to RL" loading="lazy">
         <div class="figcaption">
-          <span class="lang-en"><strong>Figure 2.</strong> (a) IsaacLab <code>Unitree-Go2</code> trust-region stiffness check (<code>FPO++</code> achieves 2.71× <code>ASPO</code> return at &epsilon;=0.01); (b) 20-DoF <code>Shadow Hand</code> multimodal BC→RL fine-tuning curves (<code>Flow BC + ASPO</code> climbs cleanly while <code>Gaussian BC + PPO</code> forgets); (c) Standard and 6-perturbation OOD consecutive rotations (~280k evaluation episodes).</span>
-          <span class="lang-zh"><strong>图 2：</strong> (a) IsaacLab <code>Go2</code> 在不同裁剪阈值下的回报对比（&epsilon;=0.01 时 <code>FPO++</code> 为 <code>ASPO</code> 的 2.71 倍）；(b) 20 自由度 <code>Shadow Hand</code> 多模态 BC 在线微调曲线；(c) 标准环境与 6 项物理扰动（重块、轻块、低摩擦、高阻尼、延迟、复合扰动）连续成功旋转次数对比。</span>
+          <span class="lang-en"><strong>Figure 2.</strong> (a) Isaac Lab <code>Unitree-Go2</code> (4,096 parallel envs): tightening &epsilon; from 0.05 to 0.01 lowers iteration-600 return from 39.31 to 23.18 for <code>FPO++</code> and from 36.10 to 8.54 for <code>ASPO</code>; (b) <code>Shadow Hand</code> BC→RL training EMA (65.5M steps); (c) Nominal and 6-shift mean goals reached per episode (steps with reward &gt; 100) across BC-initialized methods.</span>
+          <span class="lang-zh"><strong>图 2：</strong> (a) Isaac Lab <code>Unitree-Go2</code>（4,096 并行环境）：将裁剪阈值 &epsilon; 从 0.05 收紧至 0.01 时，第 600 轮回报在 <code>FPO++</code> 下由 39.31 降至 23.18，在 <code>ASPO</code> 下由 36.10 骤降至 8.54；(b) <code>Shadow Hand</code> BC 后在线微调训练曲线（6,550 万步）；(c) 各 BC 初始化方案在标准环境与 6 项物理扰动下的每回合目标达成次数（单步奖励 &gt; 100 计数）。</span>
         </div>
+      </div>
+
+      <details>
+        <summary>
+          <span class="lang-en">Shadow Hand BC-Initialized Table &amp; Separate From-Scratch Training Budget Note</span>
+          <span class="lang-zh">展开 Shadow Hand 评测表及从零训练（不同步数预算）对照说明</span>
+        </summary>
+        <div class="details-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th><span class="lang-en">BC-Initialized Method (65.5M RL Steps)</span><span class="lang-zh">BC 初始化微调方案（6,550 万环境步）</span></th>
+                  <th><span class="lang-en">Nominal (Goals/Ep)</span><span class="lang-zh">标准环境（次/回合）</span></th>
+                  <th><span class="lang-en">6-Shift Mean</span><span class="lang-zh">6 项扰动均值</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Gaussian BC</td><td>14.76</td><td>6.95</td></tr>
+                <tr><td>Gaussian BC → PPO</td><td>7.64</td><td>2.77</td></tr>
+                <tr><td>Flow BC</td><td>14.52</td><td>6.62</td></tr>
+                <tr><td>Flow BC → FPO++ (&epsilon; = 0.01)</td><td>15.08</td><td>6.16</td></tr>
+                <tr class="hl"><td>Flow BC → FPO-ASPO (&epsilon; = 0.01)</td><td>16.18</td><td>7.53</td></tr>
+                <tr><td>Flow BC → FPO-ASPO (&epsilon; = 0.05)</td><td>11.63</td><td>4.55</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <span class="lang-en"><strong>Metric &amp; Separate Scratch Budget:</strong> Each score counts steps with reward &gt; 100 per completed episode across nominal, mass ×2, mass ×0.5, friction ×0.4, damping ×2, 1-step action delay, and combined perturbations. In a separate from-scratch experiment using a 2.5× larger budget (163.8M steps, unimodal exploration without expert constraints), diagonal Gaussian PPO reached 25.71–26.00 nominal and 12.53–12.61 across the 6 shifts (vs scratch <code>FPO++</code> 16.25 / 6.95 and scratch <code>ASPO</code> 12.44 / 5.87).</span>
+            <span class="lang-zh"><strong>指标定义与从零训练预算边界：</strong> 计分统计每完成回合内单步奖励超过 100 的次数（姿态目标达成代理指标），6 项扰动含质量 ×2、×0.5、摩擦 ×0.4、阻尼 ×2、1 步延迟及复合扰动。在另一组训练预算大 2.5 倍（1.638 亿环境步、无多模态专家分布约束）的从零训练实验中，高斯 PPO 达到标准 25.71–26.00 次、6 项均值 12.53–12.61 次（从零 <code>FPO++</code> 为 16.25 / 6.95，从零 <code>ASPO</code> 为 12.44 / 5.87），因预算与设定不同分开比较。</span>
+          </p>
+        </div>
+      </details>
+
+      <div class="sources">
+        <span class="src-lbl"><span class="lang-en">Data &amp; Code:</span><span class="lang-zh">数据与代码：</span></span>
+        <a href="https://github.com/Julien5451/DexFlow-RL/blob/main/results/track1_threading_eval200/track1_eval200_results.csv" target="_blank" rel="noopener">Threading 200-Ep CSV ↗</a>
+        <a href="https://github.com/Julien5451/DexFlow-RL/blob/main/extensions/finetune_online_rl_diag.py" target="_blank" rel="noopener">Split-Grad Trainer ↗</a>
+        <a href="https://github.com/Julien5451/DexFlow-RL/blob/main/results/track8_shadow_hand/partC_robustness/track8_robustness_results.csv" target="_blank" rel="noopener">Shadow Hand CSV ↗</a>
+        <a href="https://github.com/Julien5451/DexFlow-RL/blob/main/extensions/track8_eval_robustness.py" target="_blank" rel="noopener">Rotation Metric Code ↗</a>
       </div>
     </section>
 
-    <!-- Section 2 -->
+    <!-- Section 02 -->
     <section class="section" id="theme2">
-      <div class="section-eyebrow">
-        <span class="lang-en">Section 02 · Sim2Real Robustness &amp; Dexterous Kinematics</span>
-        <span class="lang-zh">第二部分 · Sim2Real 抗扰动、延迟跳步补偿与灵巧手抓握分析</span>
+      <div class="eyebrow">
+        <span class="lang-en">02 &nbsp;/&nbsp; Simulated Perturbations, Latency Offset &amp; Grasp Kinematics</span>
+        <span class="lang-zh">02 &nbsp;/&nbsp; 仿真扰动鲁棒性、延迟对齐与灵巧手抓握行为</span>
       </div>
       <h2 class="section-title">
-        <span class="lang-en">14-Perturbation Recovery, Zero-Training Latency Alignment &amp; 24-DoF Grasp PCA</span>
-        <span class="lang-zh">14 项仿真扰动恢复、动作块跳步相位解耦与 24 自由度协同动作 PCA</span>
+        <span class="lang-en">Can Domain Randomization and Fixed-Length Action Offset Mitigate Occlusion and Delay?</span>
+        <span class="lang-zh">相机局部遮挡或通信延迟下，域随机化与等长动作偏移分别解决什么问题？</span>
       </h2>
 
       <ul class="findings-list">
-        <li>
-          <span class="lang-en"><strong>14-Condition Perturbation Audit &amp; Multi-View Domain Randomization:</strong> Testing across friction (<code>0.2×</code>), lid mass (<code>5.0×</code>), arm/hand stiffness <i>K<sub>p</sub></i> (<code>0.5× / 1.3×</code>), actuator lag, <code>50 / 100 ms</code> delay, proprioceptive noise + bias, and main/wrist camera occlusion reveals that clean-sim <code>FPO++</code> handles heavy/slippery dynamics well (<code>66%</code> vs. BC <code>6%</code> on 5× mass) but drops to <strong>14.0% under <code>24×24</code> main-camera occlusion</strong> and <strong>58.0% under <code>100 ms</code> latency</strong>. Fine-tuning with <code>20%</code> nominal + <code>80%</code> compound DR lifts the 14-condition mean from <strong>42.1% (BC) / 72.0% (clean FPO++) to 78.6%</strong>, recovering main-camera occlusion from <strong>14.0% → 80.0%</strong> via bimanual wrist-camera reliance.</span>
-          <span class="lang-zh"><strong>14 项现实扰动评测与混合域随机化微调：</strong> 涵盖摩擦缩放（<code>0.2×</code>）、质量放大（<code>5.0×</code>）、刚度 <i>K<sub>p</sub></i> 失配、一阶执行器滞后、通信延迟、本体噪声+零偏及多视角遮挡/丢帧。标准 <code>FPO++</code> 抗变重/变滑显著优于 BC，但极怕<strong>主相机局部遮挡（14.0%）</strong>与 <strong>100 ms 延迟（58.0%）</strong>。按 20% 标准 + 80% 复合扰动微调后，14 项均分由 <strong>42.1% (BC) / 72.0% 提升至 78.6%</strong>，主视角遮挡由 <strong>14.0% 跃升至 80.0%</strong>。</span>
+        <li id="dr">
+          <span class="lang-en"><strong>14-Condition Perturbation Audit &amp; DR Fine-Tuning Concentration:</strong> Across 14 simulated evaluation conditions on <code>TwoArmBoxCleanup</code> (50 eps/cell), online RL lifts the equal-weighted mean from <strong>42.1% (BC, <code>H=8</code>) to 72.0% (clean <code>FPO++</code>, <code>H=16</code>)</strong>, and continuing 720k steps with 20% nominal + 80% mixed perturbations (frozen ViT) reaches <strong>78.6%</strong>. Decomposing the net gain shows <strong>24×24 main-camera patch occlusion rises from 14% → 80%</strong> (accounting for ~72% of the net increase; the remaining 13 conditions improve by +2.0 percentage points on average, while full main-camera blackout remains 0% and wrist patch 34%).</span>
+          <span class="lang-zh"><strong>14 项仿真评测条件与 DR 收益分布：</strong> 在双臂扣盒 14 项评测条件（每格 50 回合）中，标准在线 RL 将等权均值从 <strong>42.1%（BC，<code>H=8</code>）提升至 72.0%（<code>FPO++</code>，<code>H=16</code>）</strong>；继续按 20% 标准环境 + 80% 混合扰动（冻结 ViT）微调 72 万步后升至 <strong>78.6%</strong>。拆解净增幅可见收益高度集中于<strong>主相机 24×24 局部遮挡（14% → 80%</strong>，占总净增幅约 72%；剔除该项后其余 13 项平均改善 2.0 个百分点，主相机整帧丢失仍为 0%，腕相机局部遮挡维持 34%）。</span>
         </li>
-        <li>
-          <span class="lang-en"><strong>Decoupling Phase Alignment from Replanning Frequency (<code>6,000</code> Episodes):</strong> Skipping &delta;=2 stale prefix steps (<code>[2:16]</code>) restores <code>100 ms</code> delayed execution from <strong>58%–61% to 95%–98%</strong> with zero retraining. Controlled comparison against period-matched unshifted execution <code>[0:14]</code> across 6 latency regimes confirms that pure replanning frequency degrades SR in 9/10 delayed pairs (<code>-2.6% / -9.6%</code>), whereas phase-aligned skipping <code>[2:16]</code> wins 10/10 pairs by <strong>+27.4% to +29.0%</strong> on average—holding <strong>86.0%–89.0%</strong> even under <code>100 ms</code> delay + jitter + <code>15%</code> camera frame drop.</span>
-          <span class="lang-zh"><strong>零训练跳步补偿与重规划频率严格解耦（6,000 局对照）：</strong> 在 <code>100 ms</code> 延迟下跳过动作块前 2 步执行 <code>[2:16]</code>，零训练即可将成功率从 <strong>58%–61% 拉回 95%–98%</strong>。与同重规划周期的未移位对照 <code>[0:14]</code> 在 6 种延迟工况下对比证明：纯提频在 9/10 组延迟下反跌，而相位对齐跳步 <code>[2:16]</code> 10/10 组全面胜出（平均净增 <strong>+27.4%–29.0%</strong>），在 <code>100 ms</code> 延迟 + 抖动 + 15% 丢帧下仍达 <strong>86.0%–89.0%</strong>。</span>
+        <li id="lag">
+          <span class="lang-en"><strong>Fixed-Length Action-Offset Decoupling Under Control Delay (6,000 Episodes):</strong> At 20 Hz control, <code>100 ms</code> equals 2 steps (1 observation + 1 actuation delay). After executing the first 16-step chunk, comparing <strong><code>[0:14]</code></strong> (first 14 actions) against <strong><code>[2:16]</code></strong> (skipping 2 stale prefix actions, last 14 actions) holds replanning period identical at 14 steps with <strong>no retraining</strong> (100 eps/cell): at <code>100 ms</code> delay, <code>[0:14] → [2:16]</code> jumps from <strong>60% → 97%</strong> on DR (<code>[0:16]</code> raw is 61%) and <strong>51% → 95%</strong> on <code>FPO++</code> (raw 60%), averaging <strong>+27.4 / +29.0 percentage points</strong> across all 5 delayed conditions (<strong>86% / 89%</strong> under 100 ms + 25% +1-step jitter + 15% frame hold; at <code>0 ms</code> delay, skipping 2 steps lowers DR from 99% → 90%).</span>
+          <span class="lang-zh"><strong>固定执行长度检验跳步偏移与重规划周期（6,000 回合独立评测）：</strong> 在 20 Hz 控制下，<code>100 ms</code> 对应观测与执行各延迟 1 步（共 2 步）。首块完整执行后，对比每次执行前 14 步 <strong><code>[0:14]</code></strong> 与跳过前 2 步执行后 14 步 <strong><code>[2:16]</code></strong>，两者重规划周期严格一致且<strong>无需额外训练</strong>（每格 100 回合）：在 <code>100 ms</code> 延迟下，DR 策略由 <code>[0:14]</code> 的 <strong>60% 升至 97%</strong>（未切片 <code>[0:16]</code> 为 61%），<code>FPO++</code> 由 <strong>51% 升至 95%</strong>（<code>[0:16]</code> 为 60%）；在全部 5 类含延迟工况下 <code>[2:16]</code> 较 <code>[0:14]</code> 平均高出 <strong>27.4 与 29.0 个百分点</strong>（100 ms + 抖动 + 15% 沿用上一帧下达 <strong>86% / 89%</strong>；而在 <code>0 ms</code> 无延迟反事实对照下跳步会使 DR 由 99% 降至 90%）。</span>
         </li>
       </ul>
 
       <div class="figure-box">
-        <img src="assets/figures/fig03_sim2real_robustness_and_latency.svg" alt="Sim2Real 14-Condition Recovery and Action-Chunk Latency Decoupling" loading="lazy">
+        <img src="assets/figures/fig03_sim2real_robustness_and_latency.svg" alt="BoxCleanup Simulated Perturbations and Fixed-Length Latency Offset" loading="lazy">
         <div class="figcaption">
-          <span class="lang-en"><strong>Figure 3.</strong> (a) Sim2Real perturbation recovery across representative physical/visual bottlenecks and 14-condition mean; (b) 6,000-episode decoupling of raw execution <code>[0:16]</code>, higher replanning frequency alone <code>[0:14]</code>, and phase-aligned prefix skipping <code>[2:16]</code> across 6 delay/jitter/frame-drop regimes.</span>
-          <span class="lang-zh"><strong>图 3：</strong> (a) 典型物理/视觉扰动与 14 项总均分对比；(b) 6 种延迟/抖动/丢帧工况下原始执行 <code>[0:16]</code>、同周期纯提频 <code>[0:14]</code> 与相位对齐跳步 <code>[2:16]</code> 的 6,000 局解耦实验。</span>
+          <span class="lang-en"><strong>Figure 3.</strong> (a) <code>TwoArmBoxCleanup</code> representative simulated perturbations and 14-condition equal mean (50 eps/cell: BC 42.1% → Clean <code>FPO++</code> 72.0% → DR <code>latest</code> 78.6%); (b) Independent 100-ep/cell latency decoupling on the DR policy comparing raw <code>[0:16]</code>, matched-period <code>[0:14]</code>, and offset-aligned <code>[2:16]</code>.</span>
+          <span class="lang-zh"><strong>图 3：</strong> (a) 双臂扣盒代表性仿真扰动与 14 项等权均值（每格 50 回合：BC 42.1% → 标准 <code>FPO++</code> 72.0% → DR 末次检查点 78.6%）；(b) DR 策略在每格 100 回合独立延迟评测中原始 <code>[0:16]</code>、等长同频 <code>[0:14]</code> 与跳步偏移 <code>[2:16]</code> 的对比。</span>
         </div>
       </div>
 
-      <ul class="findings-list">
-        <li>
-          <span class="lang-en"><strong>How Online RL Reshapes 24-DoF Bimanual Grasp Behavior:</strong> Profiling 50 rollouts each of Pretrained BC (<code>86%</code> SR, <code>242.9</code> steps) and <code>FPO++</code> (<code>98%</code> SR, <code>192.9</code> steps) across approach, contact, and lift phases shows deeper wrist descent (<strong>-2.4 cm</strong>, <code>0.909 → 0.885 m</code>), tighter 4-finger flexion (<strong>+26.4%</strong>, <code>0.485 → 0.613 rad</code>), and wider inter-wrist clearance (<strong>+3.2 cm</strong>, <code>0.327 → 0.359 m</code>). PCA over 12D finger actions reveals synchronous closure <code>PC1</code> rising from <strong>84.1% → 95.6%</strong> at only a <strong>0.71°</strong> angle shift (denoising without unnatural postures), while left-right desynchronization <code>PC2</code> drops <strong>7.5× (14.3% → 1.9%)</strong>.</span>
-          <span class="lang-zh"><strong>RL 微调前后的 24 自由度灵巧手抓握运动学与 PCA 协同分析：</strong> 对比 BC 与 <code>FPO++</code> 各 50 局全关节轨迹发现，微调后手腕最低下探加深 <strong>2.4 cm</strong>（<code>0.909 → 0.885 m</code>）、四指闭合峰值加深 <strong>+26.4%</strong>（<code>0.485 → 0.613 rad</code>）、最小手腕间距放宽 <strong>+3.2 cm</strong> 减少干涉；双手 12 维动作第 1 主成分（同步合抱）占比由 <strong>84.1% 升至 95.6%</strong> 且主方向夹角仅 <strong>0.71°</strong>，而代表左右手一前一后不同步的第 2 主成分从 <strong>14.3% 压低至 1.9%（降低 7.5 倍）</strong>。</span>
-        </li>
-      </ul>
+      <details>
+        <summary>
+          <span class="lang-en">Full 14-Condition Perturbation Table (Both DR Checkpoints) &amp; 6-Regime × 5-Slice Latency Table</span>
+          <span class="lang-zh">展开完整 14 项扰动明细表（含两个 DR 检查点）与 6 工况 × 5 切片完整延迟表</span>
+        </summary>
+        <div class="details-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th><span class="lang-en">Simulated Condition (50 Eps/Cell)</span><span class="lang-zh">仿真评测条件（每格 50 回合）</span></th>
+                  <th>BC (<code>H=8</code>)</th>
+                  <th>Clean FPO++ (<code>H=16</code>)</th>
+                  <th>DR <code>latest</code></th>
+                  <th>DR <code>best</code></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="lang-en">Nominal</span><span class="lang-zh">标准环境</span></td><td>70%</td><td>100%</td><td>98%</td><td>100%</td></tr>
+                <tr><td><span class="lang-en">Friction ×0.2</span><span class="lang-zh">摩擦系数 ×0.2</span></td><td>66%</td><td>98%</td><td>100%</td><td>100%</td></tr>
+                <tr><td><span class="lang-en">Lid Mass ×5.0</span><span class="lang-zh">盒盖质量 ×5.0</span></td><td>6%</td><td>66%</td><td>70%</td><td>86%</td></tr>
+                <tr><td><span class="lang-en">Stiffness Kp ×0.5</span><span class="lang-zh">控制器刚度 Kp ×0.5</span></td><td>14%</td><td>88%</td><td>88%</td><td>94%</td></tr>
+                <tr><td><span class="lang-en">Stiffness Kp ×1.3</span><span class="lang-zh">控制器刚度 Kp ×1.3</span></td><td>28%</td><td>100%</td><td>100%</td><td>100%</td></tr>
+                <tr><td><span class="lang-en">1st-Order Motor Lag (&alpha;=0.5)</span><span class="lang-zh">一阶电机滞后 (&alpha;=0.5)</span></td><td>72%</td><td>84%</td><td>90%</td><td>84%</td></tr>
+                <tr><td><span class="lang-en">Proprioception Noise + Bias</span><span class="lang-zh">本体噪声与回合零偏</span></td><td>68%</td><td>92%</td><td>98%</td><td>100%</td></tr>
+                <tr><td><span class="lang-en">50 ms Raw / Skip-1</span><span class="lang-zh">50 ms 原始 / 跳 1 步</span></td><td>68% / 70%</td><td>82% / 92%</td><td>86% / 98%</td><td>86% / 100%</td></tr>
+                <tr><td><span class="lang-en">100 ms Raw / Skip-2</span><span class="lang-zh">100 ms 原始 / 跳 2 步</span></td><td>74% / 48%</td><td>58% / 98%</td><td>62% / 96%</td><td>60% / 94%</td></tr>
+                <tr class="hl"><td><span class="lang-en">Main-Camera 24×24 Patch</span><span class="lang-zh">主相机 24×24 局部遮挡</span></td><td>2%</td><td>14%</td><td>80%</td><td>30%</td></tr>
+                <tr><td><span class="lang-en">Main Blackout / Wrist 24×24 Patch</span><span class="lang-zh">主相机整帧丢失 / 腕相机遮挡</span></td><td>0% / 4%</td><td>2% / 34%</td><td>0% / 34%</td><td>0% / 28%</td></tr>
+                <tr class="hl"><td><span class="lang-en">14-Condition Equal Mean</span><span class="lang-zh">14 项条件等权平均</span></td><td>42.1%</td><td>72.0%</td><td>78.6%</td><td>75.9%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap" style="margin-top: 14px;">
+            <table>
+              <thead>
+                <tr>
+                  <th><span class="lang-en">Latency Regime (100 Eps/Cell)</span><span class="lang-zh">延迟工况（每格 100 回合）</span></th>
+                  <th>Policy</th>
+                  <th><code>[0:16]</code></th>
+                  <th><code>[0:14]</code></th>
+                  <th><code>[2:16]</code></th>
+                  <th><code>[0:15]</code></th>
+                  <th><code>[1:16]</code></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>0 ms</td><td>FPO++ / DR</td><td>99% / 97%</td><td>99% / 99%</td><td>93% / 90%</td><td>97% / 99%</td><td>100% / 100%</td></tr>
+                <tr><td>50 ms</td><td>FPO++ / DR</td><td>73% / 88%</td><td>86% / 81%</td><td>98% / 97%</td><td>86% / 89%</td><td>97% / 100%</td></tr>
+                <tr class="hl"><td>100 ms</td><td>FPO++ / DR</td><td>60% / 61%</td><td>51% / 60%</td><td>95% / 97%</td><td>53% / 61%</td><td>80% / 85%</td></tr>
+                <tr><td>Random 0/50/100 ms</td><td>FPO++ / DR</td><td>82% / 90%</td><td>81% / 74%</td><td>95% / 99%</td><td>75% / 77%</td><td>87% / 96%</td></tr>
+                <tr><td>50–100 ms Jitter</td><td>FPO++ / DR</td><td>75% / 86%</td><td>70% / 75%</td><td>95% / 96%</td><td>74% / 74%</td><td>83% / 97%</td></tr>
+                <tr class="hl"><td>100 ms + Jitter + 15% Frame Hold</td><td>FPO++ / DR</td><td>55% / 56%</td><td>44% / 43%</td><td>86% / 89%</td><td>39% / 52%</td><td>66% / 74%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <h3 class="subsection-title">
+        <span class="lang-en">How Did 24-DoF Grasp Kinematics Change After Fine-Tuning?</span>
+        <span class="lang-zh">在线微调前后，24 自由度灵巧手抓握轨迹发生了哪些变化？</span>
+      </h3>
+      <p class="prose">
+        <span class="lang-en">Comparing 50 rollouts of <code>Base BC</code> (<code>H=8</code>, 86% SR, 242.9 steps) and 50 rollouts of <code>FPO++</code> (<code>H=16</code>, 98% SR, 192.9 steps) shows minimum wrist height <strong>2.4 cm lower</strong> (0.909 → 0.885 m), peak 4-finger flexion <strong>+26.4% larger</strong> (0.485 → 0.613 rad), and minimum inter-wrist separation <strong>+3.2 cm wider</strong> (0.327 → 0.359 m). In PCA over the 12D bimanual finger actuator commands, <code>PC1</code> explained variance rises from <strong>84.1% → 95.6%</strong> (0.71&deg; subspace angle) while <code>PC2</code> drops from <strong>14.3% → 1.9%</strong> (10.9% → 2.1% on 24D joint angles), indicating tighter concentration along the primary symmetric closure axis.</span>
+        <span class="lang-zh">对比 50 回合 <code>Base BC</code>（<code>H=8</code>，成功率 86%，平均 242.9 步）与 50 回合 <code>FPO++</code>（<code>H=16</code>，成功率 98%，平均 192.9 步）：微调后手腕最低高度下降 <strong>2.4 cm</strong>（0.909 → 0.885 m），四指弯曲角峰值增加 <strong>26.4%</strong>（0.485 → 0.613 rad），双腕最小间距放宽 <strong>3.2 cm</strong>（0.327 → 0.359 m）。对双手 12 维手指驱动指令做 PCA，第一主成分（<code>PC1</code>）方差解释率由 <strong>84.1% 升至 95.6%</strong>（主方向夹角 0.71&deg;），第二主成分（<code>PC2</code>）由 <strong>14.3% 降至 1.9%</strong>（24 维关节角 <code>PC2</code> 由 10.9% 降至 2.1%），表明双手手指变化更集中于主闭合方向（注：两组对比同时包含执行步长 <code>H=8</code> 与 <code>H=16</code> 的差异）。</span>
+      </p>
 
       <div class="figure-box">
-        <img src="assets/figures/fig04_dexterous_grasp_kinematics_pca.svg" alt="24-DoF Dexterous Grasp Kinematics and Bimanual Synergy PCA" loading="lazy">
+        <img src="assets/figures/fig04_dexterous_grasp_kinematics_pca.svg" alt="24-DoF Dexterous Grasp Kinematics and Finger PCA" loading="lazy">
         <div class="figcaption">
-          <span class="lang-en"><strong>Figure 4.</strong> (a) Phase-normalized wrist height trajectory (<code>-2.4 cm</code> deeper grasp seating); (b) Mean 4-finger flexion trajectory (<code>+26.4%</code> firmer closure); (c) 12D action &amp; 24D joint-angle PCA variance decomposition showing <code>7.5×</code> suppression of anti-phase bimanual lag (<code>PC2</code>).</span>
-          <span class="lang-zh"><strong>图 4：</strong> (a) 归一化任务进程中的手腕高度轨迹（下探深 2.4 cm）；(b) 四指闭合角轨迹（峰值加深 +26.4%）；(c) 12 维动作指令与 24 维真实关节角 PCA 方差占比（左右不同步分量压降 7.5 倍）。</span>
+          <span class="lang-en"><strong>Figure 4.</strong> (a) Wrist height profile over normalized episode progress (shaded bands show &plusmn;0.5 SD across 50 episodes); (b) Mean 4-finger flexion profile (&plusmn;0.5 SD); (c) Explained variance share of <code>PC1</code> and <code>PC2</code> for 12D actuator commands and 24D joint positions.</span>
+          <span class="lang-zh"><strong>图 4：</strong> (a) 归一化回合进程中的手腕高度轨迹（阴影带表示 50 回合的 &plusmn;0.5 倍标准差）；(b) 四指平均弯曲角轨迹（&plusmn;0.5 SD）；(c) 12 维驱动指令与 24 维真实关节角的 <code>PC1 / PC2</code> 方差解释率。</span>
         </div>
+      </div>
+
+      <div class="sources">
+        <span class="src-lbl"><span class="lang-en">Data &amp; Code:</span><span class="lang-zh">数据与代码：</span></span>
+        <a href="https://github.com/Julien5451/DexFlow-RL/blob/main/results/track2b_sim2real_diag/sim2real_results.csv" target="_blank" rel="noopener">Before-DR CSV ↗</a>
+        <a href="https://github.com/Julien5451/DexFlow-RL/blob/main/results/track2b_sim2real_after_ft/sim2real_results.csv" target="_blank" rel="noopener">After-DR CSV ↗</a>
+        <a href="https://github.com/Julien5451/DexFlow-RL/blob/main/results/p0_exp2_latency_decoupling/latency_decoupling_results.csv" target="_blank" rel="noopener">Latency 6,000-Ep CSV ↗</a>
+        <a href="https://github.com/Julien5451/DexFlow-RL/blob/main/extensions/eval_latency_decoupling.py" target="_blank" rel="noopener">Offset Eval Code ↗</a>
+        <a href="https://github.com/Julien5451/DexFlow-RL/blob/main/results/track4_inspire_kinematics/kinematics_summary.json" target="_blank" rel="noopener">Kinematics PCA JSON ↗</a>
       </div>
     </section>
 
-    <!-- Section 3 -->
+    <!-- Section 03 -->
     <section class="section" id="theme3">
-      <div class="section-eyebrow">
-        <span class="lang-en">Section 03 · Contact Mechanics &amp; Visuo-Tactile Learning</span>
-        <span class="lang-zh">第三部分 · 接触力学分析、视触觉 RL 与去特权传感</span>
+      <div class="eyebrow">
+        <span class="lang-en">03 &nbsp;/&nbsp; Contact &amp; Torque Signals in Training vs. Inference</span>
+        <span class="lang-zh">03 &nbsp;/&nbsp; 训练与推理阶段的触觉与力矩信号</span>
       </div>
       <h2 class="section-title">
-        <span class="lang-en">Visuo-Tactile RL, Cross-Modal Distillation &amp; Privilege-Free Hardware Sensor Ladder</span>
-        <span class="lang-zh">视触觉在线强化学习、跨模态轨迹蒸馏与 6 档真机传感器验证</span>
+        <span class="lang-en">Can Contact and Joint-Torque Signals Help When Used Only During Training?</span>
+        <span class="lang-zh">只在训练时提供触觉与关节力矩，能否增强纯视觉与本体策略的抓握鲁棒性？</span>
       </h2>
+
+      <p class="prose">
+        <span class="lang-en">Reading simulated MuJoCo contact forces across 12 hand regions in the final 35% of each trajectory (a proxy for lifting) shows mean summed normal-force magnitude rising from <strong>115.3 N (BC) to 224.6 N (<code>FPO++</code>, 1.95×)</strong> and bilateral contact frames rising from <strong>56.1% → 95.3%</strong>, while <strong>55.2%</strong> of active region-step samples exceed a tangential-to-friction-limit slip proxy of 0.8 (56.3% full-trajectory). We studied three distinct questions on <code>TwoArmBoxCleanup</code>:</span>
+        <span class="lang-zh">在 MuJoCo 中按双手 12 个区域提取接触力，取轨迹后 35% 近似抬升阶段：各区法向力大小加总均值从 BC 的 <strong>115.3 N 升至 <code>FPO++</code> 的 224.6 N（1.95 倍）</strong>，双手同时接触帧占比由 <strong>56.1% 升至 95.3%</strong>，且活跃区域时间步样本中有 <strong>55.2%</strong>（全程为 56.3%）切向力与摩擦上限之比超过滑移代理阈值 0.8。围绕接触与力矩信息，我们分三组独立实验验证：</span>
+      </p>
 
       <ul class="findings-list">
         <li>
-          <span class="lang-en"><strong>Physical Motivation via Native <code>mj_contactForce</code>:</strong> Aggregating 26 hand collision geoms into 12 anatomical regions (5 fingers + palm per hand) shows <code>FPO++</code> applies <strong>1.95× higher lift normal force</strong> (<code>224.6 N</code> vs. <code>115.3 N</code>) with <strong>95.3% dual-hand contact</strong> (vs. <code>56.1%</code>), while <strong>55.2%–56.3% of lift frames exceed a 0.8 slip ratio</strong>—demonstrating a clear physical need for force/torque awareness.</span>
-          <span class="lang-zh"><strong>基于 <code>mj_contactForce</code> 的接触力学必要性诊断：</strong> 将双手归为 12 个解剖分区（各 5 指 + 掌心）统计真实接触力发现，<code>FPO++</code> 抬升木盖阶段法向合力达 BC 的 <strong>1.95 倍（224.6 N vs. 115.3 N）</strong>，双手同时接触发力帧达 <strong>95.3%</strong>，且抬升期有 <strong>55.2%–56.3% 的帧滑移比超过 0.8</strong> 临近打滑脱手边界。</span>
-        </li>
-        <li>
-          <span class="lang-en"><strong>Asymmetric Tactile Critic, Residual Visuo-Tactile Policy &amp; Cross-Modal Students:</strong> Across 7 stress regimes (<code>3,600</code> episodes), feeding <code>108D</code> regional tactile + <code>48D</code> joint torque only to the Critic achieves the highest overall mean (<strong>67.1% vs. 61.1% Vision RL</strong>; <code>84%</code> vs. <code>30%</code> on occlusion+slip); feeding zero-initialized tactile residuals to the Actor hits <strong>88.0% on 5× heavy mass</strong>; and distilling 300 trajectories into pure-vision (<code>63.1%</code>) or vision+torque (<code>60.3%</code>, <strong>#1 at 84.0% under noise+drift+delay+slip</strong>) students retains <strong>92%–96%</strong> performance at <strong>4.2–6.8× lower jerk</strong>.</span>
-          <span class="lang-zh"><strong>非对称特权 Critic、零初始化残差融合与跨模态蒸馏：</strong> 在 7 项困难场景（3,600 局）中，<strong>仅训练时 Critic 见触觉与力矩</strong>取得最高总均分 <strong>67.1%</strong>（纯视觉 61.1%，遮挡+打滑由 30% 提至 84%）；<strong>策略与 Critic 均见触觉</strong>在 5 倍极端重载达 <strong>88.0%</strong>；采样 300 条轨迹蒸馏出的纯视觉学生与仅关节力矩学生（在“噪声+漂移+延迟+打滑”最杂乱工况拿全场第一 <strong>84.0%</strong>）保留 <strong>92%–96%</strong> 性能且将动作抖动降低 <strong>4.2–6.8 倍</strong>。</span>
+          <span class="lang-en"><strong>1. Actor vs. Critic Placement &amp; Cross-Modal Distillation (Figure 5):</strong> Across 7 stress shifts (<code>H=16</code>, 50 eps/cell), feeding 108D regional contact + 48D joint torque only to the Critic raises the 7-shift mean from <strong>61.1% → 67.1%</strong> and combined stress (<code>24×24</code> patch + <code>0.25×</code> &mu; + <code>2.5×</code> mass) from <strong>30% → 84%</strong>, though nominal SR drops from 100% → 74% (66% on 5× mass). Feeding zero-initialized contact residuals to the Actor as well reaches <strong>88% on 5× mass</strong> (65.7% mean, 80% nominal). Distilling 300 Actor-Critic rollouts into touch-free vision (63.1% mean) or torque (60.3% mean, 84% under sensor noise+drift+delay+slip) students lowers mean action second-difference norms <code>||&Delta;&sup2;a||</code> to <strong>0.261 / 0.420</strong> (vs 1.774 in Vision RL [4.2–6.8× lower] and 0.937 in the Visuo-Tactile teacher [2.2–3.6× lower]).</span>
+          <span class="lang-zh"><strong>1. 接触信号接入位置与跨模态蒸馏（图 5）：</strong> 在 7 项扰动评测（<code>H=16</code>，每格 50 回合）中，仅在 Critic 接入 108 维接触与 48 维力矩将 7 项均值从 <strong>61.1% 提至 67.1%</strong>、三项组合扰动（主视角遮挡 + <code>0.25×</code> 摩擦 + <code>2.5×</code> 质量）从 <strong>30% 提至 84%</strong>，但标准环境由 100% 降至 74%（5 倍重载 66%）；策略端同时接入零初始化残差分支在 <strong>5 倍重载下达 88%</strong>（7 项均值 65.7%，标准 80%）。由该教师采集 300 条轨迹蒸馏出的无触觉学生（均值 63.1%）与力矩学生（均值 60.3%，传感器噪声+漂移+延迟+打滑下达 84%）将动作二阶差分范数均值压至 <strong>0.261 / 0.420</strong>（相对视觉基线 1.774 降低 4.2–6.8 倍，相对教师 0.937 降低 2.2–3.6 倍）。</span>
         </li>
       </ul>
 
       <div class="figure-box">
-        <img src="assets/figures/fig05_visuotactile_rl_and_distillation.svg" alt="Contact Physics, Visuo-Tactile RL and Cross-Modal Distillation" loading="lazy">
+        <img src="assets/figures/fig05_visuotactile_rl_and_distillation.svg" alt="Contact Stats, Visuo-Tactile Architectures and Action Second-Difference Smoothness" loading="lazy">
         <div class="figcaption">
-          <span class="lang-en"><strong>Figure 5.</strong> (a) Lift-phase normal force (<code>1.95×</code>), dual-hand engagement (<code>95.3%</code>), and near-slip frame fraction; (b) 7-stress mean and occlusion+slip success across 5 visual/tactile/distilled paradigms; (c) Action jerk reduction (<code>4.2–6.8×</code>) via cross-modal distillation.</span>
-          <span class="lang-zh"><strong>图 5：</strong> (a) 抬升期接触法向合力、双手同时发力占比与高滑移风险帧比例；(b) 5 类训练/蒸馏方案在 7 项扰动均分与遮挡+打滑下的对比；(c) 跨模态轨迹蒸馏将动作急动度降低 4.2–6.8 倍。</span>
+          <span class="lang-en"><strong>Figure 5.</strong> (a) Lift-phase summed normal force <code>|Fn|</code> (N), bilateral contact share (%), and slip-proxy share (&gt;0.8, %); (b) 7-shift mean and combined stress (<code>24×24</code> patch + <code>0.25×</code> &mu; + <code>2.5×</code> mass) across 5 architectures; (c) Mean action second-difference norm <code>||&Delta;&sup2;a||</code> across the 7 shifts.</span>
+          <span class="lang-zh"><strong>图 5：</strong> (a) 抬升段法向力大小加总均值（N）、双手同时接触帧占比（%）与滑移代理超阈值占比（%）；(b) 5 类架构在 7 项扰动均值与三项组合扰动下的成功率；(c) 7 项扰动下的动作指令二阶差分范数均值 <code>||&Delta;&sup2;a||</code>。</span>
         </div>
       </div>
 
       <ul class="findings-list">
         <li>
-          <span class="lang-en"><strong>3-Seed Fixed-Width Critic Ablation &amp; 6-Tier Privilege-Free Hardware Sensor Ladder:</strong> Holding Critic width strictly identical across 3 seeds (<code>11,200</code> episodes) proves super-additive modality synergy: <strong>Vision Only (52.9%) &lt; + Torque (59.1%) &lt; + Tactile (60.7%) &lt;&lt; + Tactile &amp; Torque (74.6%)</strong>. Furthermore, stripping all three simulation-only privileges (true friction &mu;, target geom ID, exact 3D contact coordinates) across 6 hardware sensor tiers (3 seeds, <code>8,100</code> episodes) shows that deployable <strong>72D Normal + Shear Force (70.4% Core Stress, 82.7% occ+slip)</strong> matches/beats the 156D privileged oracle (<code>69.8%</code>) while resisting <code>30N</code> saturation + drift far better than dense <code>2×2</code> taxel arrays (<strong>80.7% vs. 64.0%</strong>).</span>
-          <span class="lang-zh"><strong>同宽 Critic 模态消融与去特权 6 档真机传感器对比：</strong> 严格固定双分支 Critic 宽度的 3 种子实验（11,200 局）证实严格单调与超加性互补：<strong>纯视觉 (52.9%) &lt; +力矩 (59.1%) &lt; +触觉 (60.7%) &lt;&lt; 触觉+力矩联合 (74.6%)</strong>。进一步彻底剥离真机不可测的<strong>摩擦系数 &mu;、物体 ID 与精确 3D 接触坐标</strong>，按硬件从简到繁构建 6 档 3 种子对比（8,100 局）：<strong>72 维法向+切向力（70.4%）</strong>反超含特权信息基线（69.8%），并在 <code>30N</code> 饱和+零漂下显著优于易截断的 <code>2×2</code> 阵列（<strong>80.7% vs. 64.0%</strong>）。</span>
+          <span class="lang-en"><strong>2. Fixed-Architecture Critic Modality Ablation (Figure 6a, 3 Training Seeds):</strong> Keeping the pure-vision+proprioception Actor and 156D two-stream Critic architecture fixed (zeroing excluded channels, 50 trials/condition/seed), <code>best_balanced</code> 7-shift means average <strong>52.9% (None)</strong>, <strong>59.1% (+Torque)</strong>, <strong>60.7% (+Tactile)</strong>, and <strong>74.6% (+Both, +21.7 pp over baseline; 75.0% vs 54.5% on <code>latest</code>, nominal 97.3%)</strong>. Gains vary across seeds (torque alone led in Seed 1, leaving overall 7-shift interaction at +7.6 pp), whereas across the <strong>4 occlusion-containing shifts</strong> combined input reaches <strong>65.3%</strong> (+20.8 pp interaction). Raising nominal training episodes to 30% (1-seed control) restores 100.0% nominal SR at 72.9% 7-shift mean.</span>
+          <span class="lang-zh"><strong>2. 固定网络结构的 Critic 模态消融（图 6a，3 个训练种子）：</strong> 保持视觉+本体策略输入与 156 维双分支 Critic 结构完全一致（缺失通道置零，每组重新训练，每种子每条件 50 回合），<code>best_balanced</code> 检查点在 7 项扰动下的跨种子均值为：<strong>无附加输入 52.9%</strong>、<strong>仅加力矩 59.1%</strong>、<strong>仅加触觉 60.7%</strong>、<strong>同时加入 74.6%</strong>（较基线提高 21.7 个百分点；<code>latest</code> 检查点为 54.5% → 75.0%，标准环境 97.3%）。收益幅度随训练种子波动（Seed 1 中单力矩更高，7 项整体交互项均值为 +7.6 个百分点），而在<strong>含相机遮挡的 4 项条件</strong>下联合输入均值达 <strong>65.3%</strong>（交互项 +20.8 个百分点）；单种子附加对照将标准环境训练占比提至 30% 后标准环境恢复 100.0%（7 项均值 72.9%）。</span>
+        </li>
+        <li>
+          <span class="lang-en"><strong>3. Simulated Contact Feature Sets Without Privileged State (Figure 6b, 3 Seeds):</strong> Comparing 6 simulated student feature tiers distilled on 300 teacher rollouts after removing simulator-only friction &mu;, object IDs, and exact 3D contact coordinates, the <strong>72D Normal + Shear feature set</strong> (6 features × 12 regions) attains <strong>70.4%</strong> across the 3 core shifts (combined stress, unseen ultra-slip, 5× mass) versus <strong>69.8%</strong> with the 156D privileged state (at 5× mass alone, 72D scores 56.7% vs 68.0% privileged; under simulated 30N saturation + quantization + drift, 72D holds <strong>80.7%</strong> vs 64.0% for the 96D 2×2 array).</span>
+          <span class="lang-zh"><strong>3. 移除仿真特权信息后的 6 套传感特征对照（图 6b，3 个种子）：</strong> 在 300 条共享教师轨迹上移除真实摩擦系数 &mu;、物体 ID 与精确三维接触坐标后对比 6 套仿真传感特征：<strong>72 维法向与切向力特征</strong>（12 分区 × 6 特征）在 3 项核心扰动（组合扰动、未见低摩擦、5 倍重载）上等权均值为 <strong>70.4%</strong>，含特权状态参照为 <strong>69.8%</strong>（单看 5 倍重载时 72 维为 56.7% vs 特权参照 68.0%；在仿真 30N 饱和截断 + 量化 + 零漂下 72 维保持 <strong>80.7%</strong>，高于 96 维 2×2 阵列的 64.0%）。</span>
         </li>
       </ul>
 
       <div class="figure-box">
-        <img src="assets/figures/fig06_critic_modality_and_deployable_sensors.svg" alt="3-Seed Critic Modality Ablation and 6-Tier Hardware Sensor Ladder" loading="lazy">
+        <img src="assets/figures/fig06_critic_modality_and_deployable_sensors.svg" alt="Fixed-Architecture Critic Modality Ablation and Simulated Contact Feature Ladder" loading="lazy">
         <div class="figcaption">
-          <span class="lang-en"><strong>Figure 6.</strong> (a) 3-seed width-controlled Critic modality ablation confirming super-additive tactile + joint-torque gain (<code>74.6%</code> All-7, <code>65.3%</code> 4-Occlusion); (b) 3-seed privilege-free 6-tier hardware sensor ladder under core stress and <code>30N</code> saturation + zero-drift degradation.</span>
-          <span class="lang-zh"><strong>图 6：</strong> (a) 完全同宽 Critic 下的 3 种子模态消融（联合模态达 74.6%，呈显著超加性互补）；(b) 剥离三项仿真特权后的 6 档真机传感器规格在核心扰动与 30N 饱和零漂下的 3 种子对比。</span>
+          <span class="lang-en"><strong>Figure 6.</strong> (a) Fixed-architecture Critic input ablation across 3 seeds (error bars show &plusmn;0.55 SD across seeds; <code>+ Clean30</code> is a 1-seed nominal-anchor check); (b) Zero-based comparison of 6 simulated feature specifications on 3-shift core stress and 30N saturation + drift (3 seeds).</span>
+          <span class="lang-zh"><strong>图 6：</strong> (a) 固定 Critic 结构的输入模态消融（前 4 组为 3 种子均值，误差棒为 &plusmn;0.55 倍种子间标准差；<code>+ Clean30</code> 为单种子对照）；(b) 从零基线绘制的 6 套仿真传感特征在核心扰动均值与 30N 饱和零漂下的 3 种子对比。</span>
         </div>
+      </div>
+
+      <details>
+        <summary>
+          <span class="lang-en">Per-Seed Critic Modality Table (Seeds 0, 1, 2) &amp; Architecture / Sensor Breakdown</span>
+          <span class="lang-zh">展开 Critic 消融逐种子明细表（Seed 0 / 1 / 2）与架构 / 6 档特征明细</span>
+        </summary>
+        <div class="details-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th><span class="lang-en">Training Seed (<code>best_balanced</code>, 7-Shift Mean)</span><span class="lang-zh">训练种子（<code>best_balanced</code>，7 项扰动均值）</span></th>
+                  <th><span class="lang-en">None</span><span class="lang-zh">无附加输入</span></th>
+                  <th><span class="lang-en">+ Torque (48D)</span><span class="lang-zh">仅加力矩</span></th>
+                  <th><span class="lang-en">+ Tactile (108D)</span><span class="lang-zh">仅加触觉</span></th>
+                  <th><span class="lang-en">+ Both (156D)</span><span class="lang-zh">触觉与力矩</span></th>
+                  <th><span class="lang-en">Interaction</span><span class="lang-zh">交互项</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Seed 0</td><td>57.1%</td><td>44.9%</td><td>50.0%</td><td>77.1%</td><td>+39.4 pp</td></tr>
+                <tr><td>Seed 1</td><td>41.4%</td><td>80.6%</td><td>59.4%</td><td>56.9%</td><td>&minus;41.7 pp</td></tr>
+                <tr><td>Seed 2</td><td>60.0%</td><td>52.0%</td><td>72.6%</td><td>89.7%</td><td>+25.1 pp</td></tr>
+                <tr class="hl"><td><span class="lang-en">3-Seed Mean (&plusmn;SD)</span><span class="lang-zh">跨种子均值（&plusmn;标准差）</span></td><td>52.9% (&plusmn;10.0%)</td><td>59.1% (&plusmn;18.9%)</td><td>60.7% (&plusmn;11.3%)</td><td>74.6% (&plusmn;16.6%)</td><td>+7.6 pp (4-Occ: +20.8 pp)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <span class="lang-en">Interaction is computed from unrounded rates as <code>Both &minus; Tactile &minus; Torque + None</code>. While one sign reversal occurs in Seed 1 on non-occluded shifts, on the 4 occlusion-containing regimes combined input leads consistently (65.3% mean vs 26.5% None, 35.2% Torque, 35.8% Tactile). All tactile and torque signals are simulated in MuJoCo.</span>
+            <span class="lang-zh">交互项按未取整成功率计算：<code>联合 &minus; 触觉 &minus; 力矩 + 无附加输入</code>。Seed 1 在非遮挡工况上单力矩表现更高导致整体交互项出现一次符号反转；但在 4 项含相机遮挡的工况上，联合输入优势更为集中（均值 65.3% vs 无附加 26.5%、仅力矩 35.2%、仅触觉 35.8%）。全部传感信号均来自 MuJoCo 仿真。</span>
+          </p>
+        </div>
+      </details>
+
+      <div class="sources">
+        <span class="src-lbl"><span class="lang-en">Data &amp; Code:</span><span class="lang-zh">数据与代码：</span></span>
+        <a href="https://github.com/Julien5451/DexFlow-RL/blob/main/results/p0_exp1_tactile_ablation/eval_merged/tactile_ablation_eval.csv" target="_blank" rel="noopener">Critic Ablation CSV ↗</a>
+        <a href="https://github.com/Julien5451/DexFlow-RL/blob/main/results/track7_visuotactile_audit_clean/eval_unified/track7_eval_results.csv" target="_blank" rel="noopener">5-Architecture CSV ↗</a>
+        <a href="https://github.com/Julien5451/DexFlow-RL/blob/main/results/p0_exp3_deployable_tactile/eval/deployable_tactile_eval.csv" target="_blank" rel="noopener">6-Tier Sensor CSV ↗</a>
+        <a href="https://github.com/Julien5451/DexFlow-RL/blob/main/extensions/tactile_env.py" target="_blank" rel="noopener">Perturbation Wrapper ↗</a>
+        <a href="https://github.com/Julien5451/DexFlow-RL/blob/main/extensions/deployable_tactile_env.py" target="_blank" rel="noopener">72D Feature Code ↗</a>
       </div>
     </section>
 
-    <!-- Section 4 -->
+    <!-- Section 04 -->
     <section class="section" id="theme4">
-      <div class="section-eyebrow">
-        <span class="lang-en">Section 04 · Flow Pretraining &amp; Plasticity</span>
-        <span class="lang-zh">第四部分 · 流策略预训练工程消融与 BC 收敛度可塑性</span>
+      <div class="eyebrow">
+        <span class="lang-en">04 &nbsp;/&nbsp; Flow Pretraining &amp; RL Initialization</span>
+        <span class="lang-zh">04 &nbsp;/&nbsp; 流策略预训练目标与强化学习初始化</span>
       </div>
       <h2 class="section-title">
-        <span class="lang-en">Prediction Targets, 1D-UNet FiLM Bottleneck &amp; BC Convergence Ceiling</span>
-        <span class="lang-zh">预测目标对比、1D-UNet 参数冗余定位与 BC 收敛度微调上限</span>
+        <span class="lang-en">What Should Flow Pretraining Predict, and How Do Early vs. Late BC Checkpoints Fine-Tune?</span>
+        <span class="lang-zh">流匹配预训练预测哪种目标更稳，较晚的 BC 检查点在微调中表现如何？</span>
       </h2>
 
       <ul class="findings-list">
         <li>
-          <span class="lang-en"><strong>Endpoint <i>x</i><sub>0</sub> Prediction &amp; 1D-UNet FiLM Parameter Bloat (<code>PickPlaceCan</code>):</strong> Directly predicting clean action endpoints <i>x</i><sub>0</sub> achieves <strong>96.0% / 96.0%</strong> (zero-noise / stochastic SR at 3k steps), eliminating the 46% stochastic gap of standard velocity prediction <i>u</i> (<code>92.0% / 46.0%</code>; noise &epsilon; trails at <code>48.0% / 6.0%</code>). Layer-wise profiling reveals why <code>1D-UNet-128</code> (<code>90.3M</code> params, <code>56.2 ms</code>) runs 10× slower than <code>MLP</code> (<code>13.4M</code>, <code>5.7 ms</code>): <strong>82.6% (74.6M / 90.3M) of its parameters sit inside FiLM linear projections</strong> over unpooled ViT tokens.</span>
-          <span class="lang-zh"><strong>预测终点 <i>x</i><sub>0</sub> 消除随机采样掉点与 1D-UNet 瓶颈定位（<code>PickPlaceCan</code>）：</strong> 相比原文预测速度场 <i>u</i>（零噪声/随机成功率 <code>92% / 46%</code>），直接预测终点动作 <i>x</i><sub>0</sub> 达 <strong>96.0% / 96.0%</strong>；逐层拆解参数与耗时发现 <code>1D-UNet-128</code>（90.3M 参数，推理慢 10 倍）有高达 <strong>82.6%（74.6M）的参数消耗在未池化视觉特征的 FiLM 条件调制映射层</strong>上。</span>
+          <span class="lang-en"><strong>Endpoint <i>x</i><sub>0</sub> vs. Velocity <i>u</i> &amp; Noise &epsilon; (<code>PickPlaceCan</code>, 50 Eps/Cell):</strong> Holding the MLP and geometric image augmentation fixed, endpoint prediction <i>x</i><sub>0</sub> leads under random initial noise at <strong>both</strong> checkpoints (<strong>96% / 84%</strong> at 3k / 6k steps vs <strong>46% / 54%</strong> for velocity <i>u</i> and 0% / 6% for noise &epsilon;; zero-noise rankings shift from 96% vs 92% at 3k to 82% vs 90% at 6k). Removing image augmentation drops 3k zero-noise velocity SR from 92% → 72%. In backbone profiling (batch 1, 10 ODE steps), width-128 <code>1D-UNet</code> takes 59.43 ms vs 5.69 ms for <code>MLP</code>, with <strong>82.7% of its 90.28M parameters</strong> residing in FiLM conditioning projections over unpooled ViT tokens.</span>
+          <span class="lang-zh"><strong>预测终点 <i>x</i><sub>0</sub>、速度场 <i>u</i> 与噪声 &epsilon; 对比（<code>PickPlaceCan</code>，每格 50 回合）：</strong> 固定 MLP 与图像增强时，预测动作终点 <i>x</i><sub>0</sub> 在 3,000 步与 6,000 步两个检查点上的<strong>随机噪声采样成功率均领先</strong>（<strong>96% / 84%</strong> vs 速度场 <i>u</i> 的 <strong>46% / 54%</strong> 与噪声 &epsilon; 的 0% / 6%；零噪声下 3k 为 96% vs 92%，6k 为 82% vs 90%）。去掉图像增强会使 3k 步速度模型零噪声成功率降至 72%。单样本 10 步 ODE 推理下，<code>1D-UNet-128</code> 耗时 59.43 ms（<code>MLP</code> 为 5.69 ms），其 9,028 万参数中有 <strong>82.7%</strong> 属于未池化视觉特征的 FiLM 线性映射层。</span>
         </li>
         <li>
-          <span class="lang-en"><strong>Does Converged BC Lose Online RL Plasticity?</strong> Fine-tuning an under-trained <code>1k</code>-step BC checkpoint (<code>28%</code> stochastic SR) vs. a converged <code>6k</code>-step BC checkpoint (<code>60%</code> stochastic SR, <code>3.1×</code> narrower action spread) under identical online <code>FPO++</code> shows the <strong><code>6k</code> base climbs from 96.7%/51.7% to 100.0% zero-noise / 88.3% stochastic SR</strong>—outperforming the <code>1k</code> base (<code>81.7%/15.0% → 86.7%–91.7% / 31.7%</code>) with balanced 1:1 positive/negative gradients.</span>
-          <span class="lang-zh"><strong>BC 训得越收敛会限制 RL 微调空间吗？</strong> 对比欠收敛 <code>1k</code> 步 BC 与充分收敛 <code>6k</code> 步 BC（随机采样分布收窄 3.1 倍）在相同 <code>FPO++</code> 配置下的微调表现：<strong><code>6k</code> 基座微调后跃升至 100.0%（零噪声）/ 88.3%（随机采样）</strong>，全面优于 <code>1k</code> 基座的 <code>86.7%–91.7% / 31.7%</code>，证伪了“BC 充分收敛会丧失 RL 可塑性”的担忧。</span>
+          <span class="lang-en"><strong>Fine-Tuning from 1k vs. 6k BC Checkpoints:</strong> Starting online <code>FPO++</code> from an early <code>1k</code>-step BC checkpoint (Iter-1: 81.7% zero / 15.0% random) versus a <code>6k</code>-step BC checkpoint (Iter-1: 96.7% zero / 51.7% random, 3.14× narrower multi-sample action spread), at their <strong>matched Iteration 25</strong> zero-noise rates reach <strong>95.0% vs 96.7%</strong> (peaking at 100.0% @ Iter 10 on 6k), while random-sampling success reaches <strong>21.7% vs 88.3%</strong> (31.7% @ Iter 30 on 1k)—retaining strong stochastic performance without collapsing under narrower initial BC spread.</span>
+          <span class="lang-zh"><strong>从 1k 与 6k BC 检查点启动在线微调对比：</strong> 分别从 <code>1,000</code> 步（第 1 轮评测：零噪声 81.7% / 随机 15.0%）与 <code>6,000</code> 步（第 1 轮：96.7% / 51.7%，多样本动作分布收窄 3.14 倍）两个 BC 检查点启动 <code>FPO++</code> 微调：在<strong>共同对齐的第 25 轮</strong>，零噪声成功率分别为 <strong>95.0% 与 96.7%</strong>（6k 分支在第 10 轮曾达 100.0%），随机采样成功率分别为 <strong>21.7% 与 88.3%</strong>（1k 分支第 30 轮为 31.7%），表明在该双运行对照中充分训练的 BC 检查点在微调后保持了更高的随机采样成功率。</span>
         </li>
       </ul>
 
       <div class="figure-box">
-        <img src="assets/figures/fig07_flow_pretraining_and_plasticity.svg" alt="Flow Pretraining Targets, 1D-UNet FiLM Bloat and BC-to-RL Plasticity" loading="lazy">
+        <img src="assets/figures/fig07_flow_pretraining_and_plasticity.svg" alt="PickPlaceCan Flow Pretraining Targets, 1D-UNet FiLM Parameters and BC Checkpoints" loading="lazy">
         <div class="figcaption">
-          <span class="lang-en"><strong>Figure 7.</strong> (a) Flow prediction targets &amp; image augmentation on <code>PickPlaceCan</code> (<i>x</i><sub>0</sub> hits 96%/96%); (b) Backbone parameter breakdown highlighting 82.6% FiLM conditioning overhead in <code>1D-UNet</code>; (c) Online RL fine-tuning progression from <code>1k</code> vs. <code>6k</code> BC checkpoints.</span>
-          <span class="lang-zh"><strong>图 7：</strong> (a) 流匹配预测目标与图像增强对比（终点 <i>x</i><sub>0</sub> 达 96%/96%）；(b) 网络骨干参数拆解（1D-UNet 中 82.6% 参数耗于 FiLM 层）；(c) <code>6k</code> 充分收敛与 <code>1k</code> 欠收敛 BC 的在线 RL 微调曲线对比。</span>
+          <span class="lang-en"><strong>Figure 7.</strong> (a) <code>PickPlaceCan</code> zero-noise and stochastic success at both 3k and 6k pretraining steps; (b) Parameter composition of <code>MLP</code> vs <code>1D-UNet</code> (82.7% / 70.9% FiLM parameters); (c) Online <code>FPO++</code> fine-tuning trajectories from <code>1k</code> and <code>6k</code> BC checkpoints (legend reports matched Iteration-25 scores).</span>
+          <span class="lang-zh"><strong>图 7：</strong> (a) <code>PickPlaceCan</code> 在 3k 与 6k 预训练步数下的零噪声与随机采样成功率；(b) <code>MLP</code> 与 <code>1D-UNet</code> 参数构成（82.7% / 70.9% 位于 FiLM 层）；(c) 从 <code>1k</code> 与 <code>6k</code> BC 检查点微调的训练轨迹（图例标注对齐第 25 轮指标）。</span>
         </div>
+      </div>
+
+      <div class="sources">
+        <span class="src-lbl"><span class="lang-en">Data &amp; Code:</span><span class="lang-zh">数据与代码：</span></span>
+        <a href="https://github.com/Julien5451/DexFlow-RL/blob/main/results/track5a_il_ablation/can_mlp_x0_aug/track5a_run_summary.json" target="_blank" rel="noopener">Endpoint x0 JSON ↗</a>
+        <a href="https://github.com/Julien5451/DexFlow-RL/blob/main/results/track5a_il_ablation/can_mlp_u_aug/track5a_run_summary.json" target="_blank" rel="noopener">Velocity u JSON ↗</a>
+        <a href="https://github.com/Julien5451/DexFlow-RL/blob/main/results/track5a_il_ablation/can_unet_128_u_aug/track5a_run_summary.json" target="_blank" rel="noopener">1D-UNet JSON ↗</a>
+        <a href="https://github.com/Julien5451/DexFlow-RL/blob/main/results/track5b_can_plasticity/fpo++_can_early_step1000_s0/aspo_diag.jsonl" target="_blank" rel="noopener">1k BC→RL JSONL ↗</a>
+        <a href="https://github.com/Julien5451/DexFlow-RL/blob/main/results/track5b_can_plasticity/fpo++_can_late_step6000_s0/aspo_diag.jsonl" target="_blank" rel="noopener">6k BC→RL JSONL ↗</a>
       </div>
     </section>
 
-    <!-- Section 5 -->
+    <!-- Section 05 -->
     <section class="section" id="theme5">
-      <div class="section-eyebrow">
-        <span class="lang-en">Section 05 · Inference Scaling vs. Policy Distillation</span>
-        <span class="lang-zh">第五部分 · 推理时重排序评估与高频低抖动策略蒸馏</span>
+      <div class="eyebrow">
+        <span class="lang-en">05 &nbsp;/&nbsp; Short-Chunk Distillation &amp; Test-Time Reranking</span>
+        <span class="lang-zh">05 &nbsp;/&nbsp; 短动作块蒸馏与推理时重排序</span>
       </div>
       <h2 class="section-title">
-        <span class="lang-en">Limits of Test-Time Best-of-<i>N</i> Reranking &amp; RL-to-BC High-Frequency Distillation</span>
-        <span class="lang-zh">离线 <i>Q</i>-Critic 多采样重排序边界与双臂穿针 RL-to-BC 策略蒸馏</span>
+        <span class="lang-en">How Can Flow Policies Replan Twice as Often Without Command Oscillation?</span>
+        <span class="lang-zh">如何让策略在更短的执行周期（每 8 步重规划）下平稳工作？</span>
       </h2>
 
       <ul class="findings-list">
-        <li>
-          <span class="lang-en"><strong>When Test-Time <i>Q</i>-Critic Best-of-<i>N</i> Helps—and Why It Overoptimizes:</strong> An offline two-stream <i>Q</i>-Critic lifts stochastic <code>TwoArmBoxCleanup</code> BC sampling from <strong>41.25% (<i>N</i>=1) to 72.50% (<i>N</i>=32, +1.0 ms batched GPU cost)</strong>, but drops to <strong>51.25% / 52.50% at <i>N</i>=64 / 128</strong> as out-of-distribution candidates exploit critic errors (IQL attenuates to <code>46.25%</code>). On precision <code>TwoArmThreading</code>, standard &sigma;<sub>0</sub>=1.0 reranking stalls at <code>26%–38%</code> (early ranking <code>AUC = 0.52–0.54</code>), whereas lowering initial sampling noise to <strong>&sigma;<sub>0</sub>=0.25 raises single-sample <i>N</i>=1 from 37.0% → 71.0%</strong> (<code>74.0%</code> at <i>N</i>=32, non-significant)—establishing that direct policy distillation offers far higher ROI than test-time critic search.</span>
-          <span class="lang-zh"><strong>推理时多采样 <i>Q</i>-Critic 重排序的收益与性价比边界：</strong> 在扣木盒任务中，双分支直接回归打分网络将随机采样从 <i>N</i>=1 的 <strong>41.25% 提至 <i>N</i>=32 的 72.50%</strong>（批量打分仅 +1 ms），但继续抽到 <i>N</i>=64/128 因分布外怪异动作钻估值漏洞反跌回 <strong>51.25% / 52.50%</strong>。在双臂穿针中，&sigma;<sub>0</sub>=1.0 下早期区分度近盲猜（<code>AUC 0.52–0.54</code>），而仅将初始采样噪声调小至 <strong>&sigma;<sub>0</sub>=0.25 单次采样即从 37% 跃升至 71.0%</strong>——明确了将算力投入策略蒸馏的技术路线。</span>
+        <li id="distill">
+          <span class="lang-en"><strong>Short-Horizon (<code>H=8</code>) Failure &amp; RL-to-BC Distillation on <code>TwoArmThreading</code> (100 Eps/Cell):</strong> At 20 Hz control, halving execution horizon from <code>H=16</code> (1.25 Hz replanning) to <strong><code>H=8</code> (2.5 Hz replanning, every 0.4 s)</strong> causes the <code>FPO++</code> teacher's zero-noise success rate to drop from <strong>89% → 11%</strong> (random: 54% → 4%), accompanied by a mean command second-difference norm <code>||&Delta;&sup2;a||</code> of <strong>1.164</strong> (0.891 at <code>H=16</code>). Training a teacher-initialized Flow-BC student (frozen ViT, 3,000 steps / 56.4 s) on 300 successful teacher rollouts restores <strong><code>H=8</code> zero-noise success to 89%</strong> (random: <strong>58%</strong>) and reduces <code>H=8</code> command <code>||&Delta;&sup2;a||</code> to <strong>0.125</strong> (~10.7% of teacher, 9.3× lower), while trading 11 points at <code>H=16</code> zero-noise (89% → 78%, <code>||&Delta;&sup2;a||</code> 0.891 → 0.135; in a separate 60-ep 2-step ODE check at <code>H=16</code> random, teacher vs student scored 43/60 [71.7%] vs 46/60 [76.7%]).</span>
+          <span class="lang-zh"><strong>双臂穿针短周期（<code>H=8</code>）失效与 RL-to-BC 蒸馏（每格 100 回合独立评测）：</strong> 保持 20 Hz 控制频率，将每次执行步数从 <code>H=16</code>（1.25 Hz 重规划）缩短为 <strong><code>H=8</code>（2.5 Hz 重规划，每 0.4 秒重规划一次）</strong>时，<code>FPO++</code> 教师零噪声成功率由 <strong>89% 骤降至 11%</strong>（随机采样 54% → 4%），此时动作指令二阶差分范数均值 <code>||&Delta;&sup2;a||</code> 为 <strong>1.164</strong>（<code>H=16</code> 下为 0.891）。采集教师 300 条成功轨迹、以教师权重初始化并冻结 ViT 做行为克隆蒸馏（3,000 步，56.4 秒）后，学生策略在 <strong><code>H=8</code> 下零噪声成功率恢复至 89%</strong>（随机采样 <strong>58%</strong>），并将 <code>H=8</code> 动作二阶差分降至 <strong>0.125</strong>（约为教师的 10.7%，降幅 9.3 倍）；代价是在 <code>H=16</code> 零噪声下较教师低 11 个百分点（89% → 78%，二阶差分 0.891 → 0.135；另一组每格 60 回合的 <code>H=16</code> 随机采样 2 步 ODE 评测中，教师与学生分别为 43/60 [71.7%] 与 46/60 [76.7%]）。</span>
         </li>
         <li>
-          <span class="lang-en"><strong>RL-to-BC Distillation Solves High Action Jerk &amp; Short-Horizon (<code>H=8</code>) Instability:</strong> While <code>FPO++</code> reaches ~90% on <code>TwoArmThreading</code> at <code>H=16</code> (<code>0.8 s</code> open-loop chunks at 20 Hz), its high physical jerk (<code>1.164</code>) risks hardware oscillation, and switching directly to <code>H=8</code> (<code>0.4 s</code> closed-loop) collapses the RL teacher from <strong>89.0% → 11.0%</strong>. Distilling 300 successful RL rollouts into a Flow-BC student (<code>&lt; 100 s</code> training) restores <strong><code>H=8</code> closed-loop success to 89.0%</strong>, cuts <strong>action jerk by 9.3× (<code>1.164 → 0.125</code>)</strong>, and reaches <strong>76.7% stochastic SR at 2-step fast ODE inference</strong> (beating the 10-step teacher's <code>71.7%</code>).</span>
-          <span class="lang-zh"><strong>RL-to-BC 策略蒸馏解决真机高急动度抽搐与高频闭环失稳：</strong> RL 微调出的穿针策略在 <code>H=16</code>（0.8 秒开环）下虽有约 90% 成功率，但动作急动度 Jerk 高达 <code>1.164</code>，且直接切到真机所需的 <strong><code>H=8</code>（0.4 秒高频闭环）时从 89.0% 暴跌至 11.0%</strong>。采 300 条成功轨迹蒸馏出学生策略后，<strong><code>H=8</code> 闭环成功率恢复至 89.0%</strong>，<strong>动作抖动降低 9.3 倍（<code>1.164 → 0.125</code>）</strong>，且 <strong>2 步快速 ODE 推理达 76.7%</strong>（反超 10 步教师的 71.7%）。</span>
+          <span class="lang-en"><strong>Does Test-Time Best-of-<i>N</i> Reranking Beat Simpler Inference Controls?</strong> On <code>TwoArmBoxCleanup</code> BC (80 eps/<i>N</i>), scoring random candidate chunks with a two-stream return regressor peaks at <strong>72.5% at <i>N</i>=32</strong> (from 41.25% at <i>N</i>=1; +1.0 ms batched GPU scoring), then falls to <strong>51.25% / 52.50% at <i>N</i>=64 / 128</strong> (1-step IQL peaks at 46.25%), offering only +5.0 pp (+4/80 trials) over a free single zero-noise sample (<strong>67.5%</strong>). On <code>TwoArmThreading</code> (<code>Vanilla FPO 7.2M</code>, 100 eps), standard &sigma;<sub>0</sub>=1.0 reranking stays at 26%–38%, whereas simply scaling initial noise to <strong>&sigma;<sub>0</sub>=0.25 lifts single-sample <i>N</i>=1 from 37% → 71%</strong> (70% zero-noise; 74% with <i>N</i>=32 conservative ensemble)—motivating direct policy distillation over test-time critic search.</span>
+          <span class="lang-zh"><strong>推理时多采样 Best-of-<i>N</i> 重排序性价比如何？</strong> 在双臂扣盒 BC（每项 80 回合）中，用双分支回报回归网络对随机候选动作块打分在 <strong><i>N</i>=32 时达峰值 72.5%</strong>（<i>N</i>=1 为 41.25%），继续增至 <strong><i>N</i>=64 / 128 时回落至 51.25% / 52.50%</strong>（IQL 打分峰值为 46.25%），而免费的单次零噪声采样已达 <strong>67.5%</strong>（仅多成功 4/80 回合）。在双臂穿针（<code>Vanilla FPO 7.2M</code>，每项 100 回合，直接读取评测 CSV）中，&sigma;<sub>0</sub>=1.0 下重排序仅 26%–38%，而直接将初始噪声尺度缩至 <strong>&sigma;<sub>0</sub>=0.25 单次采样即由 37% 升至 71%</strong>（零噪声 70%；叠加 <i>N</i>=32 集成保守打分为 74%）——表明离线打分重排序边际收益有限，进一步支持了策略蒸馏路线。</span>
         </li>
       </ul>
 
       <div class="figure-box">
-        <img src="assets/figures/fig08_test_time_reranking_and_distillation.svg" alt="Test-Time Best-of-N Reranking vs RL-to-BC Policy Distillation" loading="lazy">
+        <img src="assets/figures/fig08_test_time_reranking_and_distillation.svg" alt="Test-Time Best-of-N Reranking, Noise Scaling, and RL-to-BC Distillation" loading="lazy">
         <div class="figcaption">
-          <span class="lang-en"><strong>Figure 8.</strong> (a) <code>TwoArmBoxCleanup</code> Best-of-<i>N</i> scaling curve showing peak at <i>N</i>=32 (72.5%) and critic overoptimization at <i>N</i>&ge;64; (b) <code>TwoArmThreading</code> initial noise scaling (&sigma;<sub>0</sub>=0.25) vs. ensemble reranking; (c) <code>TwoArmThreading</code> RL-to-BC distillation restoring <code>H=8</code> closed-loop SR (89.0%), cutting jerk 9.3×, and enabling 2-step ODE execution.</span>
-          <span class="lang-zh"><strong>图 8：</strong> (a) 扣木盒 Best-of-<i>N</i> 重排序曲线（<i>N</i>=32 达 72.5%，<i>N</i>&ge;64 出现估值过拟合回落）；(b) 双臂穿针初始采样噪声缩放与集成保守打分对比；(c) 双臂穿针 RL-to-BC 策略蒸馏（<code>H=8</code> 恢复至 89.0%、抖动降 9.3 倍、2 步 ODE 达 76.7%）。</span>
+          <span class="lang-en"><strong>Figure 8.</strong> (a) <code>TwoArmBoxCleanup</code> Best-of-<i>N</i> reranking (80 eps/<i>N</i>) peaking at <i>N</i>=32 (72.5%) vs single zero-noise baseline (67.5%); (b) <code>TwoArmThreading</code> initial noise scaling vs ensemble reranking (100 eps/bar, read from CSV); (c) <code>TwoArmThreading</code> RL-to-BC distillation success rate (100 eps/bar, 10 ODE steps); (d) Unscaled mean command second-difference norm <code>||&Delta;&sup2;a||</code> at <code>H=8</code> and <code>H=16</code>.</span>
+          <span class="lang-zh"><strong>图 8：</strong> (a) 双臂扣盒 Best-of-<i>N</i> 重排序曲线（每点 80 回合）与单次零噪声基线（67.5%）；(b) 双臂穿针初始采样噪声缩放与重排序对比（每柱 100 回合，直读评测 CSV）；(c) 双臂穿针 RL-to-BC 蒸馏成功率（每柱 100 回合，10 步 ODE）；(d) 独立坐标轴展示未缩放的动作指令二阶差分范数均值 <code>||&Delta;&sup2;a||</code>（<code>H=8</code> 与 <code>H=16</code>）。</span>
         </div>
+      </div>
+
+      <details>
+        <summary>
+          <span class="lang-en">Full Threading RL-to-BC Distillation Table (H=8 vs. H=16, Zero vs. Random)</span>
+          <span class="lang-zh">展开双臂穿针 RL-to-BC 蒸馏完整评测表（H=8 vs. H=16，零噪声与随机采样）</span>
+        </summary>
+        <div class="details-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th><span class="lang-en">Execution Horizon</span><span class="lang-zh">重规划执行步数</span></th>
+                  <th><span class="lang-en">Initial Noise</span><span class="lang-zh">采样模式</span></th>
+                  <th><span class="lang-en">FPO++ Teacher (100 Eps)</span><span class="lang-zh">FPO++ 教师 (100 回合)</span></th>
+                  <th><span class="lang-en">Distilled Student (100 Eps)</span><span class="lang-zh">蒸馏学生 (100 回合)</span></th>
+                  <th><span class="lang-en">Command <code>||&Delta;&sup2;a||</code> (Teacher → Student)</span><span class="lang-zh">动作二阶差分范数（教师 → 学生）</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="hl"><td><code>H = 8</code> (2.5 Hz replan)</td><td>Zero</td><td>11.0%</td><td>89.0%</td><td>1.164 → 0.125 (&minus;89.3%, 9.3×↓)</td></tr>
+                <tr><td><code>H = 8</code> (2.5 Hz replan)</td><td>Random</td><td>4.0%</td><td>58.0%</td><td>1.379 → 0.925</td></tr>
+                <tr><td><code>H = 16</code> (1.25 Hz replan)</td><td>Zero</td><td>89.0%</td><td>78.0%</td><td>0.891 → 0.135 (&minus;84.8%, 6.6×↓)</td></tr>
+                <tr><td><code>H = 16</code> (1.25 Hz replan)</td><td>Random</td><td>54.0%</td><td>58.0%</td><td>1.229 → 0.933</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <span class="lang-en"><code>||&Delta;&sup2;a||</code> measures discrete action-command second differences across time steps (command smoothness); physical joint jerk on hardware was not measured. Distilling from pretrained BC weights instead of teacher weights with unfrozen ViT reaches 80.0% zero-noise / 55.0% random at <code>H=16</code>.</span>
+            <span class="lang-zh"><code>||&Delta;&sup2;a||</code> 计算相邻时间步控制指令的离散二阶差分范数均值以衡量指令平滑度（非真机物理关节急动度实测）。若从预训练 BC 权重而非教师权重初始化并解冻 ViT，在 <code>H=16</code> 下可达 80.0%（零噪声）/ 55.0%（随机采样）。</span>
+          </p>
+        </div>
+      </details>
+
+      <div class="sources">
+        <span class="src-lbl"><span class="lang-en">Data &amp; Code:</span><span class="lang-zh">数据与代码：</span></span>
+        <a href="https://github.com/Julien5451/DexFlow-RL/blob/main/results/track5c_threading_distill_audit_clean/distill_results.csv" target="_blank" rel="noopener">Distillation CSV ↗</a>
+        <a href="https://github.com/Julien5451/DexFlow-RL/blob/main/extensions/distill_rl_to_bc.py" target="_blank" rel="noopener">Distillation &amp; ||&Delta;&sup2;a|| Code ↗</a>
+        <a href="https://github.com/Julien5451/DexFlow-RL/blob/main/results/track3a_boxcleanup_bc/eval_single_mse/best_of_n_results.csv" target="_blank" rel="noopener">BoxCleanup BoN CSV ↗</a>
+        <a href="https://github.com/Julien5451/DexFlow-RL/blob/main/results/track3b_threading_vfpo_7.2M/eval_lowtemp_s025_mean/best_of_n_results.csv" target="_blank" rel="noopener">Threading &sigma;=0.25 CSV ↗</a>
       </div>
     </section>
 
-    <!-- Reproducibility & Citation -->
+    <!-- Scope, Reproducibility & Citation -->
     <section class="section" id="repro">
-      <div class="section-eyebrow">
-        <span class="lang-en">Open Source &amp; Acknowledgments</span>
-        <span class="lang-zh">代码复现与致谢</span>
+      <div class="eyebrow">
+        <span class="lang-en">Scope, Reproducibility &amp; Reference</span>
+        <span class="lang-zh">实验边界、图表复现与开源致谢</span>
       </div>
       <h2 class="section-title">
-        <span class="lang-en">Reproducibility &amp; Upstream Reference</span>
-        <span class="lang-zh">一键图表复现与上游开源致谢</span>
+        <span class="lang-en">Simulation Scope &amp; Figure Reproduction</span>
+        <span class="lang-zh">仿真范围说明与一键重绘图表</span>
       </h2>
-      <p class="section-lead">
-        <span class="lang-en">All 81 training, perturbation, visuo-tactile, distillation, and diagnostic scripts (<code>extensions/</code>) and raw evaluation ledgers (<code>results/</code>) are available in the GitHub repository. All 8 multi-panel vector figures on this page regenerate directly from raw JSON/CSV/JSONL logs in under 2 seconds using Python's standard library:</span>
-        <span class="lang-zh">仓库完整开源了全部 81 个训练、扰动封装、视触觉融合、跨模态蒸馏与诊断脚本（<code>extensions/</code>）及原始评测记录（<code>results/</code>）。本页全部 8 张矢量图均由纯 Python 标准库脚本从原始实验日志直接生成（耗时 &lt; 2 秒）：</span>
+      <p class="prose">
+        <span class="lang-en">Built upon the open-source <a href="https://github.com/amazon-far/fpo-control" target="_blank" rel="noopener"><strong>FPO++ (<code>amazon-far/fpo-control</code>)</strong></a> codebase, Robosuite, DexMimicGen, LeRobot, NVIDIA Isaac Lab, and RSL-RL. All experiments are conducted in physics simulation; contact feature ladders, latency offsets, and domain-randomized policies represent deployment-oriented simulation benchmarks pending physical robot validation. All 8 vector figures regenerate directly from the repository's raw CSV/JSON/JSONL logs in under 2 seconds:</span>
+        <span class="lang-zh">本项目基于开源 <a href="https://github.com/amazon-far/fpo-control" target="_blank" rel="noopener"><strong>FPO++ (<code>amazon-far/fpo-control</code>)</strong></a> 代码库构建，并依托 Robosuite、DexMimicGen、LeRobot、NVIDIA Isaac Lab 与 RSL-RL 完成。全部实验均在物理仿真中评测，触觉特征阶梯、延迟跳步对齐与域随机化微调属于面向部署的仿真对照验证。本页全部 8 张多子图矢量 SVG 可由纯 Python 标准库脚本从原始 CSV / JSON / JSONL 日志一键重新生成（耗时 &lt; 2 秒）：</span>
       </p>
 
       <pre><code>git clone https://github.com/Julien5451/DexFlow-RL.git
 cd DexFlow-RL
 python3 extensions/generate_paper_figures.py --repo_root .</code></pre>
-
-      <p class="section-lead" style="margin-top: 20px;">
-        <span class="lang-en">This project builds upon the open-source <a href="https://github.com/amazon-far/fpo-control" target="_blank" rel="noopener"><strong>FPO++ (<code>amazon-far/fpo-control</code>)</strong></a> codebase, Robosuite, DexMimicGen, LeRobot, NVIDIA IsaacLab, and RSL-RL.</span>
-        <span class="lang-zh">本项目基于开源 <a href="https://github.com/amazon-far/fpo-control" target="_blank" rel="noopener"><strong>FPO++ (<code>amazon-far/fpo-control</code>)</strong></a> 代码库构建，并致谢 Robosuite、DexMimicGen、LeRobot、NVIDIA IsaacLab 与 RSL-RL 开源社区。</span>
-      </p>
 
       <pre><code>@article{yi2026fpo,
   title   = {Flow Policy Gradients for Robot Control},
@@ -1171,47 +1451,96 @@ python3 extensions/generate_paper_figures.py --repo_root .</code></pre>
   </main>
 
   <footer>
-    <div class="container">
-      <span class="lang-en">DexFlow-RL Project Page &nbsp;·&nbsp; <a href="https://github.com/Julien5451/DexFlow-RL" target="_blank" rel="noopener">GitHub Repository</a> &nbsp;·&nbsp; MIT License</span>
-      <span class="lang-zh">DexFlow-RL 项目学术主页 &nbsp;·&nbsp; <a href="https://github.com/Julien5451/DexFlow-RL" target="_blank" rel="noopener">GitHub 代码仓库</a> &nbsp;·&nbsp; MIT 开源协议</span>
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div>
+        <span class="lang-en">DexFlow-RL Project Page &nbsp;·&nbsp; <a href="https://github.com/Julien5451/DexFlow-RL" target="_blank" rel="noopener">GitHub Repository ↗</a> &nbsp;·&nbsp; MIT License</span>
+        <span class="lang-zh">DexFlow-RL 项目学术主页 &nbsp;·&nbsp; <a href="https://github.com/Julien5451/DexFlow-RL" target="_blank" rel="noopener">GitHub 代码仓库 ↗</a> &nbsp;·&nbsp; MIT 开源协议</span>
+      </div>
+      <a href="#top" style="font-weight:600; text-decoration:none;">
+        <span class="lang-en">Back to top ↑</span>
+        <span class="lang-zh">回到顶部 ↑</span>
+      </a>
     </div>
   </footer>
 
   <script>
     (function () {
+      var html = document.documentElement;
+      function applyLang(lang) {
+        if (lang !== 'zh' && lang !== 'en') lang = 'en';
+        html.setAttribute('data-lang', lang);
+        html.setAttribute('lang', lang);
+        document.title = lang === 'zh'
+          ? 'DexFlow-RL · 灵巧操作中的流策略后训练研究'
+          : 'DexFlow-RL · Post-Training Flow Policies for Dexterous Manipulation';
+      }
+
       var params = new URLSearchParams(window.location.search);
       var saved = null;
       try { saved = localStorage.getItem('dexflow_lang'); } catch (e) {}
-      var initial = params.get('lang') || saved || 'en';
-      if (initial !== 'zh' && initial !== 'en') initial = 'en';
-      document.documentElement.setAttribute('data-lang', initial);
-    })();
+      var initLang = params.get('lang') || saved || 'en';
+      applyLang(initLang);
 
-    function toggleLanguage() {
-      var html = document.documentElement;
-      var next = html.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
-      html.setAttribute('data-lang', next);
-      try { localStorage.setItem('dexflow_lang', next); } catch (e) {}
-      document.title = next === 'zh'
-        ? 'DexFlow-RL：具身灵巧手与机器人控制 Flow Matching 在线强化学习后训练研究'
-        : 'DexFlow-RL: Flow Policy Post-Training, Visuo-Tactile Fusion & Sim2Real Dexterous Manipulation';
-    }
+      function toggleLangPreserveScroll() {
+        var anchors = Array.prototype.slice.call(document.querySelectorAll('section, h3, details'));
+        var current = null;
+        for (var i = 0; i < anchors.length; i++) {
+          if (anchors[i].getBoundingClientRect().top <= 110) current = anchors[i];
+        }
+        var oldTop = current ? current.getBoundingClientRect().top : 0;
+        var next = html.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+        applyLang(next);
+        try { localStorage.setItem('dexflow_lang', next); } catch (e) {}
+        try {
+          var u = new URL(window.location.href);
+          u.searchParams.set('lang', next);
+          window.history.replaceState(null, '', u);
+        } catch (e) {}
+        if (current) {
+          window.scrollBy(0, current.getBoundingClientRect().top - oldTop);
+        }
+      }
 
-    function switchFeaturedVideo(mode) {
-      var video = document.getElementById('featuredVideo');
+      document.getElementById('navLangBtn').addEventListener('click', toggleLangPreserveScroll);
+      document.getElementById('heroLangBtn').addEventListener('click', toggleLangPreserveScroll);
+
+      // Featured video tab switcher
+      var featVideo = document.getElementById('featuredVideo');
       var tabCompare = document.getElementById('tabCompare');
       var tabOverview = document.getElementById('tabOverview');
-      if (mode === 'overview') {
-        video.src = 'assets/demo_dexflow_rl.mp4';
-        tabOverview.classList.add('active');
-        tabCompare.classList.remove('active');
-      } else {
-        video.src = 'assets/success_vs_failure_comparison.mp4';
-        tabCompare.classList.add('active');
-        tabOverview.classList.remove('active');
+      function switchVideo(mode) {
+        if (mode === 'overview') {
+          featVideo.src = 'assets/demo_dexflow_rl.mp4';
+          tabOverview.classList.add('active');
+          tabCompare.classList.remove('active');
+        } else {
+          featVideo.src = 'assets/success_vs_failure_comparison.mp4';
+          tabCompare.classList.add('active');
+          tabOverview.classList.remove('active');
+        }
+        featVideo.play().catch(function () {});
       }
-      video.play().catch(function () {});
-    }
+      tabCompare.addEventListener('click', function () { switchVideo('compare'); });
+      tabOverview.addEventListener('click', function () { switchVideo('overview'); });
+
+      // Auto-pause other videos when one starts playing or when a <details> closes
+      document.addEventListener('play', function (e) {
+        var vids = document.querySelectorAll('video');
+        for (var i = 0; i < vids.length; i++) {
+          if (vids[i] !== e.target) vids[i].pause();
+        }
+      }, true);
+
+      var dets = document.querySelectorAll('details');
+      for (var j = 0; j < dets.length; j++) {
+        dets[j].addEventListener('toggle', function () {
+          if (!this.open) {
+            var innerVids = this.querySelectorAll('video');
+            for (var k = 0; k < innerVids.length; k++) innerVids[k].pause();
+          }
+        });
+      }
+    })();
   </script>
 </body>
 </html>

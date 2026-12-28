@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1140" height="336" viewBox="0 0 1140 336" style="font-family:Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif; background:#FFFFFF;">
 <rect x="0" y="0" width="1140" height="336" fill="#FFFFFF"/>
-<text x="60.0" y="22.0" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="start">(a) TwoArmBoxCleanup Sim2Real Perturbations &amp; DR Recovery</text>
+<text x="60.0" y="22.0" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="start">(a) BoxCleanup Simulated Perturbations &amp; DR Tuning</text>
 <text x="52.0" y="268.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">0%</text>
 <line x1="60.0" y1="225.0" x2="560.0" y2="225.0" stroke="#EAECEF" stroke-width="1.0"/>
 <text x="52.0" y="229.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">20%</text>
@@ -63,7 +63,7 @@
 <text x="237.0" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">Clean FPO++ (72.0%)</text>
 <rect x="379.2" y="44.0" width="10.0" height="10.0" fill="#D9381E"/>
 <text x="394.2" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">DR FPO++ (78.6%)</text>
-<text x="624.0" y="22.0" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="start">(b) Action-Chunk Skip Alignment vs. Replanning Frequency</text>
+<text x="624.0" y="22.0" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="start">(b) Fixed-Length Action Offset vs. Replanning Period</text>
 <text x="616.0" y="268.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">0%</text>
 <line x1="624.0" y1="225.0" x2="1110.0" y2="225.0" stroke="#EAECEF" stroke-width="1.0"/>
 <text x="616.0" y="229.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">20%</text>

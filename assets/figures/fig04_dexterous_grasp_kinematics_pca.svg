@@ -30,9 +30,9 @@
 <polygon points="69.3,61.6 84.0,63.3 98.8,68.3 113.4,92.8 128.2,133.0 142.9,162.6 157.6,180.8 172.2,199.7 186.9,203.5 201.7,192.3 216.3,163.7 231.0,131.8 245.8,108.8 260.5,97.1 275.1,98.6 289.9,110.4 304.5,128.1 319.2,144.7 333.9,152.9 348.6,153.6 348.6,162.5 333.9,162.5 319.2,158.6 304.5,146.8 289.9,130.8 275.1,118.5 260.5,116.9 245.8,133.7 231.0,166.8 216.3,198.3 201.7,214.8 186.9,218.0 172.2,212.8 157.6,201.4 142.9,181.0 128.2,155.2 113.4,118.6 98.8,87.0 84.0,69.9 69.3,66.2" fill="#D9381E" fill-opacity="0.16"/>
 <path d="M69.3,63.9 L84.0,66.6 L98.8,77.6 L113.4,105.7 L128.2,144.1 L142.9,171.8 L157.6,191.1 L172.2,206.2 L186.9,210.7 L201.7,203.5 L216.3,181.0 L231.0,149.3 L245.8,121.2 L260.5,107.0 L275.1,108.6 L289.9,120.6 L304.5,137.5 L319.2,151.7 L333.9,157.7 L348.6,158.1" fill="none" stroke="#D9381E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="72.0" y1="208.0" x2="90.0" y2="208.0" stroke="#D9381E" stroke-width="2.4"/>
-<text x="96.0" y="212.0" font-size="11.5" font-weight="600" fill="#18181B" text-anchor="start">FPO++ (min 0.885 m)</text>
+<text x="96.0" y="212.0" font-size="11.5" font-weight="600" fill="#18181B" text-anchor="start">FPO++ H=16 (min 0.885 m, ±0.5 SD)</text>
 <line x1="72.0" y1="225.0" x2="90.0" y2="225.0" stroke="#71717A" stroke-width="1.8" stroke-dasharray="5,3"/>
-<text x="96.0" y="229.0" font-size="11.5" font-weight="400" fill="#18181B" text-anchor="start">Pretrained BC (min 0.909 m)</text>
+<text x="96.0" y="229.0" font-size="11.5" font-weight="400" fill="#18181B" text-anchor="start">Base BC H=8 (min 0.909 m, ±0.5 SD)</text>
 <text x="432.0" y="22.0" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="start">(b) Four-Finger Closure (+26.4% Firmer)</text>
 <line x1="428.0" y1="254.0" x2="432.0" y2="254.0" stroke="#3F3F46" stroke-width="1.1"/>
 <text x="424.0" y="258.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">0.0</text>
@@ -62,10 +62,10 @@
 <polygon points="439.4,227.9 454.1,216.3 468.8,215.7 483.4,215.7 498.1,205.3 512.9,197.2 527.5,195.8 542.2,188.3 557.0,167.1 571.6,126.3 586.4,93.9 601.0,77.1 615.8,69.5 630.5,67.3 645.1,65.8 659.9,65.9 674.5,65.6 689.2,62.0 704.0,64.3 718.6,76.6 718.6,116.5 704.0,100.1 689.2,96.5 674.5,98.5 659.9,98.6 645.1,98.6 630.5,98.2 615.8,99.2 601.0,104.2 586.4,121.8 571.6,166.3 557.0,206.8 542.2,220.0 527.5,224.1 512.9,224.5 498.1,222.0 483.4,216.8 468.8,216.8 454.1,218.1 439.4,238.6" fill="#D9381E" fill-opacity="0.16"/>
 <path d="M439.4,233.2 L454.1,217.2 L468.8,216.2 L483.4,216.3 L498.1,213.7 L512.9,210.8 L527.5,209.9 L542.2,204.1 L557.0,186.9 L571.6,146.3 L586.4,107.9 L601.0,90.6 L615.8,84.3 L630.5,82.8 L645.1,82.2 L659.9,82.2 L674.5,82.0 L689.2,79.2 L704.0,82.2 L718.6,96.5" fill="none" stroke="#D9381E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="442.0" y1="54.0" x2="460.0" y2="54.0" stroke="#D9381E" stroke-width="2.4"/>
-<text x="466.0" y="58.0" font-size="11.5" font-weight="600" fill="#18181B" text-anchor="start">FPO++ (peak 0.613 rad)</text>
+<text x="466.0" y="58.0" font-size="11.5" font-weight="600" fill="#18181B" text-anchor="start">FPO++ H=16 (peak 0.613 rad)</text>
 <line x1="442.0" y1="71.0" x2="460.0" y2="71.0" stroke="#71717A" stroke-width="1.8" stroke-dasharray="5,3"/>
-<text x="466.0" y="75.0" font-size="11.5" font-weight="400" fill="#18181B" text-anchor="start">Pretrained BC (peak 0.485 rad)</text>
-<text x="802.0" y="22.0" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="start">(c) 12-DoF Bimanual Action Synergy PCA</text>
+<text x="466.0" y="75.0" font-size="11.5" font-weight="400" fill="#18181B" text-anchor="start">Base BC H=8 (peak 0.485 rad)</text>
+<text x="802.0" y="22.0" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="start">(c) Bimanual Finger PCA Variance Share</text>
 <text x="794.0" y="258.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">0%</text>
 <line x1="802.0" y1="215.8" x2="1110.0" y2="215.8" stroke="#EAECEF" stroke-width="1.0"/>
 <text x="794.0" y="219.8" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">20%</text>
@@ -83,25 +83,25 @@
 <text x="827.5" y="88.4" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">84.1%</text>
 <rect x="842.0" y="71.4" width="23.0" height="182.6" fill="#D9381E"/>
 <text x="853.5" y="66.4" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">95.6%</text>
-<text x="840.5" y="270.0" font-size="10.8" font-weight="600" fill="#18181B" text-anchor="middle">PC1 Sync</text>
+<text x="840.5" y="270.0" font-size="10.8" font-weight="600" fill="#18181B" text-anchor="middle">PC1</text>
 <text x="840.5" y="283.0" font-size="10.2" font-weight="400" fill="#3F3F46" text-anchor="middle">(12D Act)</text>
 <rect x="893.0" y="226.6" width="23.0" height="27.4" fill="#D4D4D8"/>
 <text x="904.5" y="221.6" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">14.3%</text>
 <rect x="919.0" y="250.4" width="23.0" height="3.6" fill="#D9381E"/>
 <text x="930.5" y="245.4" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">1.9%</text>
-<text x="917.5" y="270.0" font-size="10.8" font-weight="600" fill="#18181B" text-anchor="middle">PC2 Async</text>
+<text x="917.5" y="270.0" font-size="10.8" font-weight="600" fill="#18181B" text-anchor="middle">PC2</text>
 <text x="917.5" y="283.0" font-size="10.2" font-weight="400" fill="#3F3F46" text-anchor="middle">(12D Act)</text>
 <rect x="970.0" y="94.6" width="23.0" height="159.4" fill="#D4D4D8"/>
 <text x="981.5" y="89.6" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">83.4%</text>
 <rect x="996.0" y="73.9" width="23.0" height="180.1" fill="#18181B"/>
 <text x="1007.5" y="68.9" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">94.3%</text>
-<text x="994.5" y="270.0" font-size="10.8" font-weight="600" fill="#18181B" text-anchor="middle">PC1 Sync</text>
+<text x="994.5" y="270.0" font-size="10.8" font-weight="600" fill="#18181B" text-anchor="middle">PC1</text>
 <text x="994.5" y="283.0" font-size="10.2" font-weight="400" fill="#3F3F46" text-anchor="middle">(24D Joint)</text>
 <rect x="1047.0" y="233.2" width="23.0" height="20.8" fill="#D4D4D8"/>
 <text x="1058.5" y="228.2" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">10.9%</text>
 <rect x="1073.0" y="250.0" width="23.0" height="4.0" fill="#18181B"/>
 <text x="1084.5" y="245.0" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">2.1%</text>
-<text x="1071.5" y="270.0" font-size="10.8" font-weight="600" fill="#18181B" text-anchor="middle">PC2 Async</text>
+<text x="1071.5" y="270.0" font-size="10.8" font-weight="600" fill="#18181B" text-anchor="middle">PC2</text>
 <text x="1071.5" y="283.0" font-size="10.2" font-weight="400" fill="#3F3F46" text-anchor="middle">(24D Joint)</text>
 <line x1="802.0" y1="254.0" x2="1110.0" y2="254.0" stroke="#27272A" stroke-width="1.2"/>
 <rect x="808.0" y="44.0" width="10.0" height="10.0" fill="#D4D4D8"/>

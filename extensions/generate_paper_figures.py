@@ -363,39 +363,42 @@ def build_fig01(repo: Path, out_dir: Path) -> Path:
     c.line(b1[0], y_bc, b1[0] + b1[2], y_bc, stroke=PAL["grey1"], sw=1.1, dash="4,3")
     c.text(b1[0] + 6, y_bc - 5, "Pretrained BC (16.0%)", size=11.0, fill=PAL["slate"])
 
-    aspo_end_x = round(aspo[-1]["global_step"] / 1e6, 2)
-    # Read 200-ep ASPO score if updated in CSV, else fallback to 45.0%
-    aspo_end_y = 45.0
+    eval200_map: Dict[Tuple[str, str], float] = {}
     eval200_csv = repo / "results/track1_threading_eval200/track1_eval200_results.csv"
     if eval200_csv.exists():
         for row in load_csv(eval200_csv):
-            pol_name = row.get("policy", "")
-            if "ASPO" in pol_name and (row.get("sampling_mode") == "zero" or row.get("zero_sampling") == "True"):
-                if "sr" in row or "success_rate" in row:
-                    aspo_end_y = float(row.get("success_rate", row.get("sr", 0.45))) * 100.0
+            lbl = row.get("label") or row.get("policy") or ""
+            mode = row.get("sampling_mode", "")
+            if lbl and mode:
+                eval200_map[(lbl, mode)] = float(row["success_rate"]) * 100.0
+
+    aspo_end_x = round(aspo[-1]["global_step"] / 1e6, 2)
+    fpo_end_y = eval200_map.get(("FPO++_7.20M", "zero"), 92.5)
+    vfpo_end_y = eval200_map.get(("Vanilla_FPO_7.20M", "zero"), 68.0)
+    aspo_end_y = eval200_map.get(("ASPO_7.20M", "zero"), eval200_map.get(("ASPO_2.40M", "zero"), 45.0))
 
     for recs, col, dash, sw, end200, op in [
-        (vfpo, PAL["slate"], "5,3", 1.8, (7.2, 68.0), 0.09),
+        (vfpo, PAL["slate"], "5,3", 1.8, (7.2, vfpo_end_y), 0.09),
         (aspo, PAL["bronze"], None, 1.9, (aspo_end_x, aspo_end_y), 0.11),
-        (fpo, PAL["red"], None, 2.4, (7.2, 92.5), 0.15),
+        (fpo, PAL["red"], None, 2.4, (7.2, fpo_end_y), 0.15),
     ]:
         pts = [(r["global_step"] / 1e6, r["eval_zero_sr"] * 100.0) for r in recs if r.get("eval_zero_sr") is not None]
-        sm = ema_smooth_anchored(pts, end200, 0.36)
+        sm = ema_smooth(pts, 0.35)
         bd = rolling_band(pts, 2, 3.0, 0.0, 100.0)
         c.band([(sx1(x), sy1(hi)) for x, _, _, hi in bd], [(sx1(x), sy1(lo)) for x, _, lo, _ in bd], col, op)
-        c.path([(sx1(x), sy1(y)) for x, y in pts], col, 0.9, None, 0.22)
+        c.path([(sx1(x), sy1(y)) for x, y in pts], col, 0.9, None, 0.26)
         c.path([(sx1(x), sy1(y)) for x, y in sm], col, sw, dash)
-        c.circle(sx1(end200[0]), sy1(end200[1]), 3.6, "#FFFFFF", col, 2.2)
+        c.circle(sx1(end200[0]), sy1(end200[1]), 3.8, "#FFFFFF", col, 2.2)
 
-    c.line_legend(b1[0] + 132, b1[1] + 146, [
-        ("FPO++ (92.5%)", PAL["red"], None, True),
-        ("Vanilla FPO (68.0%)", PAL["slate"], "5,3", False),
-        (f"ASPO ({aspo_end_y:.1f}%)", PAL["bronze"], None, False),
-    ])
+    c.line_legend(b1[0] + 112, b1[1] + 124, [
+        (f"FPO++ (○ {fpo_end_y:.1f}%, 200-ep)", PAL["red"], None, True),
+        (f"Vanilla FPO (○ {vfpo_end_y:.1f}%)", PAL["slate"], "5,3", False),
+        (f"ASPO @ {aspo_end_x:.1f}M (○ {aspo_end_y:.1f}%)", PAL["bronze"], None, False),
+    ], row_h=16.0)
 
-    # (b) Pre-clip actor gradient norm (full 0 -> 7.2M trajectory)
+    # (b) Pre-clip actor gradient norm (full logged trajectory; 0–2.4M matched means in legend)
     b2 = (442, 40, 296, 214)
-    c.subplot_header(b2[0], 22, "(b) Pre-Clip Actor Gradient Norm (0 → 7.2M)")
+    c.subplot_header(b2[0], 22, "(b) Pre-Clip Actor Gradient Norm")
     sx2, sy2 = c.setup_line_axes(
         b2, (0, 7.4), (0, 2.8),
         [(0, "0"), (2, "2M"), (4, "4M"), (6, "6M"), (7.2, "7.2M")],
@@ -413,15 +416,15 @@ def build_fig01(repo: Path, out_dir: Path) -> Path:
         c.band([(sx2(x), sy2(hi)) for x, _, _, hi in bd], [(sx2(x), sy2(lo)) for x, _, lo, _ in bd], col, 0.12)
         c.path([(sx2(x), sy2(y)) for x, y in sm], col, sw, dash)
 
-    c.line_legend(b2[0] + 92, b2[1] + 12, [
-        ("Vanilla FPO (mean 1.70, 4.4–5.5x)", PAL["slate"], "5,3", False),
-        ("ASPO (mean 0.66, 2.1x)", PAL["bronze"], None, False),
-        ("FPO++ (mean 0.31, stable)", PAL["red"], None, True),
+    c.line_legend(b2[0] + 76, b2[1] + 12, [
+        ("Vanilla FPO (0–2.4M: 1.70, 5.5x)", PAL["slate"], "5,3", False),
+        ("ASPO (0–2.4M: 0.66, 2.1x)", PAL["bronze"], None, False),
+        ("FPO++ (0–2.4M: 0.31, stable)", PAL["red"], None, True),
     ])
 
     # (c) Neg/Pos Gradient Balance & Parameter Drift (Iter 2..50)
     b3 = (816, 40, 294, 214)
-    c.subplot_header(b3[0], 22, "(c) Neg/Pos Grad Ratio & Policy Drift")
+    c.subplot_header(b3[0], 22, "(c) Neg/Pos Grad Ratio & Drift (0 → 2.4M)")
     sy3 = c.setup_bar_axes(
         b3, (0, 4.6),
         [(0, "0.0"), (1, "1.0"), (2, "2.0"), (3, "3.0"), (4, "4.0")],
@@ -518,7 +521,7 @@ def build_fig02(repo: Path, out_dir: Path) -> Path:
         p2, (0, 1010), (0, 18.5),
         [(0, "0"), (250, "250"), (500, "500"), (750, "750"), (1000, "1000")],
         [(0, "0"), (4, "4"), (8, "8"), (12, "12"), (16, "16")],
-        "RL Iterations (65.5M Steps)", "Consecutive Rotations", y_label_offset=38.0
+        "RL Iterations (65.5M Steps)", "Goals Reached / Episode", y_label_offset=38.0
     )
     y_bc = sy2(14.52)
     c.line(p2[0], y_bc, p2[0] + p2[2], y_bc, stroke=PAL["grey1"], sw=1.1, dash="4,3")
@@ -543,11 +546,11 @@ def build_fig02(repo: Path, out_dir: Path) -> Path:
 
     # (c) Shadow Hand Nominal vs 6-Perturbation OOD Mean
     p3 = (800, 40, 310, 218)
-    c.subplot_header(p3[0], 22, "(c) Shadow Hand Nominal & 6-OOD Physics")
+    c.subplot_header(p3[0], 22, "(c) Shadow Hand BC → RL (6 Shifts)")
     sy3 = c.setup_bar_axes(
         p3, (0, 19.5),
         [(0, "0"), (4, "4"), (8, "8"), (12, "12"), (16, "16")],
-        "Consecutive Rotations", "Multimodal BC → RL Policy", y_label_offset=38.0
+        "Goals Reached / Episode", "BC-Initialized Policy", y_label_offset=38.0
     )
 
     by_pol: Dict[str, Dict[str, float]] = {}
@@ -577,9 +580,9 @@ def build_fig02(repo: Path, out_dir: Path) -> Path:
 
     c.line(p3[0], yb, p3[0] + p3[2], yb, stroke=PAL["axis"], sw=1.2)
     c.bar_legend_inline(p3[0] + 8, p3[1] + 14, [
-        ("Standard Env", PAL["ink"]),
-        ("6-Perturbation Mean (2.72x)", PAL["red"]),
-    ], gap=118)
+        ("Nominal Env", PAL["ink"]),
+        ("6-Shift Mean", PAL["red"]),
+    ], gap=124)
 
     out = out_dir / "fig02_isaaclab_locomotion_and_shadow_hand.svg"
     c.save(out)
@@ -602,7 +605,7 @@ def build_fig03(repo: Path, out_dir: Path) -> Path:
 
     # (a) Sim2Real 14-Cond Benchmark & Key Perturbations
     p1 = (60, 40, 500, 224)
-    c.subplot_header(p1[0], 22, "(a) TwoArmBoxCleanup Sim2Real Perturbations & DR Recovery")
+    c.subplot_header(p1[0], 22, "(a) BoxCleanup Simulated Perturbations & DR Tuning")
     sy1 = c.setup_bar_axes(
         p1, (0, 115),
         [(0, "0%"), (20, "20%"), (40, "40%"), (60, "60%"), (80, "80%"), (100, "100%")],
@@ -645,7 +648,7 @@ def build_fig03(repo: Path, out_dir: Path) -> Path:
 
     # (b) Latency Phase Alignment vs Replanning Frequency Decoupling (Sim2Real DR policy, 100 eps/cell)
     p2 = (624, 40, 486, 224)
-    c.subplot_header(p2[0], 22, "(b) Action-Chunk Skip Alignment vs. Replanning Frequency")
+    c.subplot_header(p2[0], 22, "(b) Fixed-Length Action Offset vs. Replanning Period")
     sy2 = c.setup_bar_axes(
         p2, (0, 115),
         [(0, "0%"), (20, "20%"), (40, "40%"), (60, "60%"), (80, "80%"), (100, "100%")],
@@ -725,8 +728,8 @@ def build_fig04(repo: Path, out_dir: Path) -> Path:
         c.path([(sx1(u), sy1(m)) for u, m in zip(u_bins, means)], col, sw, dash)
 
     c.line_legend(p1[0] + 10, p1[1] + 172, [
-        ("FPO++ (min 0.885 m)", PAL["red"], None, True),
-        ("Pretrained BC (min 0.909 m)", PAL["slate"], "5,3", False),
+        ("FPO++ H=16 (min 0.885 m, ±0.5 SD)", PAL["red"], None, True),
+        ("Base BC H=8 (min 0.909 m, ±0.5 SD)", PAL["slate"], "5,3", False),
     ])
 
     # (b) 4-Finger Closure Trajectory (+26.4% firmer grip)
@@ -749,13 +752,13 @@ def build_fig04(repo: Path, out_dir: Path) -> Path:
         c.path([(sx2(u), sy2(m)) for u, m in zip(u_bins, means)], col, sw, dash)
 
     c.line_legend(p2[0] + 10, p2[1] + 18, [
-        ("FPO++ (peak 0.613 rad)", PAL["red"], None, True),
-        ("Pretrained BC (peak 0.485 rad)", PAL["slate"], "5,3", False),
+        ("FPO++ H=16 (peak 0.613 rad)", PAL["red"], None, True),
+        ("Base BC H=8 (peak 0.485 rad)", PAL["slate"], "5,3", False),
     ])
 
-    # (c) 12-DoF Bimanual Action Synergy PCA (PC1 84.1 -> 95.6%, PC2 14.3 -> 1.9% = 7.5x reduction)
+    # (c) 12-DoF Bimanual Action PCA Variance Share
     p3 = (802, 40, 308, 214)
-    c.subplot_header(p3[0], 22, "(c) 12-DoF Bimanual Action Synergy PCA")
+    c.subplot_header(p3[0], 22, "(c) Bimanual Finger PCA Variance Share")
     sy3 = c.setup_bar_axes(
         p3, (0, 112),
         [(0, "0%"), (20, "20%"), (40, "40%"), (60, "60%"), (80, "80%"), (100, "100%")],
@@ -764,10 +767,10 @@ def build_fig04(repo: Path, out_dir: Path) -> Path:
     pca12 = kin["pca"]["bimanual_12dof_action"]
     pca24 = kin["pca"]["bimanual_24dof_qpos"]
     items = [
-        ("PC1 Sync\n(12D Act)", pca12["base_bc"]["explained_variance_ratio"][0] * 100, pca12["fpo_pp"]["explained_variance_ratio"][0] * 100, True),
-        ("PC2 Async\n(12D Act)", pca12["base_bc"]["explained_variance_ratio"][1] * 100, pca12["fpo_pp"]["explained_variance_ratio"][1] * 100, True),
-        ("PC1 Sync\n(24D Joint)", pca24["base_bc"]["explained_variance_ratio"][0] * 100, pca24["fpo_pp"]["explained_variance_ratio"][0] * 100, False),
-        ("PC2 Async\n(24D Joint)", pca24["base_bc"]["explained_variance_ratio"][1] * 100, pca24["fpo_pp"]["explained_variance_ratio"][1] * 100, False),
+        ("PC1\n(12D Act)", pca12["base_bc"]["explained_variance_ratio"][0] * 100, pca12["fpo_pp"]["explained_variance_ratio"][0] * 100, True),
+        ("PC2\n(12D Act)", pca12["base_bc"]["explained_variance_ratio"][1] * 100, pca12["fpo_pp"]["explained_variance_ratio"][1] * 100, True),
+        ("PC1\n(24D Joint)", pca24["base_bc"]["explained_variance_ratio"][0] * 100, pca24["fpo_pp"]["explained_variance_ratio"][0] * 100, False),
+        ("PC2\n(24D Joint)", pca24["base_bc"]["explained_variance_ratio"][1] * 100, pca24["fpo_pp"]["explained_variance_ratio"][1] * 100, False),
     ]
     gw = p3[2] / len(items)
     bw = 23
@@ -800,33 +803,35 @@ def build_fig05(repo: Path, out_dir: Path) -> Path:
 
     c = SVGCanvas(1140, 332)
 
-    # (a) Lift-Phase Contact Physics (mj_contactForce)
+    # (a) Lift-Phase Contact Physics (mj_contactForce) — split N vs % into explicit unit labels
     p1 = (58, 40, 276, 218)
-    c.subplot_header(p1[0], 22, "(a) Lift Contact Physics (mj_contactForce)")
+    c.subplot_header(p1[0], 22, "(a) Lift Contact Stats (mj_contactForce)")
     sy1 = c.setup_bar_axes(
         p1, (0, 260),
         [(0, "0"), (50, "50"), (100, "100"), (150, "150"), (200, "200"), (250, "250")],
-        "Force (N) or Frame Ratio (%)", "Lift-Phase Contact Metric", y_label_offset=40.0
+        "Summed |Fn| (N) or Share (%)", "Lift-Phase Contact Metric", y_label_offset=40.0
     )
     bc_lp = cd["base_bc"]["phases"]["bimanual_lift"]
     fp_lp = cd["fpo_960k"]["phases"]["bimanual_lift"]
     metrics_a = [
-        ("Normal\nForce (N)", bc_lp["total_fn_mean"], fp_lp["total_fn_mean"], "N"),
+        ("Summed\n|Fn| (N)", bc_lp["total_fn_mean"], fp_lp["total_fn_mean"], "N"),
         ("Dual-Hand\nFrames (%)", bc_lp["both_hands_contact_frac"] * 100, fp_lp["both_hands_contact_frac"] * 100, "%"),
-        ("Near-Slip\n(>0.8, %)", bc_lp["high_slip_gt08_frac"] * 100, fp_lp["high_slip_gt08_frac"] * 100, "%"),
+        ("Slip Proxy\n(>0.8, %)", bc_lp["high_slip_gt08_frac"] * 100, fp_lp["high_slip_gt08_frac"] * 100, "%"),
     ]
     gw1 = p1[2] / len(metrics_a)
     bw1 = 24
     yb1 = p1[1] + p1[3]
     for i, (lbl, v_bc, v_fp, unit) in enumerate(metrics_a):
         gx = p1[0] + (i + 0.5) * gw1
-        c.draw_bar_with_err(gx - bw1 - 2, bw1, yb1, v_bc, sy1, PAL["grey2"], 0.0, f"{v_bc:.1f}", False, 10.5)
-        c.draw_bar_with_err(gx + 2, bw1, yb1, v_fp, sy1, PAL["red"] if i == 0 else PAL["ink"], 0.0, f"{v_fp:.1f}", True, 10.5)
+        fmt_bc = f"{v_bc:.0f}N" if unit == "N" else f"{v_bc:.0f}%"
+        fmt_fp = f"{v_fp:.0f}N" if unit == "N" else f"{v_fp:.0f}%"
+        c.draw_bar_with_err(gx - bw1 - 2, bw1, yb1, v_bc, sy1, PAL["grey2"], 0.0, fmt_bc, False, 10.2)
+        c.draw_bar_with_err(gx + 2, bw1, yb1, v_fp, sy1, PAL["red"] if i == 0 else PAL["ink"], 0.0, fmt_fp, True, 10.2)
         l1, l2 = lbl.split("\n")
         c.text(gx, yb1 + 16, l1, size=10.8, weight="600", fill=PAL["ink"], anchor="middle")
         c.text(gx, yb1 + 29, l2, size=10.2, fill=PAL["graphite"], anchor="middle")
     c.line(p1[0], yb1, p1[0] + p1[2], yb1, stroke=PAL["axis"], sw=1.2)
-    c.bar_legend_inline(p1[0] + 6, p1[1] + 13, [("Base BC", PAL["grey2"]), ("FPO++ (1.95x Force)", PAL["red"])], gap=96)
+    c.bar_legend_inline(p1[0] + 6, p1[1] + 13, [("Base BC", PAL["grey2"]), ("FPO++ (1.95x |Fn|)", PAL["red"])], gap=96)
 
     # Aggregate 7-stress mean, compound occ+slip, 5x mass, and jerk from t7_rows
     by_pol: Dict[Tuple[str, str, str], List[dict]] = {}
@@ -874,17 +879,17 @@ def build_fig05(repo: Path, out_dir: Path) -> Path:
         c.text(gx, yb2 + 29, l2, size=10.2, fill=PAL["graphite"], anchor="middle")
     c.line(p2[0], yb2, p2[0] + p2[2], yb2, stroke=PAL["axis"], sw=1.2)
     c.bar_legend_inline(p2[0] + 6, p2[1] + 13, [
-        ("7-Perturbation Mean (%)", PAL["ink"]),
-        ("Occlusion + Slip (%)", PAL["red"]),
-    ], gap=176)
+        ("7-Shift Mean (%)", PAL["ink"]),
+        ("Occ + 0.25x μ + 2.5x M (%)", PAL["red"]),
+    ], gap=146)
 
-    # (c) Action Jerk Smoothness (4.2x - 6.8x reduction)
+    # (c) Action 2nd-Difference Smoothness
     p3 = (874, 40, 236, 218)
-    c.subplot_header(p3[0], 22, "(c) Action Jerk (↓ 4.2–6.8x)")
+    c.subplot_header(p3[0], 22, "(c) Action 2nd-Diff ||Δ²a||")
     sy3 = c.setup_bar_axes(
         p3, (0, 2.05),
         [(0.0, "0.0"), (0.5, "0.5"), (1.0, "1.0"), (1.5, "1.5"), (2.0, "2.0")],
-        "Mean Action Jerk", "Policy Family", y_label_offset=38.0
+        "Mean ||Δ²a|| (7 Shifts)", "Policy Family", y_label_offset=38.0
     )
     gw3 = p3[2] / len(jerks)
     bw3 = 25
@@ -914,19 +919,19 @@ def build_fig06(repo: Path, out_dir: Path) -> Path:
 
     # (a) 3-Seed Fixed-Width Privileged Critic Modality Ablation
     p1 = (60, 40, 480, 220)
-    c.subplot_header(p1[0], 22, "(a) Fixed-Width Critic Modality Ablation (3 Seeds, 11,200 Eps)")
+    c.subplot_header(p1[0], 22, "(a) Fixed-Architecture Critic Inputs (3 Seeds, ±0.55 SD)")
     sy1 = c.setup_bar_axes(
         p1, (0, 112),
         [(0, "0%"), (20, "20%"), (40, "40%"), (60, "60%"), (80, "80%"), (100, "100%")],
-        "Success Rate (%)", "Privileged Critic Input Modality (Identical Network Width)"
+        "Success Rate (%)", "Critic Extra Input (Zero-Padded 156D Architecture)"
     )
     amap = {r["arm"]: r for r in exp1_agg if r["ckpt_tag"] == "best_balanced"}
     arms = [
-        ("Vision\nOnly", "B0_vis_only", False),
-        ("+ Torque\n(48D)", "BQ_torque_only", False),
-        ("+ Tactile\n(108D)", "BT_tactile_only", False),
-        ("+ Tactile\n& Torque", "BTQ_tactile_trq", True),
-        ("+ Clean30\nAnchor", "BTQ_clean30", False),
+        ("None\n(3-seed)", "B0_vis_only", False),
+        ("+ Torque\n(3-seed)", "BQ_torque_only", False),
+        ("+ Tactile\n(3-seed)", "BT_tactile_only", False),
+        ("+ Both\n(3-seed)", "BTQ_tactile_trq", True),
+        ("+ Clean30\n(1-seed)", "BTQ_clean30", False),
     ]
     gw1 = p1[2] / len(arms)
     bw1 = 24
@@ -949,13 +954,13 @@ def build_fig06(repo: Path, out_dir: Path) -> Path:
         ("4-Occlusion Mean (%)", PAL["red"]),
     ], gap=180)
 
-    # (b) 3-Seed Privilege-Free 6-Tier Hardware-Deployable Sensor Ladder
+    # (b) 3-Seed Privilege-Free 6-Tier Simulated Sensor Feature Ladder (zero-based y-axis)
     p2 = (606, 40, 504, 220)
-    c.subplot_header(p2[0], 22, "(b) Privilege-Free Hardware Sensor Ladder (3 Seeds, 8,100 Eps)")
+    c.subplot_header(p2[0], 22, "(b) Simulated Contact Features Without Privileged State (3 Seeds)")
     sy2 = c.setup_bar_axes(
-        p2, (45, 92),
-        [(50, "50%"), (60, "60%"), (70, "70%"), (80, "80%"), (90, "90%")],
-        "Success Rate (%)", "Sensor Hardware Specification (No True μ, Object ID, or 3D Pos)"
+        p2, (0, 105),
+        [(0, "0%"), (20, "20%"), (40, "40%"), (60, "60%"), (80, "80%"), (100, "100%")],
+        "Success Rate (%)", "Simulated Feature Specification (No True μ, Object ID, or 3D Pos)"
     )
     core_scens = {"compound_occlude_slip", "unseen_material_ultraslip", "unseen_heavy_5.0x"}
     sens_scens = {"sensor_async_50ms", "sensor_async_100ms", "sensor_sat30N_drift", "sensor_dropout_25pct", "sensor_res_degrade_1x1"}
@@ -1030,16 +1035,17 @@ def build_fig07(repo: Path, out_dir: Path) -> Path:
         eh = runs_5a[rname]["eval_history"][step_idx]
         return eh["zero"]["success_rate"] * 100, eh["random"]["success_rate"] * 100
 
-    # Endpoint x0 peaks 96%/96% at 3k (idx=1); Velocity u 92%/46% at 3k (90%/54% at 6k)
+    # Both 3k and 6k checkpoints shown transparently
     spec_a = [
-        ("Endpoint\nx0 (3k)", *best_or_last("can_mlp_x0_aug", 1), True),
-        ("Velocity\nu (3k)", *best_or_last("can_mlp_u_aug", 1), False),
-        ("No Geo\nAug (6k)", *best_or_last("can_mlp_u_noaug", -1), False),
-        ("1D-UNet\n(6k)", *best_or_last("can_unet_128_u_aug", -1), False),
-        ("Noise\neps (6k)", *best_or_last("can_mlp_eps_aug", -1), False),
+        ("x0\n(3k)", *best_or_last("can_mlp_x0_aug", 1), True),
+        ("u\n(3k)", *best_or_last("can_mlp_u_aug", 1), False),
+        ("x0\n(6k)", *best_or_last("can_mlp_x0_aug", -1), True),
+        ("u\n(6k)", *best_or_last("can_mlp_u_aug", -1), False),
+        ("No Aug\n(6k)", *best_or_last("can_mlp_u_noaug", -1), False),
+        ("eps\n(6k)", *best_or_last("can_mlp_eps_aug", -1), False),
     ]
     gw1 = p1[2] / len(spec_a)
-    bw1 = 21
+    bw1 = 18
     yb1 = p1[1] + p1[3]
     for i, (lbl, vz, vr, hi) in enumerate(spec_a):
         gx = p1[0] + (i + 0.5) * gw1
@@ -1093,7 +1099,7 @@ def build_fig07(repo: Path, out_dir: Path) -> Path:
     c.line(p2[0], yb2, p2[0] + p2[2], yb2, stroke=PAL["axis"], sw=1.2)
     c.bar_legend_inline(p2[0] + 6, p2[1] + 13, [
         ("Core Net", PAL["ink"]),
-        ("FiLM Layers (82.6%)", PAL["red"]),
+        ("FiLM Layers (82.7%)", PAL["red"]),
     ], gap=96)
 
     # (c) BC Convergence vs RL Plasticity (6k vs 1k BC)
@@ -1116,12 +1122,12 @@ def build_fig07(repo: Path, out_dir: Path) -> Path:
         for x, y in pts:
             c.circle(sx3(x), sy3(y), 2.8, col, "#FFFFFF", 1.2)
 
-    c.line_legend(p3[0] + 74, p3[1] + 132, [
-        ("6k BC → RL Zero (100.0%)", PAL["ink"], None, True),
-        ("6k BC → RL Stoch (88.3%)", PAL["red"], None, True),
-        ("1k BC → RL Zero (91.7%)", PAL["slate"], "5,3", False),
-        ("1k BC → RL Stoch (31.7%)", PAL["grey1"], "4,3", False),
-    ], row_h=16.5)
+    c.line_legend(p3[0] + 70, p3[1] + 108, [
+        ("6k BC → RL Zero (@25: 96.7%)", PAL["ink"], None, True),
+        ("6k BC → RL Stoch (@25: 88.3%)", PAL["red"], None, True),
+        ("1k BC → RL Zero (@25: 95.0%)", PAL["slate"], "5,3", False),
+        ("1k BC → RL Stoch (@25: 21.7%)", PAL["grey1"], "4,3", False),
+    ], row_h=15.5)
 
     out = out_dir / "fig07_flow_pretraining_and_plasticity.svg"
     c.save(out)
@@ -1137,73 +1143,83 @@ def build_fig08(repo: Path, out_dir: Path) -> Path:
     iql_clean = load_csv(repo / "results/track3a_iql_audit_clean/eval_iql_cdq2_lcb/best_of_n_results.csv")
     dist_rows = load_csv(repo / "results/track5c_threading_distill_audit_clean/distill_results.csv")
 
-    c = SVGCanvas(1140, 330)
+    t3b_root = repo / "results/track3b_threading_vfpo_7.2M"
+    t3b_s1 = load_csv(t3b_root / "eval_single_mse/best_of_n_results.csv")
+    t3b_lcb1 = load_csv(t3b_root / "eval_ensemble_mc_lcb025/best_of_n_results.csv")
+    t3b_s050 = load_csv(t3b_root / "eval_lowtemp_s050_mean/best_of_n_results.csv")
+    t3b_s025 = load_csv(t3b_root / "eval_lowtemp_s025_mean/best_of_n_results.csv")
+    t3b_s025_lcb = load_csv(t3b_root / "eval_lowtemp_s025_lcb025/best_of_n_results.csv")
 
-    # (a) BoxCleanup Best-of-N Q-Critic Reranking & Overoptimization Cliff
-    p1 = (60, 40, 294, 218)
-    c.subplot_header(p1[0], 22, "(a) BoxCleanup Best-of-N Reranking")
+    def pick_sr(rows: List[dict], mode: str, n_str: str) -> float:
+        return next(float(r["success_rate"]) * 100 for r in rows if r["sampling_mode"] == mode and str(r["N"]) == n_str)
+
+    c = SVGCanvas(1140, 332)
+
+    # (a) BoxCleanup Best-of-N Q-Critic Reranking
+    p1 = (56, 40, 256, 218)
+    c.subplot_header(p1[0], 22, "(a) BoxCleanup Best-of-N")
     n_pos = {1: 0, 2: 1, 4: 2, 8: 3, 16: 4, 32: 5, 64: 6, 128: 7}
     sx1, sy1 = c.setup_line_axes(
         p1, (0, 7.2), (20, 82),
         [(0, "1"), (2, "4"), (3, "8"), (4, "16"), (5, "32"), (6, "64"), (7, "128")],
         [(20, "20%"), (40, "40%"), (60, "60%"), (80, "80%")],
-        "Candidate Action Chunks N", "Success Rate (%)", y_label_offset=42.0
+        "Candidate Action Chunks N", "Success Rate (%)", y_label_offset=40.0
     )
     y_zero = sy1(67.5)
     c.line(p1[0], y_zero, p1[0] + p1[2], y_zero, stroke=PAL["grey1"], sw=1.1, dash="4,3")
-    c.text(p1[0] + 6, y_zero - 5, "Zero-Noise N=1 (67.5%)", size=10.8, fill=PAL["slate"])
+    c.text(p1[0] + 5, y_zero - 5, "Zero-Noise N=1 (67.5%)", size=10.4, fill=PAL["slate"])
 
     mc_pts = [(n_pos[int(r.get("n_candidates") or r["N"])], float(r["success_rate"]) * 100) for r in mse_a[1:] + mse_hi]
     iql_pts = [(n_pos[int(r.get("n_candidates") or r["N"])], float(r["success_rate"]) * 100) for r in iql_clean[1:]]
 
-    c.path([(sx1(x), sy1(y)) for x, y in iql_pts], PAL["slate"], 1.9, "5,3")
+    c.path([(sx1(x), sy1(y)) for x, y in iql_pts], PAL["slate"], 1.85, "5,3")
     for x, y in iql_pts:
-        c.circle(sx1(x), sy1(y), 3.0, PAL["slate"], "#FFFFFF", 1.2)
+        c.circle(sx1(x), sy1(y), 2.8, PAL["slate"], "#FFFFFF", 1.1)
 
-    c.path([(sx1(x), sy1(y)) for x, y in mc_pts], PAL["red"], 2.4)
+    c.path([(sx1(x), sy1(y)) for x, y in mc_pts], PAL["red"], 2.35)
     for x, y in mc_pts:
-        c.circle(sx1(x), sy1(y), 3.4, PAL["red"], "#FFFFFF", 1.4)
+        c.circle(sx1(x), sy1(y), 3.2, PAL["red"], "#FFFFFF", 1.3)
 
-    c.line_legend(p1[0] + 10, p1[1] + 168, [
-        ("Direct Return Q (72.5% @ N=32)", PAL["red"], None, True),
-        ("1-Step IQL Critic (46.2% peak)", PAL["slate"], "5,3", False),
+    c.line_legend(p1[0] + 6, p1[1] + 168, [
+        ("Direct Q (72.5% @ N=32)", PAL["red"], None, True),
+        ("1-Step IQL (46.2% peak)", PAL["slate"], "5,3", False),
     ])
 
-    # (b) Threading Initial Noise Scaling vs Reranking
-    p2 = (428, 40, 290, 218)
-    c.subplot_header(p2[0], 22, "(b) Threading Noise Scaling vs. BoN")
+    # (b) Threading Initial Noise Scaling vs Reranking (read 100% from track3b CSVs)
+    p2 = (366, 40, 266, 218)
+    c.subplot_header(p2[0], 22, "(b) Threading Noise vs. BoN")
     sy2 = c.setup_bar_axes(
         p2, (0, 88),
         [(0, "0%"), (20, "20%"), (40, "40%"), (60, "60%"), (80, "80%")],
-        "Success Rate (%)", "Inference Sampling Strategy (100 Eps)"
+        "Success Rate (%)", "Sampling Strategy (100 Eps)", y_label_offset=38.0
     )
     t3b_bars = [
-        ("σ=1.0\nN=1", 37.0, False),
-        ("σ=1.0\nN=32 Q", 32.0, False),
-        ("σ=0.5\nN=1", 60.0, False),
-        ("Zero\nN=1", 70.0, False),
-        ("σ=0.25\nN=1", 71.0, True),
-        ("σ=0.25\nN=32 LCB", 74.0, True),
+        ("σ=1.0\nN=1", pick_sr(t3b_s1, "best_of_n", "1"), False),
+        ("σ=1.0\nN=32", pick_sr(t3b_lcb1, "best_of_n", "32"), False),
+        ("σ=0.5\nN=1", pick_sr(t3b_s050, "best_of_n", "1"), False),
+        ("Zero\nN=1", pick_sr(t3b_s1, "zero_sampling", "1"), False),
+        ("σ=0.25\nN=1", pick_sr(t3b_s025, "best_of_n", "1"), True),
+        ("σ=0.25\nN=32", pick_sr(t3b_s025_lcb, "best_of_n", "32"), True),
     ]
     gw2 = p2[2] / len(t3b_bars)
-    bw2 = 26
+    bw2 = 22
     yb2 = p2[1] + p2[3]
     for i, (lbl, val, hi) in enumerate(t3b_bars):
         gx = p2[0] + (i + 0.5) * gw2
         fill = PAL["red"] if lbl.startswith("σ=0.25\nN=32") else (PAL["ink"] if hi else PAL["grey2"])
-        c.draw_bar_with_err(gx - bw2 / 2, bw2, yb2, val, sy2, fill, 0.0, f"{val:.0f}%", hi, 10.5)
+        c.draw_bar_with_err(gx - bw2 / 2, bw2, yb2, val, sy2, fill, 0.0, f"{val:.0f}%", hi, 10.2)
         l1, l2 = lbl.split("\n")
-        c.text(gx, yb2 + 16, l1, size=10.5, weight="700" if hi else "500", fill=PAL["ink"], anchor="middle")
-        c.text(gx, yb2 + 28, l2, size=10.0, fill=PAL["graphite"], anchor="middle")
+        c.text(gx, yb2 + 16, l1, size=9.8, weight="700" if hi else "500", fill=PAL["ink"], anchor="middle")
+        c.text(gx, yb2 + 28, l2, size=9.6, fill=PAL["graphite"], anchor="middle")
     c.line(p2[0], yb2, p2[0] + p2[2], yb2, stroke=PAL["axis"], sw=1.2)
 
-    # (c) Threading RL-to-BC Distillation (H=8 Closed-Loop 11%->89%, 2-Step ODE 76.7%, 9.3x Lower Jerk)
-    p3 = (790, 40, 320, 218)
-    c.subplot_header(p3[0], 22, "(c) Threading RL-to-BC Policy Distillation")
+    # (c) Threading RL-to-BC Distillation Success Rate (%) — pure percentage axis
+    p3 = (690, 40, 208, 218)
+    c.subplot_header(p3[0], 22, "(c) RL-to-BC Success (%)")
     sy3 = c.setup_bar_axes(
         p3, (0, 108),
-        [(0, "0%"), (20, "20%"), (40, "40%"), (60, "60%"), (80, "80%"), (100, "100%")],
-        "Success (%) or Norm. Jerk", "Closed-Loop Deployment Regime"
+        [(0, "0%"), (25, "25%"), (50, "50%"), (75, "75%"), (100, "100%")],
+        "Success Rate (%)", "Horizon & Mode (100 Eps)", y_label_offset=38.0
     )
 
     def get_dist(pol: str, h: str, k: str, mode: str) -> dict:
@@ -1216,34 +1232,58 @@ def build_fig08(repo: Path, out_dir: Path) -> Path:
     s_h8_z = float(get_dist("Student_FPOInit_FrozenViT", "8", "10", "zero")["success_rate"]) * 100
     t_h8_r = float(get_dist("Teacher_FPO++_7.2M", "8", "10", "random")["success_rate"]) * 100
     s_h8_r = float(get_dist("Student_FPOInit_FrozenViT", "8", "10", "random")["success_rate"]) * 100
-    t_k2_r = float(get_dist("Teacher_FPO++_7.2M", "16", "2", "random")["success_rate"]) * 100
-    s_k2_r = float(get_dist("Student_FPOInit_FrozenViT", "16", "2", "random")["success_rate"]) * 100
-    t_jk = float(get_dist("Teacher_FPO++_7.2M", "8", "10", "zero").get("action_jerk", 1.164))
-    s_jk = float(get_dist("Student_FPOInit_FrozenViT", "8", "10", "zero").get("action_jerk", 0.125))
+    t_h16_z = float(get_dist("Teacher_FPO++_7.2M", "16", "10", "zero")["success_rate"]) * 100
+    s_h16_z = float(get_dist("Student_FPOInit_FrozenViT", "16", "10", "zero")["success_rate"]) * 100
 
-    comp = [
-        ("H=8 Zero\nSR (%)", t_h8_z, s_h8_z, "%"),
-        ("H=8 Stoch\nSR (%)", t_h8_r, s_h8_r, "%"),
-        ("2-Step ODE\nStoch (%)", t_k2_r, s_k2_r, "%"),
-        ("Action Jerk\n(x100 ↓9.3x)", t_jk * 80.0, s_jk * 80.0, "jk"),
+    comp_sr = [
+        ("H=8\nZero", t_h8_z, s_h8_z, True),
+        ("H=8\nStoch", t_h8_r, s_h8_r, True),
+        ("H=16\nZero", t_h16_z, s_h16_z, False),
     ]
-    gw3 = p3[2] / len(comp)
-    bw3 = 23
+    gw3 = p3[2] / len(comp_sr)
+    bw3 = 20
     yb3 = p3[1] + p3[3]
-    for i, (lbl, vt, vs, kind) in enumerate(comp):
+    for i, (lbl, vt, vs, hi) in enumerate(comp_sr):
         gx = p3[0] + (i + 0.5) * gw3
-        ft = f"{t_jk:.2f}" if kind == "jk" else f"{vt:.0f}%"
-        fs = f"{s_jk:.2f}" if kind == "jk" else f"{vs:.1f}%" if i == 2 else f"{vs:.0f}%"
-        c.draw_bar_with_err(gx - bw3 - 1.5, bw3, yb3, vt, sy3, PAL["grey2"], 0.0, ft, False, 10.2)
-        c.draw_bar_with_err(gx + 1.5, bw3, yb3, vs, sy3, PAL["red"] if i in (0, 3) else PAL["ink"], 0.0, fs, True, 10.5)
+        c.draw_bar_with_err(gx - bw3 - 1.5, bw3, yb3, vt, sy3, PAL["grey2"], 0.0, f"{vt:.0f}%", False, 10.0)
+        c.draw_bar_with_err(gx + 1.5, bw3, yb3, vs, sy3, PAL["red"] if i == 0 else PAL["ink"], 0.0, f"{vs:.0f}%", hi, 10.2)
         l1, l2 = lbl.split("\n")
-        c.text(gx, yb3 + 16, l1, size=10.5, weight="600", fill=PAL["ink"], anchor="middle")
+        c.text(gx, yb3 + 16, l1, size=10.4, weight="600", fill=PAL["ink"], anchor="middle")
         c.text(gx, yb3 + 28, l2, size=9.8, fill=PAL["graphite"], anchor="middle")
     c.line(p3[0], yb3, p3[0] + p3[2], yb3, stroke=PAL["axis"], sw=1.2)
-    c.bar_legend_inline(p3[0] + 6, p3[1] + 13, [
-        ("FPO++ Teacher", PAL["grey2"]),
-        ("Distilled Student", PAL["red"]),
-    ], gap=132)
+    c.bar_legend_inline(p3[0] + 2, p3[1] + 13, [
+        ("Teacher", PAL["grey2"]),
+        ("Student", PAL["red"]),
+    ], gap=92)
+
+    # (d) Action 2nd-Difference Smoothness ||Δ²a|| — independent unscaled axis!
+    p4 = (952, 40, 162, 218)
+    c.subplot_header(p4[0], 22, "(d) 2nd-Diff ||Δ²a||")
+    sy4 = c.setup_bar_axes(
+        p4, (0, 1.38),
+        [(0.0, "0.0"), (0.4, "0.4"), (0.8, "0.8"), (1.2, "1.2")],
+        "Mean ||Δ²a||", "Zero-Noise Horizon", y_label_offset=36.0
+    )
+    t_jk8 = float(get_dist("Teacher_FPO++_7.2M", "8", "10", "zero").get("action_jerk", 1.164))
+    s_jk8 = float(get_dist("Student_FPOInit_FrozenViT", "8", "10", "zero").get("action_jerk", 0.125))
+    t_jk16 = float(get_dist("Teacher_FPO++_7.2M", "16", "10", "zero").get("action_jerk", 0.891))
+    s_jk16 = float(get_dist("Student_FPOInit_FrozenViT", "16", "10", "zero").get("action_jerk", 0.135))
+
+    comp_jk = [
+        ("H=8\n(↓9.3x)", t_jk8, s_jk8, True),
+        ("H=16\n(↓6.6x)", t_jk16, s_jk16, False),
+    ]
+    gw4 = p4[2] / len(comp_jk)
+    bw4 = 20
+    yb4 = p4[1] + p4[3]
+    for i, (lbl, vt, vs, hi) in enumerate(comp_jk):
+        gx = p4[0] + (i + 0.5) * gw4
+        c.draw_bar_with_err(gx - bw4 - 1.5, bw4, yb4, vt, sy4, PAL["grey2"], 0.0, f"{vt:.2f}", False, 10.0)
+        c.draw_bar_with_err(gx + 1.5, bw4, yb4, vs, sy4, PAL["red"] if hi else PAL["ink"], 0.0, f"{vs:.2f}", True, 10.2)
+        l1, l2 = lbl.split("\n")
+        c.text(gx, yb4 + 16, l1, size=10.4, weight="600", fill=PAL["ink"], anchor="middle")
+        c.text(gx, yb4 + 28, l2, size=9.8, fill=PAL["graphite"], anchor="middle")
+    c.line(p4[0], yb4, p4[0] + p4[2], yb4, stroke=PAL["axis"], sw=1.2)
 
     out = out_dir / "fig08_test_time_reranking_and_distillation.svg"
     c.save(out)

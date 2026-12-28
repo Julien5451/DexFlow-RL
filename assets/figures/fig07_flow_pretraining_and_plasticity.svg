@@ -14,36 +14,42 @@
 <text x="50.0" y="67.1" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">100%</text>
 <text x="230.0" y="298.0" font-size="12.0" font-weight="500" fill="#18181B" text-anchor="middle">Prediction Target &amp; Architecture</text>
 <text transform="translate(14.0,148.0) rotate(-90)" font-size="12.0" font-weight="500" fill="#18181B" text-anchor="middle">Success Rate (%)</text>
-<rect x="69.9" y="70.9" width="21.0" height="185.1" fill="#18181B"/>
-<text x="80.4" y="65.9" font-size="10.4" font-weight="700" fill="#18181B" text-anchor="middle">96</text>
-<rect x="93.9" y="70.9" width="21.0" height="185.1" fill="#D9381E"/>
-<text x="104.4" y="65.9" font-size="10.4" font-weight="700" fill="#18181B" text-anchor="middle">96</text>
-<text x="92.4" y="272.0" font-size="10.6" font-weight="700" fill="#18181B" text-anchor="middle">Endpoint</text>
-<text x="92.4" y="284.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">x0 (3k)</text>
-<rect x="138.7" y="78.6" width="21.0" height="177.4" fill="#A1A1AA"/>
-<text x="149.2" y="73.6" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">92</text>
-<rect x="162.7" y="167.3" width="21.0" height="88.7" fill="#D4D4D8"/>
-<text x="173.2" y="162.3" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">46</text>
-<text x="161.2" y="272.0" font-size="10.6" font-weight="500" fill="#18181B" text-anchor="middle">Velocity</text>
-<text x="161.2" y="284.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">u (3k)</text>
-<rect x="207.5" y="109.4" width="21.0" height="146.6" fill="#A1A1AA"/>
-<text x="218.0" y="104.4" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">76</text>
-<rect x="231.5" y="144.1" width="21.0" height="111.9" fill="#D4D4D8"/>
-<text x="242.0" y="139.1" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">58</text>
-<text x="230.0" y="272.0" font-size="10.6" font-weight="500" fill="#18181B" text-anchor="middle">No Geo</text>
-<text x="230.0" y="284.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">Aug (6k)</text>
-<rect x="276.3" y="113.3" width="21.0" height="142.7" fill="#A1A1AA"/>
-<text x="286.8" y="108.3" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">74</text>
-<rect x="300.3" y="128.7" width="21.0" height="127.3" fill="#D4D4D8"/>
-<text x="310.8" y="123.7" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">66</text>
-<text x="298.8" y="272.0" font-size="10.6" font-weight="500" fill="#18181B" text-anchor="middle">1D-UNet</text>
-<text x="298.8" y="284.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">(6k)</text>
-<rect x="345.1" y="163.4" width="21.0" height="92.6" fill="#A1A1AA"/>
-<text x="355.6" y="158.4" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">48</text>
-<rect x="369.1" y="244.4" width="21.0" height="11.6" fill="#D4D4D8"/>
-<text x="379.6" y="239.4" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">6</text>
-<text x="367.6" y="272.0" font-size="10.6" font-weight="500" fill="#18181B" text-anchor="middle">Noise</text>
-<text x="367.6" y="284.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">eps (6k)</text>
+<rect x="67.2" y="70.9" width="18.0" height="185.1" fill="#18181B"/>
+<text x="76.2" y="65.9" font-size="10.4" font-weight="700" fill="#18181B" text-anchor="middle">96</text>
+<rect x="88.2" y="70.9" width="18.0" height="185.1" fill="#D9381E"/>
+<text x="97.2" y="65.9" font-size="10.4" font-weight="700" fill="#18181B" text-anchor="middle">96</text>
+<text x="86.7" y="272.0" font-size="10.6" font-weight="700" fill="#18181B" text-anchor="middle">x0</text>
+<text x="86.7" y="284.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">(3k)</text>
+<rect x="124.5" y="78.6" width="18.0" height="177.4" fill="#A1A1AA"/>
+<text x="133.5" y="73.6" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">92</text>
+<rect x="145.5" y="167.3" width="18.0" height="88.7" fill="#D4D4D8"/>
+<text x="154.5" y="162.3" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">46</text>
+<text x="144.0" y="272.0" font-size="10.6" font-weight="500" fill="#18181B" text-anchor="middle">u</text>
+<text x="144.0" y="284.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">(3k)</text>
+<rect x="181.8" y="97.9" width="18.0" height="158.1" fill="#18181B"/>
+<text x="190.8" y="92.9" font-size="10.4" font-weight="700" fill="#18181B" text-anchor="middle">82</text>
+<rect x="202.8" y="94.0" width="18.0" height="162.0" fill="#D9381E"/>
+<text x="211.8" y="89.0" font-size="10.4" font-weight="700" fill="#18181B" text-anchor="middle">84</text>
+<text x="201.3" y="272.0" font-size="10.6" font-weight="700" fill="#18181B" text-anchor="middle">x0</text>
+<text x="201.3" y="284.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">(6k)</text>
+<rect x="239.2" y="82.4" width="18.0" height="173.6" fill="#A1A1AA"/>
+<text x="248.2" y="77.4" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">90</text>
+<rect x="260.2" y="151.9" width="18.0" height="104.1" fill="#D4D4D8"/>
+<text x="269.2" y="146.9" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">54</text>
+<text x="258.7" y="272.0" font-size="10.6" font-weight="500" fill="#18181B" text-anchor="middle">u</text>
+<text x="258.7" y="284.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">(6k)</text>
+<rect x="296.5" y="109.4" width="18.0" height="146.6" fill="#A1A1AA"/>
+<text x="305.5" y="104.4" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">76</text>
+<rect x="317.5" y="144.1" width="18.0" height="111.9" fill="#D4D4D8"/>
+<text x="326.5" y="139.1" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">58</text>
+<text x="316.0" y="272.0" font-size="10.6" font-weight="500" fill="#18181B" text-anchor="middle">No Aug</text>
+<text x="316.0" y="284.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">(6k)</text>
+<rect x="353.8" y="163.4" width="18.0" height="92.6" fill="#A1A1AA"/>
+<text x="362.8" y="158.4" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">48</text>
+<rect x="374.8" y="244.4" width="18.0" height="11.6" fill="#D4D4D8"/>
+<text x="383.8" y="239.4" font-size="10.4" font-weight="500" fill="#3F3F46" text-anchor="middle">6</text>
+<text x="373.3" y="272.0" font-size="10.6" font-weight="500" fill="#18181B" text-anchor="middle">eps</text>
+<text x="373.3" y="284.0" font-size="10.0" font-weight="400" fill="#3F3F46" text-anchor="middle">(6k)</text>
 <line x1="58.0" y1="256.0" x2="402.0" y2="256.0" stroke="#27272A" stroke-width="1.2"/>
 <rect x="64.0" y="44.0" width="10.0" height="10.0" fill="#18181B"/>
 <text x="79.0" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">Zero-Noise (%)</text>
@@ -81,7 +87,7 @@
 <rect x="474.0" y="44.0" width="10.0" height="10.0" fill="#18181B"/>
 <text x="489.0" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">Core Net</text>
 <rect x="570.0" y="44.0" width="10.0" height="10.0" fill="#D9381E"/>
-<text x="585.0" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">FiLM Layers (82.6%)</text>
+<text x="585.0" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">FiLM Layers (82.7%)</text>
 <text x="800.0" y="22.0" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="start">(c) BC Convergence vs. RL Plasticity</text>
 <line x1="796.0" y1="256.0" x2="800.0" y2="256.0" stroke="#3F3F46" stroke-width="1.1"/>
 <text x="792.0" y="260.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">0%</text>
@@ -139,12 +145,12 @@
 <circle cx="1006.7" cy="209.3" r="2.8" fill="#A1A1AA" stroke="#FFFFFF" stroke-width="1.2"/>
 <circle cx="1058.3" cy="212.7" r="2.8" fill="#A1A1AA" stroke="#FFFFFF" stroke-width="1.2"/>
 <circle cx="1110.0" cy="192.7" r="2.8" fill="#A1A1AA" stroke="#FFFFFF" stroke-width="1.2"/>
-<line x1="874.0" y1="168.0" x2="892.0" y2="168.0" stroke="#18181B" stroke-width="2.4"/>
-<text x="898.0" y="172.0" font-size="11.5" font-weight="600" fill="#18181B" text-anchor="start">6k BC → RL Zero (100.0%)</text>
-<line x1="874.0" y1="184.5" x2="892.0" y2="184.5" stroke="#D9381E" stroke-width="2.4"/>
-<text x="898.0" y="188.5" font-size="11.5" font-weight="600" fill="#18181B" text-anchor="start">6k BC → RL Stoch (88.3%)</text>
-<line x1="874.0" y1="201.0" x2="892.0" y2="201.0" stroke="#71717A" stroke-width="1.8" stroke-dasharray="5,3"/>
-<text x="898.0" y="205.0" font-size="11.5" font-weight="400" fill="#18181B" text-anchor="start">1k BC → RL Zero (91.7%)</text>
-<line x1="874.0" y1="217.5" x2="892.0" y2="217.5" stroke="#A1A1AA" stroke-width="1.8" stroke-dasharray="4,3"/>
-<text x="898.0" y="221.5" font-size="11.5" font-weight="400" fill="#18181B" text-anchor="start">1k BC → RL Stoch (31.7%)</text>
+<line x1="870.0" y1="144.0" x2="888.0" y2="144.0" stroke="#18181B" stroke-width="2.4"/>
+<text x="894.0" y="148.0" font-size="11.5" font-weight="600" fill="#18181B" text-anchor="start">6k BC → RL Zero (@25: 96.7%)</text>
+<line x1="870.0" y1="159.5" x2="888.0" y2="159.5" stroke="#D9381E" stroke-width="2.4"/>
+<text x="894.0" y="163.5" font-size="11.5" font-weight="600" fill="#18181B" text-anchor="start">6k BC → RL Stoch (@25: 88.3%)</text>
+<line x1="870.0" y1="175.0" x2="888.0" y2="175.0" stroke="#71717A" stroke-width="1.8" stroke-dasharray="5,3"/>
+<text x="894.0" y="179.0" font-size="11.5" font-weight="400" fill="#18181B" text-anchor="start">1k BC → RL Zero (@25: 95.0%)</text>
+<line x1="870.0" y1="190.5" x2="888.0" y2="190.5" stroke="#A1A1AA" stroke-width="1.8" stroke-dasharray="4,3"/>
+<text x="894.0" y="194.5" font-size="11.5" font-weight="400" fill="#18181B" text-anchor="start">1k BC → RL Stoch (@25: 21.7%)</text>
 </svg>

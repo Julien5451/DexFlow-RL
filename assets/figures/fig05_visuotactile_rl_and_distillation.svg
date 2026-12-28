@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1140" height="332" viewBox="0 0 1140 332" style="font-family:Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif; background:#FFFFFF;">
 <rect x="0" y="0" width="1140" height="332" fill="#FFFFFF"/>
-<text x="58.0" y="22.0" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="start">(a) Lift Contact Physics (mj_contactForce)</text>
+<text x="58.0" y="22.0" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="start">(a) Lift Contact Stats (mj_contactForce)</text>
 <text x="50.0" y="262.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">0</text>
 <line x1="58.0" y1="216.1" x2="334.0" y2="216.1" stroke="#EAECEF" stroke-width="1.0"/>
 <text x="50.0" y="220.1" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">50</text>
@@ -13,30 +13,30 @@
 <line x1="58.0" y1="48.4" x2="334.0" y2="48.4" stroke="#EAECEF" stroke-width="1.0"/>
 <text x="50.0" y="52.4" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">250</text>
 <text x="196.0" y="300.0" font-size="12.0" font-weight="500" fill="#18181B" text-anchor="middle">Lift-Phase Contact Metric</text>
-<text transform="translate(18.0,149.0) rotate(-90)" font-size="12.0" font-weight="500" fill="#18181B" text-anchor="middle">Force (N) or Frame Ratio (%)</text>
+<text transform="translate(18.0,149.0) rotate(-90)" font-size="12.0" font-weight="500" fill="#18181B" text-anchor="middle">Summed |Fn| (N) or Share (%)</text>
 <rect x="78.0" y="161.3" width="24.0" height="96.7" fill="#D4D4D8"/>
-<text x="90.0" y="156.3" font-size="10.5" font-weight="500" fill="#3F3F46" text-anchor="middle">115.3</text>
+<text x="90.0" y="156.3" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">115N</text>
 <rect x="106.0" y="69.7" width="24.0" height="188.3" fill="#D9381E"/>
-<text x="118.0" y="64.7" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">224.6</text>
-<text x="104.0" y="274.0" font-size="10.8" font-weight="600" fill="#18181B" text-anchor="middle">Normal</text>
-<text x="104.0" y="287.0" font-size="10.2" font-weight="400" fill="#3F3F46" text-anchor="middle">Force (N)</text>
+<text x="118.0" y="64.7" font-size="10.2" font-weight="700" fill="#18181B" text-anchor="middle">225N</text>
+<text x="104.0" y="274.0" font-size="10.8" font-weight="600" fill="#18181B" text-anchor="middle">Summed</text>
+<text x="104.0" y="287.0" font-size="10.2" font-weight="400" fill="#3F3F46" text-anchor="middle">|Fn| (N)</text>
 <rect x="170.0" y="211.0" width="24.0" height="47.0" fill="#D4D4D8"/>
-<text x="182.0" y="206.0" font-size="10.5" font-weight="500" fill="#3F3F46" text-anchor="middle">56.1</text>
+<text x="182.0" y="206.0" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">56%</text>
 <rect x="198.0" y="178.1" width="24.0" height="79.9" fill="#18181B"/>
-<text x="210.0" y="173.1" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">95.3</text>
+<text x="210.0" y="173.1" font-size="10.2" font-weight="700" fill="#18181B" text-anchor="middle">95%</text>
 <text x="196.0" y="274.0" font-size="10.8" font-weight="600" fill="#18181B" text-anchor="middle">Dual-Hand</text>
 <text x="196.0" y="287.0" font-size="10.2" font-weight="400" fill="#3F3F46" text-anchor="middle">Frames (%)</text>
 <rect x="262.0" y="218.1" width="24.0" height="39.9" fill="#D4D4D8"/>
-<text x="274.0" y="213.1" font-size="10.5" font-weight="500" fill="#3F3F46" text-anchor="middle">47.5</text>
+<text x="274.0" y="213.1" font-size="10.2" font-weight="500" fill="#3F3F46" text-anchor="middle">48%</text>
 <rect x="290.0" y="211.7" width="24.0" height="46.3" fill="#18181B"/>
-<text x="302.0" y="206.7" font-size="10.5" font-weight="700" fill="#18181B" text-anchor="middle">55.2</text>
-<text x="288.0" y="274.0" font-size="10.8" font-weight="600" fill="#18181B" text-anchor="middle">Near-Slip</text>
+<text x="302.0" y="206.7" font-size="10.2" font-weight="700" fill="#18181B" text-anchor="middle">55%</text>
+<text x="288.0" y="274.0" font-size="10.8" font-weight="600" fill="#18181B" text-anchor="middle">Slip Proxy</text>
 <text x="288.0" y="287.0" font-size="10.2" font-weight="400" fill="#3F3F46" text-anchor="middle">(&gt;0.8, %)</text>
 <line x1="58.0" y1="258.0" x2="334.0" y2="258.0" stroke="#27272A" stroke-width="1.2"/>
 <rect x="64.0" y="44.0" width="10.0" height="10.0" fill="#D4D4D8"/>
 <text x="79.0" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">Base BC</text>
 <rect x="160.0" y="44.0" width="10.0" height="10.0" fill="#D9381E"/>
-<text x="175.0" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">FPO++ (1.95x Force)</text>
+<text x="175.0" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">FPO++ (1.95x |Fn|)</text>
 <text x="402.0" y="22.0" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="start">(b) Visuo-Tactile RL &amp; Cross-Modal Distillation</text>
 <text x="394.0" y="262.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">0%</text>
 <line x1="402.0" y1="217.6" x2="808.0" y2="217.6" stroke="#EAECEF" stroke-width="1.0"/>
@@ -83,10 +83,10 @@
 <text x="767.4" y="287.0" font-size="10.2" font-weight="400" fill="#3F3F46" text-anchor="middle">Torque</text>
 <line x1="402.0" y1="258.0" x2="808.0" y2="258.0" stroke="#27272A" stroke-width="1.2"/>
 <rect x="408.0" y="44.0" width="10.0" height="10.0" fill="#18181B"/>
-<text x="423.0" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">7-Perturbation Mean (%)</text>
-<rect x="592.4" y="44.0" width="10.0" height="10.0" fill="#D9381E"/>
-<text x="607.4" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">Occlusion + Slip (%)</text>
-<text x="874.0" y="22.0" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="start">(c) Action Jerk (↓ 4.2–6.8x)</text>
+<text x="423.0" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">7-Shift Mean (%)</text>
+<rect x="554.0" y="44.0" width="10.0" height="10.0" fill="#D9381E"/>
+<text x="569.0" y="53.0" font-size="11.5" font-weight="500" fill="#18181B" text-anchor="start">Occ + 0.25x μ + 2.5x M (%)</text>
+<text x="874.0" y="22.0" font-size="13.5" font-weight="600" fill="#18181B" text-anchor="start">(c) Action 2nd-Diff ||Δ²a||</text>
 <text x="866.0" y="262.0" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">0.0</text>
 <line x1="874.0" y1="204.8" x2="1110.0" y2="204.8" stroke="#EAECEF" stroke-width="1.0"/>
 <text x="866.0" y="208.8" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">0.5</text>
@@ -97,7 +97,7 @@
 <line x1="874.0" y1="45.3" x2="1110.0" y2="45.3" stroke="#EAECEF" stroke-width="1.0"/>
 <text x="866.0" y="49.3" font-size="11.5" font-weight="400" fill="#3F3F46" text-anchor="end">2.0</text>
 <text x="992.0" y="300.0" font-size="12.0" font-weight="500" fill="#18181B" text-anchor="middle">Policy Family</text>
-<text transform="translate(836.0,149.0) rotate(-90)" font-size="12.0" font-weight="500" fill="#18181B" text-anchor="middle">Mean Action Jerk</text>
+<text transform="translate(836.0,149.0) rotate(-90)" font-size="12.0" font-weight="500" fill="#18181B" text-anchor="middle">Mean ||Δ²a|| (7 Shifts)</text>
 <rect x="885.1" y="69.3" width="25.0" height="188.7" fill="#D4D4D8"/>
 <text x="897.6" y="64.3" font-size="10.5" font-weight="500" fill="#3F3F46" text-anchor="middle">1.77</text>
 <text x="897.6" y="274.0" font-size="10.4" font-weight="500" fill="#18181B" text-anchor="middle">Vision</text>
