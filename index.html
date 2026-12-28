@@ -236,10 +236,11 @@
       background: #18181B;
       box-shadow: 0 8px 26px rgba(24, 24, 27, 0.08);
     }
-    .hero-video-frame video {
+    .hero-video-frame video,
+    .clip-card video.dual-view {
       width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
       display: block;
     }
     .hero-caption {
@@ -740,8 +741,8 @@
           <video src="assets/clips/track2b_dr_occ24_pass.mp4" autoplay loop muted playsinline controls preload="metadata"></video>
         </div>
         <figcaption class="hero-caption">
-          <span class="lang-en"><code>TwoArmBoxCleanup</code> (24-DoF Inspire Hands) · Simulation trial under 24×24 main-camera patch occlusion after DR tuning (14% → 80% SR).</span>
-          <span class="lang-zh"><code>TwoArmBoxCleanup</code>（双臂 24 自由度灵巧手）· 主相机 24×24 局部遮挡下 DR 微调策略的成功抓取仿真回放（成功率 14% → 80%）。</span>
+          <span class="lang-en"><code>TwoArmBoxCleanup</code> · DR FPO++ closes the box in simulation (left). The policy reads the 84×84 main-camera image (right) every 16 steps with the central 24×24 pixels masked.</span>
+          <span class="lang-zh"><code>TwoArmBoxCleanup</code> · 左侧是 DR FPO++ 双手合盖成功的仿真回放。右侧是策略每 16 步读取一次的 84×84 主相机图像，中央 24×24 像素被遮挡。</span>
         </figcaption>
       </figure>
     </section>
@@ -886,16 +887,16 @@
             </div>
 
             <div class="clip-card">
-              <video src="assets/clips/track2b_dr_occ24_pass.mp4" loop muted playsinline controls preload="none"></video>
+              <video class="dual-view" src="assets/clips/track2b_dr_occ24_pass.mp4" loop muted playsinline controls preload="metadata"></video>
               <div class="clip-body">
                 <div>
-                  <div class="clip-title"><code>DR FPO++</code> · 24×24 Main-Cam Patch</div>
+                  <div class="clip-title"><code>DR FPO++</code> · <span class="lang-en">24×24 Main Camera Mask</span><span class="lang-zh">主相机 24×24 遮挡</span></div>
                   <div class="clip-note">
-                    <span class="lang-en">Domain-randomized fine-tuning lifts partial main-camera occlusion from 14% to 80%.</span>
-                    <span class="lang-zh">混合域随机化微调将主相机 24×24 局部遮挡成功率从 14% 提升至 80%。</span>
+                    <span class="lang-en">Simulation on the left, actual main-camera input on the right, refreshed every 16 steps. Under this mask, DR fine-tuning raised success from 14% to 80%.</span>
+                    <span class="lang-zh">左侧为仿真回放，右侧为策略实际读取的主相机图像，每 16 步更新一次。在该遮挡条件下，域随机化微调将成功率从 14% 提升至 80%。</span>
                   </div>
                 </div>
-                <span class="badge badge-hi">Group SR: 80% (50 eps)</span>
+                <span class="badge badge-hi"><span class="lang-en">Group SR: 80% (50 eps)</span><span class="lang-zh">评测成功率 80%（50 回合）</span></span>
               </div>
             </div>
           </div>
