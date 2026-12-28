@@ -237,19 +237,19 @@ def build_keyframe_grid(th: TextHelper, root: Path, out_png: Path, tmp_dir: Path
             [1.0, 5.5, 11.0, 17.5],
         ),
         (
-            "CASE 1 (PASS)  Online FPO++ | 5.0x Heavy Lid Mass (66% SR; Visuo-Tac 88%) — Synchronized dual-hand closure",
+            "CASE 1 (PASS)  Online FPO++ | 5.0x Heavy Lid Mass (66% SR; Actor-Critic contact 88%) — Bilateral closure",
             ACCENT_GREEN,
             root / "results/track2_robustness_boxcleanup/videos/FPO++_960k_h8_high_mass_5.0x.mp4",
             [21.0, 24.5, 28.0, 32.2],
         ),
         (
-            "CASE 2 (FAIL)  Clean-Sim FPO++ | Main-Cam 24x24 Occlusion (14% SR) — Multi-view DR recovers to 80%, Tactile Critic 84% Occ+Slip",
+            "CASE 2 (FAIL)  Clean-Sim FPO++ | Main-Cam 24x24 Patch (14% SR) — DR fine-tuning reaches 80%; Critic-only contact 84% combined stress",
             ACCENT_AMBER,
             root / "results/track2_robustness_boxcleanup/videos/FPO++_960k_h8_occlude_agentview_24px.mp4",
             [1.0, 6.0, 12.0, 18.0],
         ),
         (
-            "CASE 3 (PASS)  Online FPO++ | 14-DoF Threading (92.5% vs 16% BC) — RL-to-BC distillation restores H=8 (89%, 9.3x lower jerk)",
+            "CASE 3 (PASS)  Online FPO++ | 14-DoF Threading (92.5% @ 7.2M vs 16% BC) — RL-to-BC distillation: H=8 zero-noise 11% -> 89%",
             ACCENT_GREEN,
             root / "results/track1_threading_fpo++_s0/videos/eval_step_6000000_2026-11-25_09-10-50.mp4",
             [11.0, 14.0, 17.0, 19.8],
@@ -295,7 +295,7 @@ def build_keyframe_grid(th: TextHelper, root: Path, out_png: Path, tmp_dir: Path
     h_vf = ",".join([
         f"drawbox=x=0:y=0:w=1340:h=5:color={ACCENT_BLUE}:t=fill",
         th.draw("DexFlow-RL: Success vs. Failure Visual Case Studies (24-DoF Inspire Hands & 14-DoF Threading)", 20, 16, 22, TEXT_WHITE, bold=True),
-        th.draw("Chronological keyframes (Approach -> Grasp -> Lift/Align -> Outcome) from verified MuJoCo/Robosuite rollouts", 20, 48, 15, TEXT_MUTED, bold=False),
+        th.draw("Chronological keyframes (Approach -> Grasp -> Lift/Align -> Outcome) from MuJoCo/Robosuite simulation rollouts", 20, 48, 15, TEXT_MUTED, bold=False),
     ])
     run_ffmpeg([
         "-f", "lavfi", "-i", f"color=c={BG_DARK}:s=1340x78:d=1",
@@ -340,14 +340,14 @@ def main() -> None:
         s0 = tmp_dir / "s0_title.mp4"
         make_title_card(
             th, s0, duration=3.5,
-            kicker="DEXFLOW-RL  |  SINGLE RTX 4090  |  FLOW MATCHING ONLINE RL & SIM2REAL",
-            title="Flow Policy Post-Training for Dexterous Manipulation",
-            subtitle="Online RL Trust-Region Diagnostics, Visuo-Tactile Fusion, Distillation & Sim2Real",
+            kicker="DEXFLOW-RL  |  SINGLE RTX 4090  |  FLOW MATCHING ONLINE RL  |  SIMULATION STUDY",
+            title="Post-Training Flow Policies for Dexterous Manipulation",
+            subtitle="Trust-region diagnostics, perturbation robustness, contact signals & RL-to-BC distillation",
             bullets=[
-                "1.  24-DoF Inspire Hands:  76.5% Pretrained BC -> 99.5% FPO++ (7.5x less hand desync)",
-                "2.  14-DoF Threading:      16.0% BC -> 92.5% FPO++ | RL-to-BC H=8: 11% -> 89% (9.3x lower jerk)",
-                "3.  Sim2Real & Tactile:    14-Cond DR 42.1->78.6% | 100ms Skip 95-98% | 3-Seed Critic 74.6%",
-                "4.  20-DoF Shadow Hand:    Flow BC -> FPO-ASPO leads 7/7 regimes (2.72x over Gaussian PPO)",
+                "1.  24-DoF Inspire Hands:  76.5% BC (H=8) -> 99.5% FPO++ (H=16), 200 eps each",
+                "2.  14-DoF Threading:      16.0% BC -> 92.5% FPO++ @ 7.2M | RL-to-BC H=8: 11% -> 89%",
+                "3.  Perturbations:         14-cond 72.0% -> 78.6% (DR) | 100 ms offset [2:16]: 60% -> 97%",
+                "4.  Contact & Shadow Hand: 3-seed critic 52.9% -> 74.6% | ASPO 7.53 vs FPO++ 6.16 goals/ep",
             ],
             footer="Built upon amazon-far/fpo-control  |  github.com/Julien5451/DexFlow-RL",
         )
@@ -361,12 +361,12 @@ def main() -> None:
             header_tag="SCENE 1 / 5  |  24-DoF BIMANUAL INSPIRE HANDS  |  GRASP SYNCHRONIZATION",
             header_title="TwoArmBoxCleanup: Pretrained Flow-BC (Fail) vs. Online FPO++ RL (Success)",
             left_label="FAIL: Pretrained Flow-BC (H=8, 76.5% SR, 2.3x speed)",
-            left_sub="Left-right hand desync (PC2=14.3%) stalls lid on rim",
+            left_sub="Finger-command PC2 variance 14.3%; lid stalls on rim",
             left_color=ACCENT_RED,
             right_label="SUCCESS: Online FPO++ (H=16, 99.5% SR)",
-            right_sub="Synchronized closure: 1.95x lift force, 7.5x lower PC2 desync",
+            right_sub="1.95x lift-phase normal force; PC2 variance 14.3% -> 1.9%",
             right_color=ACCENT_GREEN,
-            footer_note="Contact Physics: Premature approach force 34x lower (19.2 -> 0.56 N); dual-hand lift 56.1% -> 95.3%",
+            footer_note="Simulated contact: approach collision force 19.2 -> 0.56 N; bilateral contact frames 56.1% -> 95.3%",
         )
 
         s2 = tmp_dir / "s2_mass5x.mp4"
@@ -375,15 +375,15 @@ def main() -> None:
             left_vid=v_bc_mass, left_start=0.0, left_dur=19.8,
             right_vid=v_fpo_mass, right_start=19.95, right_dur=13.1,
             out_dur=9.0,
-            header_tag="SCENE 2 / 5  |  ZERO-SHOT PHYSICAL PERTURBATION  |  5.0x HEAVY PAYLOAD",
+            header_tag="SCENE 2 / 5  |  UNSEEN PHYSICAL PERTURBATION  |  5.0x HEAVY LID",
             header_title="5.0x Heavy Lid Mass (No Domain Randomization): BC 6% vs. FPO++ 66%",
             left_label="FAIL: Pretrained Flow-BC (5.0x Mass -> 6% SR)",
-            left_sub="Shallow asymmetric grasp (0.25 Nm) drops heavy lid",
+            left_sub="Lid tips and slips out during the lift",
             left_color=ACCENT_RED,
-            right_label="SUCCESS: Online FPO++ (5.0x Mass -> 66% SR; Visuo-Tac 88%)",
-            right_sub="-2.4 cm deeper wrist seating & +26.4% firmer finger closure",
+            right_label="SUCCESS: Online FPO++ (5.0x Mass -> 66% SR, 50 eps)",
+            right_sub="Nominal kinematics: wrist 2.4 cm lower, peak flexion +26.4%",
             right_color=ACCENT_GREEN,
-            footer_note="Emergent Physical Margin: Online RL gains +60% on 5x mass & +74% on 0.5x stiffness without DR",
+            footer_note="Without DR: online RL adds +60 pp on 5x mass and +74 pp on 0.5x stiffness (vs. BC)",
         )
 
         s3 = tmp_dir / "s3_occ_recovery.mp4"
@@ -391,18 +391,18 @@ def main() -> None:
             th, s3,
             vid=v_fpo_occ, vid_start=0.0, vid_dur=19.8,
             out_dur=9.0,
-            header_tag="SCENE 3 / 5  |  VISUAL OCCLUSION & LATENCY  |  SIM2REAL & VISUO-TACTILE FIXES",
-            header_title="Failure Under 24x24 Main-Camera Occlusion & Targeted Mitigations",
-            left_label="FAIL: Clean-Sim FPO++ under Main-Cam Occlusion (14% SR)",
+            header_tag="SCENE 3 / 5  |  CAMERA OCCLUSION & DELAY  |  SIMULATED MITIGATIONS",
+            header_title="Failure Under 24x24 Main-Camera Patch & Targeted Mitigations",
+            left_label="FAIL: Clean-Sim FPO++ under Main-Cam Patch (14% SR)",
             left_color=ACCENT_RED,
-            card_title="VERIFIED MITIGATIONS (SIM2REAL & VISUO-TACTILE RL)",
+            card_title="MITIGATIONS EVALUATED IN SIMULATION",
             card_rows=[
-                ("Multi-View Domain Randomization (Frozen ViT)", "14-cond mean: 42.1% -> 78.6% | Main occlusion: 14% -> 80%", ACCENT_GREEN),
-                ("Zero-Training Action-Chunk Prefix Skip [2:16]", "100ms delay: ~60% -> 95-98% (86-89% w/ jitter + 15% drop)", ACCENT_BLUE),
-                ("Two-Stream Privileged Tactile + Torque Critic", "Occ+Slip: 30% -> 84% | 3-seed 7-stress: 52.9% -> 74.6%", ACCENT_GREEN),
-                ("Cross-Modal Distilled Vision / Torque Students", "Retains 92%-96% robustness at 4.2-6.8x lower action jerk", ACCENT_AMBER),
+                ("Mixed Domain Randomization (Frozen ViT)", "14-cond mean: 72.0% -> 78.6% | Main-cam patch: 14% -> 80%", ACCENT_GREEN),
+                ("Fixed-Length Offset [0:14] -> [2:16], No Retraining", "100 ms: DR 60% -> 97% | FPO++ 51% -> 95% (100 eps/cell)", ACCENT_BLUE),
+                ("Critic-Only Contact + Torque (Training Only)", "Combined stress: 30% -> 84% | 3-seed critic: 52.9% -> 74.6%", ACCENT_GREEN),
+                ("Cross-Modal Distilled Students (No Touch / Torque)", "7-shift mean 63.1% / 60.3% | command ||Δ²a|| 0.26 / 0.42", ACCENT_AMBER),
             ],
-            footer_note="Takeaway: Clean-sim RL overfits third-person pixels; multi-view DR + tactile critics restore robustness",
+            footer_note="Takeaway: DR gain concentrates on the main-cam patch; contact signals in the critic help combined stress",
         )
 
         s4 = tmp_dir / "s4_threading.mp4"
@@ -412,14 +412,14 @@ def main() -> None:
             right_vid=v_thread_fpo, right_start=10.25, right_dur=10.15,
             out_dur=9.5,
             header_tag="SCENE 4 / 5  |  14-DoF SUB-MILLIMETER THREADING  |  ONLINE RL & DISTILLATION",
-            header_title="TwoArmThreading (0 -> 7.20M): Early Policy (Fail) vs. FPO++ (92.5% SR)",
-            left_label="FAIL: Pretrained BC (16.0% SR; Vanilla FPO 68.0%)",
-            left_sub="Misses tripod eyelet; ASPO stalls at 45.0% (3x neg grad)",
+            header_title="TwoArmThreading: Early Policy (Fail) vs. FPO++ Online RL (Success)",
+            left_label="FAIL: Early policy (48k steps; BC 16.0% SR)",
+            left_sub="Misses the needle eyelet during insertion",
             left_color=ACCENT_RED,
-            right_label="SUCCESS: FPO++ (92.5% SR) + RL-to-BC Distillation",
-            right_sub="Modified Huber bounds ratio [0.88, 1.30]; H=8 distilled -> 89%",
+            right_label="SUCCESS: FPO++ rollout @ 6.0M (92.5% SR @ 7.2M)",
+            right_sub="Modified Huber + per-sample clipping: ratios in [0.89, 1.30]",
             right_color=ACCENT_GREEN,
-            footer_note="RL-to-BC Distillation: Restores high-frequency H=8 control (11% -> 89%) & cuts action jerk 9.3x",
+            footer_note="RL-to-BC distillation: H=8 zero-noise 11% -> 89%; command ||Δ²a|| 1.164 -> 0.125",
         )
 
         s5 = tmp_dir / "s5_bon_and_track8.mp4"
@@ -427,32 +427,32 @@ def main() -> None:
             th, s5,
             vid=v_bon_n32, vid_start=0.0, vid_dur=4.95,
             out_dur=7.5,
-            header_tag="SCENE 5 / 5  |  TEST-TIME RERANKING & ISAACLAB 4096-ENV SCALING",
-            header_title="Test-Time Q-Critic (+1.0 ms) & 20-DoF Shadow Hand Multimodal BC->RL",
-            left_label="SUCCESS: Best-of-N Q-Critic Reranking (N=32, +1.0 ms)",
-            left_color=ACCENT_GREEN,
+            header_tag="SCENE 5 / 5  |  TEST-TIME RERANKING, PRETRAINING & ISAACLAB",
+            header_title="Test-Time Q-Critic Reranking & 20-DoF Shadow Hand BC -> RL",
+            left_label="ROLLOUT: Best-of-N Q-Critic Reranking (BC, N=32)",
+            left_color=ACCENT_BLUE,
             card_title="PRETRAINING, RERANKING & ISAACLAB HIGHLIGHTS",
             card_rows=[
-                ("Test-Time Best-of-N Q-Critic Evaluation", "BoxCleanup BC: 41.2% -> 72.5% (+1ms); N=64 overoptimizes", ACCENT_BLUE),
-                ("Flow Pretraining & BC Convergence Plasticity", "Endpoint x0: 96%/96% | 6k converged BC -> 100% RL ceiling", ACCENT_AMBER),
-                ("IsaacLab Unitree-Go2 Trust-Region Stiffness", "At tight eps=0.01: FPO++ outperforms ASPO by 2.71x", ACCENT_BLUE),
-                ("20-DoF Shadow Hand Multimodal BC -> RL", "Flow BC + ASPO: 16.18 std / 7.53 OOD (2.72x Gaussian PPO)", ACCENT_GREEN),
+                ("Test-Time Best-of-N Reranking (BoxCleanup BC)", "41.25% -> 72.5% @ N=32 vs. 67.5% single zero-noise sample", ACCENT_BLUE),
+                ("Flow Pretraining Target (PickPlaceCan)", "Endpoint x0 random SR 96% / 84% (3k / 6k) vs. u 46% / 54%", ACCENT_AMBER),
+                ("IsaacLab Unitree-Go2 (eps = 0.01)", "FPO++ 23.18 vs. ASPO 8.54 return (2.71x)", ACCENT_BLUE),
+                ("20-DoF Shadow Hand, Shared Flow BC -> RL", "6-shift goals/ep: ASPO 7.53 vs. FPO++ 6.16 (Gauss PPO 2.77)", ACCENT_GREEN),
             ],
-            footer_note="Core Theme: Post-training generative manipulation policies via online RL without forgetting",
+            footer_note="Core theme: post-training flow policies with online RL, evaluated in physics simulation",
         )
 
         s6 = tmp_dir / "s6_end.mp4"
         make_title_card(
             th, s6, duration=3.0,
-            kicker="OPEN-SOURCE CODE, CONFIGS, RAW TELEMETRY & REPRODUCIBILITY",
-            title="DexFlow-RL: Full Post-Training & Sim2Real Suite",
+            kicker="OPEN-SOURCE CODE, CONFIGS, RAW LOGS & REPRODUCIBILITY",
+            title="DexFlow-RL: Post-Training Flow Policies in Simulation",
             subtitle="Single RTX 4090  |  MuJoCo & IsaacLab  |  Reproducible Scripts & Vector Figures",
             bullets=[
+                "Project page: julien5451.github.io/DexFlow-RL",
                 "Repository:   github.com/Julien5451/DexFlow-RL",
-                " Foundation:   Built upon open-source FPO++ (arXiv:2602.02481)",
-                "Deployable:   72D privilege-free Normal+Shear tactile sensing (70.4% vs 69.8% oracle)",
+                "Foundation:   Built upon open-source FPO++ (arXiv:2602.02481)",
             ],
-            footer="See README.md, docs/FINAL_REPORT.md, docs/CASE_STUDIES.md & docs/EXPERIMENTS.md",
+            footer="See the project page, README.md, docs/FINAL_REPORT.md & docs/EXPERIMENTS.md",
         )
 
         demo_mp4 = out_dir / "demo_dexflow_rl.mp4"
@@ -461,16 +461,16 @@ def main() -> None:
         sf_title = tmp_dir / "sf_title.mp4"
         make_title_card(
             th, sf_title, duration=3.0,
-            kicker="DEXFLOW-RL  |  QUALITATIVE & PHYSICAL FAILURE DIAGNOSTICS",
+            kicker="DEXFLOW-RL  |  QUALITATIVE FAILURE DIAGNOSTICS IN SIMULATION",
             title="Success vs. Failure Case Comparisons",
             subtitle="Side-by-side rollouts exposing why policies succeed or fail under load, occlusion & precision",
             bullets=[
-                "Case 1:  24-DoF Nominal BoxCleanup  —  Base BC Desync (FAIL) vs. FPO++ Sync Closure (PASS)",
-                "Case 2:  5.0x Heavy Lid Mass OOD    —  Base BC Tip/Drop (FAIL) vs. FPO++ Force Closure (PASS)",
-                "Case 3:  24px Camera Occlusion      —  Clean-Sim FPO++ Pixel Overfit (FAIL -> DR/Tactile Fix)",
-                "Case 4:  14-DoF Needle Threading    —  Early BC Miss (FAIL) vs. FPO++ 7.20M Insertion (PASS)",
+                "Case 1:  24-DoF Nominal BoxCleanup  —  Base BC Stall (FAIL) vs. FPO++ Bilateral Closure (PASS)",
+                "Case 2:  5.0x Heavy Lid Mass        —  Base BC Tip/Drop (FAIL) vs. FPO++ Lift (PASS)",
+                "Case 3:  24x24 Main-Cam Patch       —  Clean-Sim FPO++ 14% (FAIL) -> DR 80% / Contact Critic",
+                "Case 4:  14-DoF Needle Threading    —  Early Policy Miss (FAIL) vs. FPO++ Insertion (PASS)",
             ],
-            footer="See docs/CASE_STUDIES.md for quantitative failure taxonomy, contact physics & recovery paths",
+            footer="Full tables: docs/FINAL_REPORT.md  |  Project page: julien5451.github.io/DexFlow-RL",
         )
         sf_mp4 = out_dir / "success_vs_failure_comparison.mp4"
         concat_videos([sf_title, s1, s2, s3, s4], sf_mp4)
