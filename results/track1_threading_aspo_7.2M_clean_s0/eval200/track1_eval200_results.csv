@@ -1,0 +1,5 @@
+suite,label,n_action_steps,load_ema,sampling_mode,episodes,successes,success_rate,success_rate_se,avg_episode_length,fps,elapsed_sec,checkpoint_path
+ablation_2.4M,ASPO_2.40M_clean,16,False,zero,200,75,0.375,0.03423265984407288,333.67,135.26123792629383,514.3380399779417,/root/autodl-tmp/FPO++/storage/runs/track1_threading_aspo_s0/checkpoints/step_2400000
+ablation_2.4M,ASPO_2.40M_clean,16,False,random,200,48,0.24,0.030199337741083,359.725,140.6141701954917,535.9346066988073,/root/autodl-tmp/FPO++/storage/runs/track1_threading_aspo_s0/checkpoints/step_2400000
+main_7.2M,ASPO_7.20M_clean,16,False,zero,200,170,0.85,0.025248762345905194,248.235,107.4999427394153,478.74444105289876,/root/autodl-tmp/FPO++/storage/runs/track1_threading_aspo_s0/checkpoints/step_7200000
+main_7.2M,ASPO_7.20M_clean,16,False,random,200,89,0.445,0.03514078826662828,323.27,122.69957916190606,547.1901408187114,/root/autodl-tmp/FPO++/storage/runs/track1_threading_aspo_s0/checkpoints/step_7200000

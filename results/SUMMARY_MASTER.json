@@ -16,7 +16,7 @@
     "method": "FPO++ (Per-Sample Modified Huber) @ 7.2M",
     "metric_name": "Zero / Stochastic SR (200 eps)",
     "value": "92.5% / 52.5%",
-    "baseline": "Pretrained BC 16.0%; Vanilla FPO 68.0% @ 7.2M (73.0% @ 2.4M); FPO++ 50.5% @ 2.4M; ASPO 45.0% (run ends @ 2.4M)",
+    "baseline": "Pretrained BC 16.0%; FPO-ASPO 85.0% / 44.5% @ 7.2M (37.5% @ 2.4M); Vanilla FPO 68.0% / 34.0% @ 7.2M (73.0% @ 2.4M); FPO++ 50.5% @ 2.4M",
     "source": "results/track1_threading_eval200/track1_eval200_results.csv"
   },
   {

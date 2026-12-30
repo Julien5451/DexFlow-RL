@@ -5,11 +5,13 @@ main_7.2M,Base_BC_H16_init,16,True,zero,200,32,0.16,0.02592296279363144,371.38,1
 main_7.2M,Base_BC_H16_init,16,True,random,200,10,0.05,0.015411035007422441,389.79,200.60846655343357,403.54727490246296,downloaded_checkpoints/6vqrn614_step_10000
 main_7.2M,FPO++_7.20M,16,False,zero,200,185,0.925,0.01862458053218917,302.63,143.68058405853236,433.56588789075613,/root/autodl-tmp/FPO++/storage/runs/track1_threading_fpo++_s0/checkpoints/step_7200000
 main_7.2M,FPO++_7.20M,16,False,random,200,105,0.525,0.035311117229563836,343.795,160.21146759163287,445.9418609291315,/root/autodl-tmp/FPO++/storage/runs/track1_threading_fpo++_s0/checkpoints/step_7200000
+main_7.2M,ASPO_7.20M,16,False,zero,200,170,0.85,0.025248762345905194,248.235,107.4999427394153,478.74444105289876,/root/autodl-tmp/FPO++/storage/runs/track1_threading_aspo_s0/checkpoints/step_7200000
+main_7.2M,ASPO_7.20M,16,False,random,200,89,0.445,0.03514078826662828,323.27,122.69957916190606,547.1901408187114,/root/autodl-tmp/FPO++/storage/runs/track1_threading_aspo_s0/checkpoints/step_7200000
 main_7.2M,Vanilla_FPO_7.20M,16,False,zero,200,136,0.68,0.03298484500494128,327.1,140.95262103693943,481.2255316786468,/root/autodl-tmp/FPO++/storage/runs/track1_threading_vanilla_fpo_s0/checkpoints/step_7200000
 main_7.2M,Vanilla_FPO_7.20M,16,False,random,200,68,0.34,0.03349626844888845,364.05,143.72852553683654,529.4356128387153,/root/autodl-tmp/FPO++/storage/runs/track1_threading_vanilla_fpo_s0/checkpoints/step_7200000
 ablation_2.4M,FPO++_2.40M,16,False,zero,200,101,0.505,0.03535357124817803,317.19,126.97709879465016,513.8721912801266,/root/autodl-tmp/FPO++/storage/runs/track1_threading_fpo++_s0/checkpoints/step_2400000
 ablation_2.4M,FPO++_2.40M,16,False,random,200,50,0.25,0.030618621784789725,363.43,140.05639905838996,539.9967477992177,/root/autodl-tmp/FPO++/storage/runs/track1_threading_fpo++_s0/checkpoints/step_2400000
-ablation_2.4M,ASPO_2.40M,16,False,zero,200,90,0.45,0.03517811819867572,327.56,131.7264412352514,513.7920630462468,/root/autodl-tmp/FPO++/storage/runs/track1_threading_aspo_s0/checkpoints/step_2400000
-ablation_2.4M,ASPO_2.40M,16,False,random,200,32,0.16,0.02592296279363144,376.335,153.4152488821088,508.4240358658135,/root/autodl-tmp/FPO++/storage/runs/track1_threading_aspo_s0/checkpoints/step_2400000
+ablation_2.4M,ASPO_2.40M,16,False,zero,200,75,0.375,0.03423265984407288,333.67,135.26123792629383,514.3380399779417,/root/autodl-tmp/FPO++/storage/runs/track1_threading_aspo_s0/checkpoints/step_2400000
+ablation_2.4M,ASPO_2.40M,16,False,random,200,48,0.24,0.030199337741083,359.725,140.6141701954917,535.9346066988073,/root/autodl-tmp/FPO++/storage/runs/track1_threading_aspo_s0/checkpoints/step_2400000
 ablation_2.4M,Vanilla_FPO_2.40M,16,False,zero,200,146,0.73,0.03139267430468452,275.97,119.35451079816889,484.4810607768595,/root/autodl-tmp/FPO++/storage/runs/track1_threading_vanilla_fpo_s0/checkpoints/step_2400000
 ablation_2.4M,Vanilla_FPO_2.40M,16,False,random,200,66,0.33,0.0332490601370926,344.785,131.2019130266445,544.7710201106966,/root/autodl-tmp/FPO++/storage/runs/track1_threading_vanilla_fpo_s0/checkpoints/step_2400000

@@ -344,9 +344,17 @@ class SVGCanvas:
 # FIGURE 1: TwoArmThreading Online RL & Trust-Region Gradient Diagnosis
 # ==============================================================================
 def build_fig01(repo: Path, out_dir: Path) -> Path:
-    fpo = load_jsonl(repo / "results/track1_threading_fpo++_s0/aspo_diag.jsonl")
-    vfpo = load_jsonl(repo / "results/track1_threading_vanilla_fpo_s0/aspo_diag.jsonl")
-    aspo = load_jsonl(repo / "results/track1_threading_aspo_s0/aspo_diag.jsonl")
+    def dedup_by_iter(recs: List[dict]) -> List[dict]:
+        by_i: Dict[int, dict] = {}
+        for r in recs:
+            by_i[int(r["iteration"])] = r
+        return [by_i[k] for k in sorted(by_i)]
+
+    fpo = dedup_by_iter(load_jsonl(repo / "results/track1_threading_fpo++_s0/aspo_diag.jsonl"))
+    vfpo = dedup_by_iter(load_jsonl(repo / "results/track1_threading_vanilla_fpo_s0/aspo_diag.jsonl"))
+    aspo_72m = repo / "results/track1_threading_aspo_7.2M_clean_s0/aspo_diag.jsonl"
+    aspo_legacy = repo / "results/track1_threading_aspo_s0/aspo_diag.jsonl"
+    aspo = dedup_by_iter(load_jsonl(aspo_72m if aspo_72m.exists() else aspo_legacy))
 
     c = SVGCanvas(1140, 316)
 
@@ -354,14 +362,14 @@ def build_fig01(repo: Path, out_dir: Path) -> Path:
     b1 = (60, 40, 304, 214)
     c.subplot_header(b1[0], 22, "(a) TwoArmThreading Online RL (0 → 7.2M)")
     sx1, sy1 = c.setup_line_axes(
-        b1, (0, 7.4), (0, 105),
+        b1, (0, 7.45), (0, 105),
         [(0, "0"), (2, "2M"), (4, "4M"), (6, "6M"), (7.2, "7.2M")],
         [(0, "0%"), (20, "20%"), (40, "40%"), (60, "60%"), (80, "80%"), (100, "100%")],
         "Environment Steps", "Zero-Noise Success (%)"
     )
     y_bc = sy1(16.0)
     c.line(b1[0], y_bc, b1[0] + b1[2], y_bc, stroke=PAL["grey1"], sw=1.1, dash="4,3")
-    c.text(b1[0] + 6, y_bc - 5, "Pretrained BC (16.0%)", size=11.0, fill=PAL["slate"])
+    c.text(b1[0] + b1[2] - 4, y_bc + 13, "Pretrained BC (16.0%)", size=10.3, fill=PAL["slate"], anchor="end")
 
     eval200_map: Dict[Tuple[str, str], float] = {}
     eval200_csv = repo / "results/track1_threading_eval200/track1_eval200_results.csv"
@@ -375,39 +383,48 @@ def build_fig01(repo: Path, out_dir: Path) -> Path:
     aspo_end_x = round(aspo[-1]["global_step"] / 1e6, 2)
     fpo_end_y = eval200_map.get(("FPO++_7.20M", "zero"), 92.5)
     vfpo_end_y = eval200_map.get(("Vanilla_FPO_7.20M", "zero"), 68.0)
-    aspo_end_y = eval200_map.get(("ASPO_7.20M", "zero"), eval200_map.get(("ASPO_2.40M", "zero"), 45.0))
+    aspo_end_y = eval200_map.get(("ASPO_7.20M", "zero"), eval200_map.get(("ASPO_2.40M", "zero"), 85.0))
 
     for recs, col, dash, sw, end200, op in [
-        (vfpo, PAL["slate"], "5,3", 1.8, (7.2, vfpo_end_y), 0.09),
-        (aspo, PAL["bronze"], None, 1.9, (aspo_end_x, aspo_end_y), 0.11),
-        (fpo, PAL["red"], None, 2.4, (7.2, fpo_end_y), 0.15),
+        (vfpo, PAL["slate"], "5,3", 1.8, (7.2, vfpo_end_y), 0.08),
+        (aspo, PAL["bronze"], None, 2.0, (aspo_end_x, aspo_end_y), 0.11),
+        (fpo, PAL["red"], None, 2.4, (7.2, fpo_end_y), 0.14),
     ]:
         pts = [(r["global_step"] / 1e6, r["eval_zero_sr"] * 100.0) for r in recs if r.get("eval_zero_sr") is not None]
         sm = ema_smooth(pts, 0.35)
         bd = rolling_band(pts, 2, 3.0, 0.0, 100.0)
         c.band([(sx1(x), sy1(hi)) for x, _, _, hi in bd], [(sx1(x), sy1(lo)) for x, _, lo, _ in bd], col, op)
-        c.path([(sx1(x), sy1(y)) for x, y in pts], col, 0.9, None, 0.26)
+        c.path([(sx1(x), sy1(y)) for x, y in pts], col, 0.85, None, 0.24)
         c.path([(sx1(x), sy1(y)) for x, y in sm], col, sw, dash)
         c.circle(sx1(end200[0]), sy1(end200[1]), 3.8, "#FFFFFF", col, 2.2)
 
-    c.line_legend(b1[0] + 112, b1[1] + 124, [
+    c.line_legend(b1[0] + 118, b1[1] + 144, [
         (f"FPO++ (○ {fpo_end_y:.1f}%, 200-ep)", PAL["red"], None, True),
+        (f"FPO-ASPO (○ {aspo_end_y:.1f}%)", PAL["bronze"], None, False),
         (f"Vanilla FPO (○ {vfpo_end_y:.1f}%)", PAL["slate"], "5,3", False),
-        (f"ASPO @ {aspo_end_x:.1f}M (○ {aspo_end_y:.1f}%)", PAL["bronze"], None, False),
-    ], row_h=16.0)
+    ], row_h=15.0)
 
-    # (b) Pre-clip actor gradient norm (full logged trajectory; 0–2.4M matched means in legend)
+    # (b) Pre-clip actor gradient norm (0 -> 7.2M, Iter 2..150 means in legend)
     b2 = (442, 40, 296, 214)
     c.subplot_header(b2[0], 22, "(b) Pre-Clip Actor Gradient Norm")
     sx2, sy2 = c.setup_line_axes(
-        b2, (0, 7.4), (0, 2.8),
+        b2, (0, 7.45), (0, 2.8),
         [(0, "0"), (2, "2M"), (4, "4M"), (6, "6M"), (7.2, "7.2M")],
         [(0, "0.0"), (0.7, "0.7"), (1.4, "1.4"), (2.1, "2.1"), (2.8, "2.8")],
         "Environment Steps", "Pre-Clip ||g||_2", y_label_offset=40.0
     )
+
+    def mean_grad(recs: List[dict]) -> float:
+        sub = [r["diag/actor_grad_norm_mean"] for r in recs if 2 <= r["iteration"] <= 150]
+        return sum(sub) / len(sub)
+
+    fpo_g = mean_grad(fpo)
+    vfpo_g = mean_grad(vfpo)
+    aspo_g = mean_grad(aspo)
+
     for recs, col, dash, sw in [
         (vfpo, PAL["slate"], "5,3", 1.85),
-        (aspo, PAL["bronze"], None, 1.95),
+        (aspo, PAL["bronze"], None, 2.0),
         (fpo, PAL["red"], None, 2.4),
     ]:
         pts = [(r["global_step"] / 1e6, min(2.75, r["diag/actor_grad_norm_mean"])) for r in recs if r["iteration"] >= 2]
@@ -416,54 +433,53 @@ def build_fig01(repo: Path, out_dir: Path) -> Path:
         c.band([(sx2(x), sy2(hi)) for x, _, _, hi in bd], [(sx2(x), sy2(lo)) for x, _, lo, _ in bd], col, 0.12)
         c.path([(sx2(x), sy2(y)) for x, y in sm], col, sw, dash)
 
-    c.line_legend(b2[0] + 76, b2[1] + 12, [
-        ("Vanilla FPO (0–2.4M: 1.70, 5.5x)", PAL["slate"], "5,3", False),
-        ("ASPO (0–2.4M: 0.66, 2.1x)", PAL["bronze"], None, False),
-        ("FPO++ (0–2.4M: 0.31, stable)", PAL["red"], None, True),
+    c.line_legend(b2[0] + 68, b2[1] + 12, [
+        (f"Vanilla FPO (mean {vfpo_g:.2f}, {vfpo_g/fpo_g:.1f}x)", PAL["slate"], "5,3", False),
+        (f"FPO-ASPO (mean {aspo_g:.2f}, {aspo_g/fpo_g:.1f}x)", PAL["bronze"], None, False),
+        (f"FPO++ (mean {fpo_g:.2f}, stable)", PAL["red"], None, True),
     ])
 
-    # (c) Neg/Pos Gradient Balance & Parameter Drift (Iter 2..50)
+    # (c) Neg/Pos Gradient Balance & Parameter Drift (Iter 2..150, 0 -> 7.2M)
     b3 = (816, 40, 294, 214)
-    c.subplot_header(b3[0], 22, "(c) Neg/Pos Grad Ratio & Drift (0 → 2.4M)")
+    c.subplot_header(b3[0], 22, "(c) Neg/Pos Grad Ratio & Drift (0 → 7.2M)")
     sy3 = c.setup_bar_axes(
-        b3, (0, 4.6),
-        [(0, "0.0"), (1, "1.0"), (2, "2.0"), (3, "3.0"), (4, "4.0")],
+        b3, (0, 5.4),
+        [(0, "0.0"), (1, "1.0"), (2, "2.0"), (3, "3.0"), (4, "4.0"), (5, "5.0")],
         "Ratio or L2 Drift", "Trust-Region Objective", y_label_offset=38.0
     )
     y_bal = sy3(1.0)
     c.line(b3[0], y_bal, b3[0] + b3[2], y_bal, stroke=PAL["grey1"], sw=1.0, dash="3,3")
 
-    # Compute exact means from raw jsonl (iter 2..50)
-    def stats_2_50(recs):
-        sub = [r for r in recs if 2 <= r["iteration"] <= 50]
+    def stats_full(recs: List[dict]) -> Tuple[float, float]:
+        sub = [r for r in recs if 2 <= r["iteration"] <= 150]
         ratios = sorted(r["diag/grad_neg_to_pos_ratio"] for r in sub)
         med_ratio = ratios[len(ratios) // 2]
-        drift50 = sub[-1]["diag/bc_param_l2_drift"]
-        return med_ratio, drift50
+        drift_end = sub[-1]["diag/bc_param_l2_drift"]
+        return med_ratio, drift_end
 
-    fpo_r, fpo_d = stats_2_50(fpo)
-    vfpo_r, vfpo_d = stats_2_50(vfpo)
-    aspo_r, aspo_d = stats_2_50(aspo)
+    fpo_r, fpo_d = stats_full(fpo)
+    aspo_r, aspo_d = stats_full(aspo)
+    vfpo_r, vfpo_d = stats_full(vfpo)
 
     groups = [
         ("FPO++", fpo_r, fpo_d, True),
+        ("FPO-ASPO", aspo_r, aspo_d, False),
         ("Vanilla FPO", vfpo_r, vfpo_d, False),
-        ("ASPO", aspo_r, aspo_d, False),
     ]
     gw = b3[2] / len(groups)
     bw = 26
     yb = b3[1] + b3[3]
     for i, (lbl, r_val, d_val, is_fpo) in enumerate(groups):
         gx = b3[0] + (i + 0.5) * gw
-        c1 = PAL["red"] if lbl == "ASPO" else (PAL["ink"] if is_fpo else PAL["grey1"])
-        c2 = PAL["grey2"] if not is_fpo else PAL["slate"]
-        c.draw_bar_with_err(gx - bw - 2, bw, yb, r_val, sy3, c1, 0.0, f"{r_val:.2f}x", highlight=(lbl == "ASPO" or is_fpo))
-        c.draw_bar_with_err(gx + 2, bw, yb, d_val, sy3, c2, 0.0, f"{d_val:.2f}", highlight=is_fpo)
-        c.text(gx, yb + 18, lbl, size=11.5, weight="600" if is_fpo else "500", fill=PAL["ink"], anchor="middle")
+        c1 = PAL["red"] if lbl == "FPO-ASPO" else (PAL["ink"] if is_fpo else PAL["grey1"])
+        c2 = PAL["slate"] if (is_fpo or lbl == "FPO-ASPO") else PAL["grey2"]
+        c.draw_bar_with_err(gx - bw - 2, bw, yb, r_val, sy3, c1, 0.0, f"{r_val:.2f}x", highlight=(lbl == "FPO-ASPO" or is_fpo))
+        c.draw_bar_with_err(gx + 2, bw, yb, d_val, sy3, c2, 0.0, f"{d_val:.2f}", highlight=(lbl == "FPO-ASPO" or is_fpo))
+        c.text(gx, yb + 18, lbl, size=11.3, weight="600" if is_fpo else "500", fill=PAL["ink"], anchor="middle")
     c.line(b3[0], yb, b3[0] + b3[2], yb, stroke=PAL["axis"], sw=1.2)
-    c.bar_legend_inline(b3[0] + 6, b3[1] + 14, [
+    c.bar_legend_inline(b3[0] + 6, b3[1] + 13, [
         ("Median ||g-||/||g+||", PAL["ink"]),
-        ("L2 Drift @ 2.4M", PAL["slate"]),
+        ("L2 Drift @ 7.2M", PAL["slate"]),
     ], gap=142)
 
     out = out_dir / "fig01_threading_rl_and_trust_region.svg"
@@ -732,14 +748,14 @@ def build_fig04(repo: Path, out_dir: Path) -> Path:
         ("Base BC H=8 (min 0.909 m, ±0.5 SD)", PAL["slate"], "5,3", False),
     ])
 
-    # (b) 4-Finger Closure Trajectory (+26.4% firmer grip)
+    # (b) Mean angle across 24 hand joints (+26.2% peak)
     p2 = (432, 40, 294, 214)
-    c.subplot_header(p2[0], 22, "(b) Four-Finger Closure (+26.4% Firmer)")
+    c.subplot_header(p2[0], 22, "(b) Mean Hand Joint Angle (+26.2% Peak)")
     sx2, sy2 = c.setup_line_axes(
         p2, (0.0, 1.0), (0.0, 0.75),
         [(0.0, "0.0"), (0.35, "0.35"), (0.65, "0.65"), (1.0, "1.0")],
         [(0.0, "0.0"), (0.2, "0.2"), (0.4, "0.4"), (0.6, "0.6")],
-        "Normalized Episode Progress", "Mean Finger Flexion (rad)", y_label_offset=42.0
+        "Normalized Episode Progress", "Mean Hand Joint Angle (rad)", y_label_offset=42.0
     )
     for bdict, col, dash, sw, op in [
         (bc_b["finger_qpos_mean"], PAL["slate"], "5,3", 1.9, 0.12),
@@ -752,8 +768,8 @@ def build_fig04(repo: Path, out_dir: Path) -> Path:
         c.path([(sx2(u), sy2(m)) for u, m in zip(u_bins, means)], col, sw, dash)
 
     c.line_legend(p2[0] + 10, p2[1] + 18, [
-        ("FPO++ H=16 (peak 0.613 rad)", PAL["red"], None, True),
-        ("Base BC H=8 (peak 0.485 rad)", PAL["slate"], "5,3", False),
+        ("FPO++ H=16 (peak 0.61251 rad)", PAL["red"], None, True),
+        ("Base BC H=8 (peak 0.48518 rad)", PAL["slate"], "5,3", False),
     ])
 
     # (c) 12-DoF Bimanual Action PCA Variance Share

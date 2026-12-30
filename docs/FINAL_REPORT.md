@@ -10,16 +10,20 @@
 - **Bottleneck Diagnosis:** Under the reference 48 GB L40S configuration (`30 envs × 1600 steps, num_minibatches=8, grad_accum=1`), 30 spawned 3-camera MuJoCo EGL worker processes allocate `30 × 721.45 MiB = 21.14 GiB` VRAM before PyTorch model updates, causing immediate OOM on 24 GB GPUs.
 - **24 GB Single-GPU Schedule (`16.7 GB` Peak VRAM):** Reconfiguring to **`num_envs=15, data_collection_steps=3200, num_minibatches=24, gradient_accumulation_steps=3`** preserves the exact `48,000` environment steps/iteration, `3,000` chunks/iteration, `125 × 3 = 375` effective minibatch size, and 8 optimizer steps/epoch within **`16.7 GB` peak VRAM**, improving `TwoArmBoxCleanup` (24-DoF bimanual Inspire hands) from **`76.5%` (`153/200` pretrained BC at `H=8`) to `99.5%` (`199/200` zero-noise at `H=16`; `88.3%` stochastic)**.
 
-### 1.2 Trust-Region Objectives, Horizon Ranking Reversal & Split-Gradient Analysis (`TwoArmThreading`, `0 → 7.20M` Steps)
+### 1.2 Trust-Region Objectives, Full `0 → 7.20M` Alignment & Split-Gradient Analysis (`TwoArmThreading`)
 
-| Policy (`TwoArmThreading`, `200` Independent Eps/Cell) | `H` | `2.4M` Zero / Stoch SR | `7.2M` Zero-Noise SR | `7.2M` Stochastic SR | `7.2M` Zero AvgLen | Pre-Clip `\|\|g\|\|_2` (Iter `2–50`) | Median `\|\|g-\|\| / \|\|g+\|\|` |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| `Pretrained Flow-BC` (`H=8` / `H=16`) | 8 / 16 | `24.5%/12.0%` (`H=8`); `16.0%/5.0%` (`H=16`) | — | — | 354.6 / 371.4 | — | — |
-| **`FPO++` (Per-Sample Modified Huber, PPO)** | 16 | `50.5%` / `25.0%` | **`92.5% ±1.9%`** *(185/200)* | **`52.5% ±3.5%`** *(105/200)* | **302.6** | **`0.308`** | **`0.95×`** |
-| `Vanilla FPO` (Per-Action MSE, PPO) | 16 | **`73.0%`** / **`33.0%`** | `68.0% ±3.3%` *(136/200)* | `34.0% ±3.3%` *(68/200)* | 327.1 | `1.697` *(5.5×)* | `2.19×` |
-| `FPO-ASPO` (Asymmetric PPO/SPO, ended `@ 2.40M`) | 16 | `45.0% ±3.5%` / `16.0% ±2.6%` | *Not run* | *Not run* | 351.2 *(@2.4M)* | `0.661` *(2.14×)* | **`3.07×`** *(mean `3.89×`)* |
+| Policy (`TwoArmThreading`, `200` Independent Eps/Cell) | `H` | `2.4M` Zero / Stoch SR | `7.2M` Zero-Noise SR | `7.2M` Stochastic SR | `7.2M` Zero AvgLen | Pre-Clip `\|\|g\|\|_2` (Iter `2–150`) | Median `\|\|g-\|\| / \|\|g+\|\|` | `7.2M` L2 Drift |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `Pretrained Flow-BC` (`H=8` / `H=16`) | 8 / 16 | `24.5%/12.0%` (`H=8`); `16.0%/5.0%` (`H=16`) | — | — | 354.6 / 371.4 | — | — | — |
+| **`FPO++` (Per-Sample Modified Huber, PPO)** | 16 | `50.5%` / `25.0%` | **`92.5% ±1.9%`** *(185/200)* | **`52.5% ±3.5%`** *(105/200)* | 302.6 | **`0.361`** | **`0.84×`** | `4.192` |
+| `FPO-ASPO` (Asymmetric PPO/SPO) | 16 | `37.5%` / `24.0%` | `85.0% ±2.5%` *(170/200)* | `44.5% ±3.5%` *(89/200)* | **248.2** | `0.680` *(1.88×)* | **`2.99×`** *(mean `3.82×`)* | **`2.864`** *(-31.7%)* |
+| `Vanilla FPO` (Per-Action MSE, PPO) | 16 | **`73.0%`** / **`33.0%`** | `68.0% ±3.3%` *(136/200)* | `34.0% ±3.3%` *(68/200)* | 327.1 | `1.584` *(4.39×)* | `1.24×` | `4.249` |
 
-#### Theoretical & Empirical Mechanism ([fig01](../assets/figures/fig01_threading_rl_and_trust_region.svg))
+#### Pairwise Significance (`7.20M`, 200-Ep Two-Sided z-Tests) & Mechanism ([fig01](../assets/figures/fig01_threading_rl_and_trust_region.svg))
+
+- **`FPO++` vs. `FPO-ASPO`:** Zero **`+7.5 pp`** ($`z = 2.39, p = 0.017`$), Stochastic `+8.0 pp` ($`z = 1.61, p = 0.108`$).
+- **`FPO-ASPO` vs. `Vanilla FPO`:** Zero **`+17.0 pp`** ($`z = 4.09, p = 4.3 \times 10^{-5}`$), Stochastic **`+10.5 pp`** ($`z = 2.16, p = 0.031`$).
+- **`FPO++` vs. `Vanilla FPO`:** Zero **`+24.5 pp`** ($`z = 6.4\sigma, p < 10^{-9}`$), Stochastic **`+18.5 pp`** ($`z = 3.85\sigma, p < 10^{-4}`$).
 
 **1. Per-Sample Modified Huber (`FPO++`) vs. Per-Action MSE (`Vanilla FPO`):** With $`M = 8`$ Monte Carlo flow samples $`(\tau_j, \epsilon_j)`$ and per-sample CFM loss difference $`\Delta \mathcal{L}_j = \mathcal{L}_{\text{CFM}}(\theta_{\text{old}}; \tau_j, \epsilon_j) - \mathcal{L}_{\text{CFM}}(\theta; \tau_j, \epsilon_j)`$, `Vanilla FPO` averages squared errors before exponentiating:
 
@@ -27,15 +31,15 @@ $$
 \hat{\rho}_{\text{action}} = \exp\left(\frac{1}{M}\sum_{j=1}^M \Delta \mathcal{L}_j\right) \le \frac{1}{M}\sum_{j=1}^M \exp(\Delta \mathcal{L}_j)
 $$
 
-Unbounded squared-error residuals allow fast initial gains at `2.4M` (`73.0%`) but trigger heavy-tailed ratio excursions (`pos_ratio_std = 0.1511`, logged window max `10.46`, `90.6%` clip saturation) and **`5.5×` larger pre-clip actor gradients** over matched iterations `2–50` (`1.697` vs. `0.308`; `1.482` vs. `0.373` over the full `7.2M` run), causing mid-training oscillation (`88.3%` logged peak → `68.0%` at `7.2M`). `FPO++` clips each $`\hat{\rho}_j`$ independently under Modified Huber ($`\delta = 0.1`$), keeping logged ratios within **`[0.888, 1.297]`** for monotonic improvement to **`92.5%`** ($`+24.5\%, z = 6.4\sigma`$).
+Unbounded squared-error residuals allow fast early progress at `2.4M` (`73.0%`) but trigger heavy-tailed ratio excursions (`pos_ratio_std = 0.1511`, logged window max `10.46`, `90.6%` clip saturation) and **`4.39×` larger pre-clip actor gradients** across iterations `2–150` (`1.584` vs. `0.361`), causing mid-training oscillation (`88.3%` logged peak → `68.0%` at `7.2M`). `FPO++` clips each $`\hat{\rho}_j`$ independently under Modified Huber ($`\delta = 0.1`$), keeping logged ratios within **`[0.888, 1.297]`** and positive/negative gradients balanced (`0.84×`) for monotonic improvement to **`92.5%`**.
 
-**2. Negative-Advantage Pullback Drag in `ASPO`:** Split-advantage gradient norms are logged on the first minibatch of the final epoch per iteration. For $`A < 0`$, PPO enforces $`\partial \mathcal{L}_{\text{PPO}} / \partial \hat{\rho} = 0`$ once $`\hat{\rho} < 1 - \epsilon`$, whereas SPO minimizes:
+**2. Negative-Advantage Pullback in `FPO-ASPO`:** Split-advantage gradient norms are logged on the first minibatch of the final epoch per iteration across all 150 iterations. For $`A < 0`$, PPO enforces $`\partial \mathcal{L}_{\text{PPO}} / \partial \hat{\rho} = 0`$ once $`\hat{\rho} < 1 - \epsilon`$, whereas SPO minimizes:
 
 $$
 \mathcal{L}_{\text{SPO}}(A < 0) = |A|\left[\hat{\rho} + \frac{1}{2\epsilon_{\text{spo}}}(\hat{\rho}-1)^2\right], \qquad \frac{\partial \mathcal{L}_{\text{SPO}}}{\partial \hat{\rho}} = |A|\left(1 + \frac{\hat{\rho}-1}{\epsilon_{\text{spo}}}\right)
 $$
 
-At $`\epsilon_{\text{spo}} = 0.01`$ ($`1/\epsilon_{\text{spo}} = 100`$), any $`\hat{\rho} < 0.99`$ reverses sign and pulls the policy back toward failed actions, inflating negative-advantage gradient norms to **`3.07×` median (`3.89×` mean, iter `2–50`)** of positive gradients and coinciding with **`30%` smaller L2 parameter drift** from the weak BC initialization (`1.535` vs. `2.178`). In the current archive, `ASPO` is recorded through `2.40M` steps.
+At $`\epsilon_{\text{spo}} = 0.01`$ ($`1/\epsilon_{\text{spo}} = 100`$), any $`\hat{\rho} < 0.99`$ reverses sign and pulls the policy back toward failed actions, maintaining a **`2.99×` median (`3.82×` mean, iter `2–150`)** negative-to-positive gradient norm ratio and reducing L2 parameter drift from the BC initialization by **`31.7%` across `7.20M` steps** (`2.864` vs. `FPO++`'s `4.192`). Compared to `Vanilla FPO`, `FPO-ASPO` avoids mid-run collapse and climbs steadily to **`85.0%` Zero / `44.5%` Stochastic** (`+17.0 pp` over `Vanilla FPO`), but the persistent pullback slows convergence (`70.0%` vs. `90.0%` at `4.8M`) and leaves it `-7.5 pp` Zero / `-8.0 pp` Stochastic behind `FPO++` at `7.20M`.
 
 ### 1.3 Cross-Platform Verification in IsaacLab (`4,096` Parallel Envs) & 20-Actuated-DoF Shadow Hand ([fig02](../assets/figures/fig02_isaaclab_locomotion_and_shadow_hand.svg))
 - **Quadruped & Humanoid Locomotion (`Unitree-Go2` & `Unitree-G1`, `39,409 steps/s`):** Across `{FPO++, FPO-ASPO} × {ε = 0.05, 0.01}` on `Unitree-Go2` (`600` iterations / `59M` steps), tightening $`\epsilon: 0.05 \to 0.01`$ reduces iteration-600 `ASPO` return by `-76%` (`36.10 → 8.54`), where **`FPO++` achieves `+23.18` (`2.71×` `ASPO`)** with balanced post-update `||g-||/||g+|| = 1.05` (vs. `1.41` in `ASPO`). At `ε = 0.05`, `FPO++` reaches `39.31` (and `Unitree-G1` humanoid reaches `25.47`).

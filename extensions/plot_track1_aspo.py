@@ -43,7 +43,7 @@ COLORS = {
 LABELS = {
     "fpo++": "FPO++ (ppo, per-sample)",
     "vanilla_fpo": "Vanilla FPO (ppo, per-action)",
-    "aspo": "ASPO (aspo, per-sample, post-8f460e4)",
+    "aspo": "ASPO (aspo, per-sample)",
 }
 
 
@@ -61,10 +61,12 @@ def load_jsonl(path: Path) -> List[dict]:
 
 
 def load_all_runs(results_root: Path) -> Dict[str, List[dict]]:
+    aspo_clean = results_root / "track1_threading_aspo_7.2M_clean_s0" / "aspo_diag.jsonl"
+    aspo_legacy = results_root / "track1_threading_aspo_s0" / "aspo_diag.jsonl"
     candidates = {
         "fpo++": results_root / "track1_threading_fpo++_s0" / "aspo_diag.jsonl",
         "vanilla_fpo": results_root / "track1_threading_vanilla_fpo_s0" / "aspo_diag.jsonl",
-        "aspo": results_root / "track1_threading_aspo_s0" / "aspo_diag.jsonl",
+        "aspo": aspo_clean if aspo_clean.exists() else aspo_legacy,
     }
     runs: Dict[str, List[dict]] = {}
     for key, p in candidates.items():
@@ -162,11 +164,11 @@ def render_learning_curves(runs: Dict[str, List[dict]], out_path: Path) -> None:
             parts.append(f'<text x="{gx:.1f}" y="{y0+ph+18}" class="tick" text-anchor="middle">{t:.1f}M</text>')
             t += tick_step
 
-        # Highlight 2.40M controlled ASPO comparison boundary when max > 3M
+        # Highlight 2.40M midpoint ablation reference when max > 3M
         if x_max > 3.0:
             x24 = map_x(2.4)
-            parts.append(f'<line x1="{x24:.1f}" y1="{y0}" x2="{x24:.1f}" y2="{y0+ph}" stroke="#9CA3AF" stroke-width="1.2" stroke-dasharray="4,4" />')
-            parts.append(f'<text x="{x24+4:.1f}" y="{y0+14:.1f}" class="val" fill="#6B7280">2.4M ASPO cutoff</text>')
+            parts.append(f'<line x1="{x24:.1f}" y1="{y0}" x2="{x24:.1f}" y2="{y0+ph}" stroke="#9CA3AF" stroke-width="1.1" stroke-dasharray="4,4" />')
+            parts.append(f'<text x="{x24+4:.1f}" y="{y0+14:.1f}" class="val" fill="#6B7280">2.4M midpoint</text>')
 
         # Plot curves (raw faint + 3-pt smoothed bold)
         for key in active_keys:
@@ -201,19 +203,19 @@ def render_learning_curves(runs: Dict[str, List[dict]], out_path: Path) -> None:
     parts.append(
         f'<text x="590" y="{H - 14}" class="subtitle" text-anchor="middle">'
         'Bold lines = 3-eval moving average; faint lines &amp; dots = raw 60-ep eval points. '
-        'FPO++ seamlessly resumed at 2.40M reaches 93.3% Zero SR at 7.20M.'
+        '200-ep @ 7.20M: FPO++ 92.5%/52.5% &gt; FPO-ASPO 85.0%/44.5% &gt; Vanilla FPO 68.0%/34.0%.'
         '</text>'
     )
     parts.append("</svg>\n")
     out_path.write_text("\n".join(parts), encoding="utf-8")
 
 
-def render_aspo_mechanism(runs: Dict[str, List[dict]], out_path: Path, max_iter: int = 50) -> None:
+def render_aspo_mechanism(runs: Dict[str, List[dict]], out_path: Path, max_iter: int = 150) -> None:
     """
-    2x2 Mechanism Diagnosis Figure over Iterations 1..max_iter (0 -> 2.40M):
+    2x2 Mechanism Diagnosis Figure over Iterations 1..max_iter (0 -> 7.20M):
       (A) Rollout Training SR (%) — ~120 eps/iter low-noise learning speed
-      (B) Negative-to-Positive Gradient Ratio g(A-)/g(A+) & Pre-clip Grad Norm
-      (C) SPO Pullback Fraction Pr(r < 0.99 | A <= 0) & Split Grad Cosine
+      (B) Pre-clip Actor Grad Norm
+      (C) SPO Pullback Fraction Pr(r < 0.99 | A <= 0)
       (D) Policy Parameter Drift from Frozen Base BC ||theta - theta_BC||_2
     """
     W, H = 1200, 760
@@ -224,15 +226,16 @@ def render_aspo_mechanism(runs: Dict[str, List[dict]], out_path: Path, max_iter:
     sub: Dict[str, List[dict]] = {
         k: [r for r in runs[k] if int(r["iteration"]) <= max_iter] for k in active_keys
     }
+    max_m = max_iter * 0.048
 
     parts.append(
-        '<text x="600" y="28" class="title" text-anchor="middle">'
-        'Track 1 Mechanism Diagnosis: Why ASPO Underperforms FPO++ in Manipulation BC Fine-Tuning (0 -&gt; 2.40M)'
+        f'<text x="600" y="28" class="title" text-anchor="middle">'
+        f'Track 1 Mechanism Diagnosis: FPO++ vs. ASPO vs. Vanilla FPO (0 -&gt; {max_m:.2f}M)'
         '</text>'
     )
     parts.append(
         '<text x="600" y="47" class="subtitle" text-anchor="middle">'
-        'TwoArmThreading | Strictly 1-flag diff between FPO++ (ppo) &amp; ASPO (aspo, post-8f460e4) | Exact split-gradient &amp; ratio telemetry'
+        'TwoArmThreading | FPO++ (ppo) vs. FPO-ASPO (aspo, 0 -&gt; 7.2M) | Exact split-gradient &amp; ratio telemetry'
         '</text>'
     )
     _draw_legend(parts, active_keys, 72, W)
@@ -255,7 +258,8 @@ def render_aspo_mechanism(runs: Dict[str, List[dict]], out_path: Path, max_iter:
             scol = "#9CA3AF" if val == 0 and y_min < 0 else COLORS["grid"]
             parts.append(f'<line x1="{x0}" y1="{gy:.1f}" x2="{x0+pw}" y2="{gy:.1f}" stroke="{scol}" stroke-width="1"{dash} />')
             parts.append(f'<text x="{x0-8}" y="{gy+4:.1f}" class="tick" text-anchor="end">{html.escape(lbl)}</text>')
-        for it in [0, 10, 20, 30, 40, 50]:
+        x_ticks = [0, 30, 60, 90, 120, 150] if max_iter >= 100 else [0, 10, 20, 30, 40, 50]
+        for it in x_ticks:
             gx = x0 + (it / max_iter) * pw
             parts.append(f'<line x1="{gx:.1f}" y1="{y0}" x2="{gx:.1f}" y2="{y0+ph}" stroke="{COLORS["grid"]}" stroke-width="0.8" />')
             parts.append(f'<text x="{gx:.1f}" y="{y0+ph+17}" class="tick" text-anchor="middle">{it} ({it*0.048:.1f}M)</text>')
@@ -269,9 +273,10 @@ def render_aspo_mechanism(runs: Dict[str, List[dict]], out_path: Path, max_iter:
 
     # ---- Panel (A): Rollout Train SR (%) ----
     x0, y0 = coords[0]
-    y_min, y_max = 0.0, 38.0
+    y_min, y_max = 0.0, 65.0 if max_iter >= 100 else 38.0
+    y_ticks_a = [(0, "0%"), (20, "20%"), (40, "40%"), (60, "60%")] if max_iter >= 100 else [(0, "0%"), (10, "10%"), (20, "20%"), (30, "30%")]
     draw_panel_frame(x0, y0, "(A) Rollout Training SR (~120 eps/iter)", "Train SR (%)",
-                     [(0, "0%"), (10, "10%"), (20, "20%"), (30, "30%")], y_min, y_max)
+                     y_ticks_a, y_min, y_max)
     for key in active_keys:
         col = COLORS[key]
         rows = sub[key]
@@ -314,9 +319,10 @@ def render_aspo_mechanism(runs: Dict[str, List[dict]], out_path: Path, max_iter:
 
     # ---- Panel (C): SPO Pullback Fraction Pr(r < 0.99 | A <= 0) ----
     x0, y0 = coords[2]
-    y_min, y_max = 0.0, 75.0
+    y_min, y_max = 0.0, 95.0 if max_iter >= 100 else 75.0
+    y_ticks_c = [(0, "0%"), (20, "20%"), (40, "40%"), (60, "60%"), (80, "80%")] if max_iter >= 100 else [(0, "0%"), (20, "20%"), (40, "40%"), (60, "60%")]
     draw_panel_frame(x0, y0, "(C) Rubber-Band Pinning: Pr(r < 0.99 | A <= 0)", "Fraction (%)",
-                     [(0, "0%"), (20, "20%"), (40, "40%"), (60, "60%")], y_min, y_max)
+                     y_ticks_c, y_min, y_max)
     for key in active_keys:
         col = COLORS[key]
         rows = [r for r in sub[key] if int(r["iteration"]) >= 2]
@@ -336,7 +342,7 @@ def render_aspo_mechanism(runs: Dict[str, List[dict]], out_path: Path, max_iter:
     x0, y0 = coords[3]
     max_d = max((r["diag/bc_param_l2_drift"] for rows in sub.values() for r in rows), default=2.5)
     y_min, y_max = 0.0, math.ceil(max_d * 1.15 * 2) / 2.0
-    ticks_d = [(v, f"{v:.1f}") for v in [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0] if v <= y_max + 1e-6]
+    ticks_d = [(v, f"{v:.1f}") for v in [0.0, 1.0, 2.0, 3.0, 4.0, 5.0] if v <= y_max + 1e-6]
     draw_panel_frame(x0, y0, "(D) Policy Parameter Drift ||theta - theta_BC||_2", "L2 Drift",
                      ticks_d, y_min, y_max)
     for key in active_keys:
@@ -354,8 +360,8 @@ def render_aspo_mechanism(runs: Dict[str, List[dict]], out_path: Path, max_iter:
     # Bottom takeaway
     parts.append(
         f'<text x="600" y="{H - 14}" class="subtitle" text-anchor="middle">'
-        'The ASPO Gradient Paradox: ASPO generates 2.14x larger pre-clip actor gradients (B), yet moves 30% LESS far from Base BC (D) '
-        'and halves Train SR (A) due to SPO rubber-band pinning (C).'
+        'Over-Damped Pullback (0-&gt;7.20M): ASPO generates 1.88x larger pre-clip actor gradients (B) with 2.99x median ||g-||/||g+||, '
+        'yet moves 31.7% LESS from Base BC (2.86 vs 4.19, D) and trails FPO++ by -7.5% Zero / -8.0% Rand at 7.20M.'
         '</text>'
     )
     parts.append("</svg>\n")
@@ -376,7 +382,7 @@ def main() -> None:
     f1 = args.out_dir / "fig1_track1_learning_curves.svg"
     f2 = args.out_dir / "fig2_aspo_mechanism_diagnosis.svg"
     render_learning_curves(runs, f1)
-    render_aspo_mechanism(runs, f2, max_iter=50)
+    render_aspo_mechanism(runs, f2, max_iter=150)
 
     print(f"Loaded runs: { {k: len(v) for k, v in runs.items()} }")
     print(f"Generated:\n  - {f1}\n  - {f2}")

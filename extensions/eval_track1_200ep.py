@@ -93,14 +93,20 @@ def build_entries(cfg: EvalTrack1Config) -> List[CheckpointEntry]:
         CheckpointEntry("ablation_2.4M", "ASPO_2.40M", str(rr / "track1_threading_aspo_s0/checkpoints/step_2400000"), False, 16),
         CheckpointEntry("ablation_2.4M", "Vanilla_FPO_2.40M", str(rr / "track1_threading_vanilla_fpo_s0/checkpoints/step_2400000"), False, 16),
     ]
+    aspo_72m_entries = [
+        CheckpointEntry("ablation_2.4M", "ASPO_2.40M_clean", str(rr / "track1_threading_aspo_s0/checkpoints/step_2400000"), False, 16),
+        CheckpointEntry("main_7.2M", "ASPO_7.20M_clean", str(rr / "track1_threading_aspo_s0/checkpoints/step_7200000"), False, 16),
+    ]
     if cfg.suite == "main":
         selected = main_entries
     elif cfg.suite == "ablation":
         selected = ablation_entries
     elif cfg.suite == "all":
         selected = main_entries + ablation_entries
+    elif cfg.suite == "aspo_7.2M":
+        selected = aspo_72m_entries
     else:
-        raise ValueError(f"Unknown suite '{cfg.suite}'. Expected one of: all, main, ablation")
+        raise ValueError(f"Unknown suite '{cfg.suite}'. Expected one of: all, main, ablation, aspo_7.2M")
     return selected
 
 

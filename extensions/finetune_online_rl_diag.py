@@ -1042,7 +1042,7 @@ def main(cfg: FlowPPOConfig):
 
         if cfg.reset_every_iteration:
             next_obs, _ = env.reset()
-            next_done.zero_()
+            next_done = torch.zeros(num_envs_per_process)
             actor_module.reset()
 
         done_episodes = 0

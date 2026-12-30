@@ -1,0 +1,62 @@
+[
+  {
+    "suite": "ablation_2.4M",
+    "label": "ASPO_2.40M_clean",
+    "n_action_steps": 16,
+    "load_ema": false,
+    "sampling_mode": "zero",
+    "checkpoint_path": "/root/autodl-tmp/FPO++/storage/runs/track1_threading_aspo_s0/checkpoints/step_2400000",
+    "episodes": 200,
+    "successes": 75,
+    "success_rate": 0.375,
+    "success_rate_se": 0.03423265984407288,
+    "avg_episode_length": 333.67,
+    "fps": 135.26123792629383,
+    "elapsed_sec": 514.3380399779417
+  },
+  {
+    "suite": "ablation_2.4M",
+    "label": "ASPO_2.40M_clean",
+    "n_action_steps": 16,
+    "load_ema": false,
+    "sampling_mode": "random",
+    "checkpoint_path": "/root/autodl-tmp/FPO++/storage/runs/track1_threading_aspo_s0/checkpoints/step_2400000",
+    "episodes": 200,
+    "successes": 48,
+    "success_rate": 0.24,
+    "success_rate_se": 0.030199337741083,
+    "avg_episode_length": 359.725,
+    "fps": 140.6141701954917,
+    "elapsed_sec": 535.9346066988073
+  },
+  {
+    "suite": "main_7.2M",
+    "label": "ASPO_7.20M_clean",
+    "n_action_steps": 16,
+    "load_ema": false,
+    "sampling_mode": "zero",
+    "checkpoint_path": "/root/autodl-tmp/FPO++/storage/runs/track1_threading_aspo_s0/checkpoints/step_7200000",
+    "episodes": 200,
+    "successes": 170,
+    "success_rate": 0.85,
+    "success_rate_se": 0.025248762345905194,
+    "avg_episode_length": 248.235,
+    "fps": 107.4999427394153,
+    "elapsed_sec": 478.74444105289876
+  },
+  {
+    "suite": "main_7.2M",
+    "label": "ASPO_7.20M_clean",
+    "n_action_steps": 16,
+    "load_ema": false,
+    "sampling_mode": "random",
+    "checkpoint_path": "/root/autodl-tmp/FPO++/storage/runs/track1_threading_aspo_s0/checkpoints/step_7200000",
+    "episodes": 200,
+    "successes": 89,
+    "success_rate": 0.445,
+    "success_rate_se": 0.03514078826662828,
+    "avg_episode_length": 323.27,
+    "fps": 122.69957916190606,
+    "elapsed_sec": 547.1901408187114
+  }
+]
